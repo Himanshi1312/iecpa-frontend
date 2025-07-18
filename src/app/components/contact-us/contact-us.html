@@ -1,0 +1,141 @@
+<div data-elementor-type="wp-page" data-elementor-id="3269" class="elementor elementor-3269">
+    <div class="elementor-element elementor-element-be19cc2 e-flex e-con-boxed e-con e-parent" data-id="be19cc2"
+      data-element_type="container">
+      <div class="e-con-inner">
+        <div class="elementor-element elementor-element-5869846 e-con-full e-flex e-con e-child" data-id="5869846"
+          data-element_type="container">
+          <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child" data-id="b413b14"
+            data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+            <div class="elementor-element elementor-element-c853f02 e-con-full e-flex e-con e-child" data-id="c853f02"
+              data-element_type="container">
+              <div
+                class="elementor-element elementor-element-15c6757 section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
+                data-id="15c6757" data-element_type="widget"
+                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                data-widget_type="heading.default">
+                <div class="elementor-widget-container">
+                  <h3 class="elementor-heading-title elementor-size-default">Contact Us</h3>
+                </div>
+              </div>
+              <div
+                class="elementor-element elementor-element-c320da3 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                data-id="c320da3" data-element_type="widget"
+                data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
+                <div class="elementor-widget-container">
+                  <h2 class="elementor-heading-title elementor-size-default">Reach out for questions
+                  </h2>
+                </div>
+              </div>
+              <div class="elementor-element elementor-element-9e95b89  elementor-widget elementor-widget-text-editor"
+                data-id="9e95b89" data-element_type="widget"
+                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:100,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                data-widget_type="text-editor.default">
+                <div class="elementor-widget-container">
+                  <p>We take the time to understand your individual needs and goals, creating
+                    customized treatment plans to help you achieve optimal oral health.</p>
+                </div>
+              </div>
+              <div
+                class="elementor-element elementor-element-74ec625  elementor-widget elementor-widget-elementskit-contact-form7"
+                data-id="74ec625" data-element_type="widget"
+                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:200,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                data-widget_type="elementskit-contact-form7.default">
+                <div class="elementor-widget-container">
+                  <div class="ekit-wid-con">
+                    <div class="ekit-form">
+                      <div class="wpcf7 no-js" id="wpcf7-f3274-p3269-o1" lang="en-US" dir="ltr" data-wpcf7-id="3274">
+                        <div class="screen-reader-response">
+                          <p role="status" aria-live="polite" aria-atomic="true"></p>
+                          <ul></ul>
+                        </div>
+                        <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)" novalidate>
+                          <div class="row">
+                            <!-- Name Field -->
+                            <div class="form-group col-md-12 mb-4">
+                              <input
+                                type="text"
+                                name="name"
+                                [(ngModel)]="contact.name"
+                                class="form-control"
+                                placeholder="Enter Your Name"
+                                required
+                                maxlength="400"
+                                #name="ngModel"
+                              />
+                              <div class="text-danger" *ngIf="name.invalid && name.touched">
+                                Name is required and must be less than 400 characters.
+                              </div>
+                            </div>
+                        
+                            <!-- Email Field -->
+                            <div class="form-group col-md-6 mb-4">
+                              <input
+                                type="email"
+                                name="email"
+                                [(ngModel)]="contact.email"
+                                class="form-control"
+                                placeholder="Enter Your Email"
+                                required
+                                maxlength="400"
+                                email
+                                #email="ngModel"
+                              />
+                              <div class="text-danger" *ngIf="email.invalid && email.touched">
+                                Enter a valid email address.
+                              </div>
+                            </div>
+                        
+                            <!-- Phone Field -->
+                            <div class="form-group col-md-6 mb-4">
+                              <input
+                                type="text"
+                                name="phone"
+                                [(ngModel)]="contact.mobile"
+                                class="form-control"
+                                placeholder="Enter Your Number"
+                                required
+                                maxlength="20"
+                                pattern="^[0-9+\- ]*$"
+                                #phone="ngModel"
+                              />
+                              <div class="text-danger" *ngIf="phone.invalid && phone.touched">
+                                Phone is required and must be a valid number.
+                              </div>
+                            </div>
+                        
+                            <!-- Message Field -->
+                            <div class="form-group col-md-12 mb-4">
+                              <textarea
+                                name="msg"
+                                [(ngModel)]="contact.message"
+                                class="form-control"
+                                rows="5"
+                                maxlength="2000"
+                                placeholder="Write Message.."
+                                required
+                                #msg="ngModel"
+                              ></textarea>
+                              <div class="text-danger" *ngIf="msg.invalid && msg.touched">
+                                Message is required (max 2000 characters).
+                              </div>
+                            </div>
+                        
+                            <!-- Submit Button -->
+                            <div class="col-md-12 form-btn">
+                              <button type="submit" class="btn btn-primary" [disabled]="contactForm.invalid">
+                                Submit Now
+                              </button>
+                            </div>
+                          </div>
+                        </form>                          
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

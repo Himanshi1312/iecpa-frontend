@@ -12,6 +12,9 @@ export class HomeServices {
       withCredentials: false
     });
   }
+  contactForm(form: any) {
+    return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/contact-store`, {...form});
+  }
   getHealerDetail(slug: string) {
     return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/healer/details`, { slug: slug, timezone: "asia/kolkata" });
   }

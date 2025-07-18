@@ -1,0 +1,59 @@
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { MemberServices } from "../../services/member-services/member-services";
+import { environment } from "../../../environments/environment.development";
+import { catchError, map, shareReplay, tap, switchMap } from "rxjs/operators";
+import { Observable, of, BehaviorSubject } from "rxjs";
+
+@Component({
+  selector: "app-assistants-listing",
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: "./assistants-listing.html",
+  styleUrl: "./assistants-listing.css",
+})
+export class AssistantsListing {
+  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+
+  // Unified state for page and search term
+  searchState$ = new BehaviorSubject<{ page: number; search: string }>({
+    page: 1,
+    search: "",
+  });
+
+  totalPages = 1;
+  assistants$: Observable<any[]>;
+
+  constructor(private memberServices: MemberServices) {
+    this.assistants$ = this.searchState$.pipe(
+      switchMap(({ page, search }) =>
+        this.memberServices.getAssistentsData(page, search).pipe(
+          tap((res: any) => {
+            console.log("API Response:", res);
+            this.totalPages = res.response.last_page;
+          }),
+          map((res: any) =>
+            (res.response.data || []).map((member: any) => ({
+              ...member,
+              image: `${this.baseUrl}/images/members/${member.image}`,
+            }))
+          ),
+          catchError((error) => {
+            console.error("Error:", error);
+            return of([]);
+          })
+        )
+      ),
+      shareReplay(1)
+    );
+  }
+
+  goToPage(page: number) {
+    const state = this.searchState$.getValue();
+    this.searchState$.next({ ...state, page });
+  }
+
+  search(term: string) {
+    this.searchState$.next({ page: 1, search: term }); // Reset to page 1 on new search
+  }
+}

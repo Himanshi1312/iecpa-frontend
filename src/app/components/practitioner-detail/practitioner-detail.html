@@ -1,0 +1,178 @@
+<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835" *ngIf="PractitionerDetail$ | async as practitioner;">>
+    <div class="elementor-element elementor-element-4a8f54b e-flex e-con-boxed e-con e-parent" data-id="4a8f54b"
+        data-element_type="container">
+        <div class="e-con-inner">
+            <div class="elementor-element elementor-element-66c134b bg-section e-flex e-con-boxed e-con e-child"
+                data-id="66c134b" data-element_type="container"
+                data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+                <div class="e-con-inner">
+                    <div class="elementor-element elementor-element-e791399 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                        data-id="e791399" data-element_type="widget"
+                        data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                        data-widget_type="heading.default">
+                        <div class="elementor-widget-container">
+                            <h1 class="elementor-heading-title elementor-size-default">{{practitioner.name}}</h1>
+                        </div>
+                    </div>
+                    <div class="elementor-element elementor-element-4ffb559  elementor-widget elementor-widget-elementskit-breadcrumb"
+                        data-id="4ffb559" data-element_type="widget"
+                        data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                        data-widget_type="elementskit-breadcrumb.default">
+                        <div class="elementor-widget-container">
+                            <div class="ekit-wid-con">
+                                <ol class="ekit-breadcrumb">
+                                    <li class="ekit_breadcrumbs_start"><a
+                                            href="https://demo.awaikenthemes.com/dispnsary">Home</a></li>
+                                    <li class="brd_sep"><span class="separate_icon"><svg
+                                                xmlns="http://www.w3.org/2000/svg" width="5" height="11"
+                                                viewbox="0 0 5 11">
+                                                <path
+                                                    d="M0 10.4183L1.35051 5.27192L2.70102 0.125522L4.05688 0L1.35586 10.2928L0 10.4183Z"
+                                                    fill="white"></path>
+                                            </svg></span></li>
+                                    <li><a href="../index.htm" title="Our Team">Our Team</a></li>
+                                    <li class="brd_sep"><span class="separate_icon"><svg
+                                                xmlns="http://www.w3.org/2000/svg" width="5" height="11"
+                                                viewbox="0 0 5 11">
+                                                <path
+                                                    d="M0 10.4183L1.35051 5.27192L2.70102 0.125522L4.05688 0L1.35586 10.2928L0 10.4183Z"
+                                                    fill="white"></path>
+                                            </svg></span></li>
+                                    <li>Dr. Esther Howard</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="elementor-element elementor-element-7185b2e e-flex e-con-boxed e-con e-parent" data-id="7185b2e"
+        data-element_type="container">
+        <div class="e-con-inner">
+            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child"
+                data-id="a1e7451" data-element_type="container">
+                <div class="elementor-element elementor-element-a4f5a1c e-con-full sticky-column e-flex  e-con e-child"
+                    data-id="a4f5a1c" data-element_type="container"
+                    data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;}">
+                    <div class="elementor-element elementor-element-fc70a2a e-con-full e-flex e-con e-child"
+                        data-id="fc70a2a" data-element_type="container">
+                        <div class="elementor-element elementor-element-8970d6f image-anime doctor-sidebar-image at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
+                            data-id="8970d6f" data-element_type="widget"
+                            data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                            data-widget_type="image.default">
+                            <div class="elementor-widget-container">
+                                <img fetchpriority="high" decoding="async" width="440" height="545"
+                                    src="assets/wp-content/uploads/2024/12/team-1.jpg"
+                                    class="attachment-full size-full wp-image-1695" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="elementor-element elementor-element-747a9e2 e-con-full e-flex e-con e-child"
+                        data-id="747a9e2" data-element_type="container"
+                        data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+                        <div class="elementor-element elementor-element-42f691b team-sidebar-body elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
+                            data-id="42f691b" data-element_type="widget"
+                            data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                            data-widget_type="icon-list.default">
+                            <div class="elementor-widget-container">
+                                <ul class="elementor-icon-list-items">
+                                    <li class="elementor-icon-list-item">
+                                        <span class="elementor-icon-list-text"><span>Name:</span><span> {{practitioner.name}}</span>
+                                        </span>
+                                    </li>
+                                    <li class="elementor-icon-list-item">
+                                        <span class="elementor-icon-list-text"><span>Position:
+                                        </span> {{practitioner.specialization}}</span>
+                                    </li>
+                                    <li class="elementor-icon-list-item">
+                                        <span class="elementor-icon-list-text"><span>Phone:</span> {{practitioner.mobile}}</span>
+                                    </li>
+                                    <li class="elementor-icon-list-item">
+                                        <span
+                                            class="elementor-icon-list-text"><span>E-mail:</span>{{practitioner.email}}</span>
+                                    </li>
+                                    <li class="elementor-icon-list-item">
+                                        <span class="elementor-icon-list-text"><span>Experience:</span> 16
+                                            years</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="elementor-element elementor-element-d41f3cb e-con-full e-flex e-con e-child"
+                        data-id="d41f3cb" data-element_type="container"
+                        data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+                        <div class="elementor-element elementor-element-7f20297 at-heading-animation at-animation-heading-none elementor-widget elementor-widget-heading"
+                            data-id="7f20297" data-element_type="widget"
+                            data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                            data-widget_type="heading.default">
+                            <div class="elementor-widget-container">
+                                <h2 class="elementor-heading-title elementor-size-default">Follow Us:</h2>
+                            </div>
+                        </div>
+                        <div class="elementor-element elementor-element-1be55d6 doctor-sidebar-footer elementor-widget elementor-widget-elementskit-social-media"
+                            data-id="1be55d6" data-element_type="widget"
+                            data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                            data-widget_type="elementskit-social-media.default">
+                            <div class="elementor-widget-container">
+                                <div class="ekit-wid-con">
+                                    <ul class="ekit_social_media">
+                                        <li class="elementor-repeater-item-107df86">
+                                            <a href="#" aria-label="Facebook" class="twitter">
+
+                                                <i aria-hidden="true" class="fab fa-x-twitter"></i>
+                                            </a>
+                                        </li>
+                                        <li class="elementor-repeater-item-47aef19">
+                                            <a href="#" aria-label="linkedin" class="in">
+
+                                                <i aria-hidden="true" class="fab fa-linkedin-in"></i>
+                                            </a>
+                                        </li>
+                                        <li class="elementor-repeater-item-4d4df05">
+                                            <a href="#" aria-label="Pinterest" class="pinterest">
+
+                                                <i aria-hidden="true" class="icon icon-pinterest"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child"
+                data-id="eea782d" data-element_type="container">
+                <div class="elementor-element elementor-element-8a26a32 e-con-full e-flex e-con e-child"
+                    data-id="8a26a32" data-element_type="container">
+                    <div class="elementor-element elementor-element-3b3360b at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                        data-id="3b3360b" data-element_type="widget"
+                        data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                        data-widget_type="heading.default">
+                        <div class="elementor-widget-container">
+                            <h2 class="elementor-heading-title elementor-size-default">Personal biography</h2>
+                        </div>
+                    </div>
+                    <div class="elementor-element elementor-element-0875b17  elementor-widget elementor-widget-text-editor"
+                        data-id="0875b17" data-element_type="widget"
+                        data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                        data-widget_type="text-editor.default">
+                        <div class="elementor-widget-container">
+                            <p>Dr. Esther Howard is a highly experienced Psychologist with over 12 years of
+                                expertise in diagnosing and treating a wide range of eye conditions. She specializes
+                                in advanced procedures like cataract surgery, LASIK, and the management of glaucoma
+                                and retinal disorders. With a deep commitment to patient care, Dr. Carter ensures
+                                personalized treatment plans tailored to each individual&#8217;s needs. Her focus on
+                                cutting-edge techniques and compassionate care has made her a trusted name in the
+                                field of ophthalmology. Whether conducting routine eye exams or performing intricate
+                                surgeries, Dr. Carter strives to enhance vision and improve the quality of life for
+                                her patients.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,200 @@
+import { Component } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { HomeServices } from "../../../services/home-services/home-services";
+import { map, shareReplay, tap } from "rxjs/operators";
+import { Observable } from "rxjs";
+import { environment } from "../../../../environments/environment.development";
+import { CommitteeMembers } from "../committee-members/committee-members";
+import { Assistants } from "../assistants/assistants";
+import { Manufacturers } from "../manufacturers/manufacturers";
+import { Events } from "../events/events";
+import { Gallery } from "../gallery/gallery";
+import { Videos } from "../videos/videos";
+import { Practitioners } from "../practitioners/practitioners";
+import { Router } from "@angular/router";
+import { ToastrService } from "ngx-toastr";
+import { FormsModule, NgForm } from '@angular/forms';
+import { ContactUs } from "../../contact-us/contact-us";
+import { Blogs } from "../blogs/blogs";
+import { Centers } from "../centers/centers";
+import { Publications } from "../publications/publications";
+
+@Component({
+  selector: "app-home",
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    CommitteeMembers,
+    Assistants,
+    Manufacturers,
+    Events,
+    Gallery,
+    Videos,
+    Practitioners,
+    ContactUs,
+    Blogs,
+    Centers,
+    Publications
+  ],
+  templateUrl: "./home.html",
+  styleUrls: ["./home.css"],
+})
+export class Home {
+  homeData$: Observable<any>;
+  committee$: Observable<any[]>;
+  videos$: Observable<any[]>;
+  gallery$: Observable<any[]>;
+  events$: Observable<any[]>;
+  assistants$: Observable<any[]>;
+  manufacturers$: Observable<any[]>;
+  practitioners$: Observable<any[]>;
+  publications$: Observable<any[]>;
+  posts$: Observable<any[]>;
+  centers$: Observable<any[]>;
+
+  contact = {
+    name: "",
+    email: "",
+    mobile: "",
+    message: ""
+  };
+
+  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+
+  constructor(
+    private homeServices: HomeServices,
+    private router: Router,
+    private toastr: ToastrService
+  ) {
+    this.homeData$ = this.homeServices.getHomeData().pipe(
+      tap((data) => {
+        console.log("Home data:", data);
+        //this.router.navigate(["/about-us"]);
+        this.toastr.success("Standalone toast loaded!", "Success");
+      }),
+      shareReplay(1)
+    );
+
+    this.committee$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.committee_members || []).map((member: any) => ({
+          ...member,
+          image: `${this.baseUrl}/images/members/${member.image}`,
+        }))
+      ),
+      tap((data) => console.log("Committee members:", data))
+    );
+
+    this.videos$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.videos || []).map((video: any) => ({
+          ...video,
+        }))
+      ),
+      tap((data) => console.log("Videos:", data))
+    );
+
+    this.gallery$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.galleries || []).map((item: any) => ({
+          ...item,
+          image: `${this.baseUrl}/images/gallery/${item.image}`,
+        }))
+      ),
+      tap((data) => console.log("Gallery:", data))
+    );
+
+    this.assistants$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.assistants || []).map((member: any) => ({
+          ...member,
+          image: `${this.baseUrl}/images/members/${member.image}`,
+        }))
+      ),
+      tap((data) => console.log("assistants:", data))
+    );
+
+    this.practitioners$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.practitioners || []).map((member: any) => ({
+          ...member,
+          image: `${this.baseUrl}/images/members/${member.image}`,
+        }))
+      ),
+      tap((data) => console.log("practitioners:", data))
+    );
+
+    this.manufacturers$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.manufacturers || []).map((member: any) => ({
+          ...member,
+          image: `${this.baseUrl}/images/members/${member.image}`,
+        }))
+      ),
+      tap((data) => console.log("manufacturers:", data))
+    );
+
+    this.events$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.events || []).map((item: any) => ({
+          ...item,
+          image: `${this.baseUrl}/images/events/${item.image}`,
+        }))
+      ),
+      tap((data) => console.log("events:", data))
+    );
+
+    this.posts$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.posts || []).map((item: any) => ({
+          ...item,
+          image: `${this.baseUrl}/storage/${item.image}`,
+        }))
+      ),
+      tap((data) => console.log("posts:", data))
+    );
+
+    this.publications$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.publications || []).map((item: any) => ({
+          ...item,
+          image: `${this.baseUrl}/images/publications/${item.image}`,
+        }))
+      ),
+      tap((data) => console.log("publications:", data))
+    );
+
+    this.centers$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.centers || []).map((item: any) => ({
+          ...item,
+          image: `${this.baseUrl}/images/centers/${item.image}`,
+        }))
+      ),
+      tap((data) => console.log("centers:", data))
+    );
+  }
+
+  trackById(index: number, item: any): any {
+    return item.id;
+  }
+
+  submitForm(form: NgForm): void {
+    if (form.valid) {
+      this.homeServices.contactForm(this.contact).subscribe({
+        next: (res) => {
+          this.toastr.success("Your message has been sent!", "Success");
+          form.resetForm();
+        },
+        error: (err) => {
+          console.error("Contact form error:", err);
+          this.toastr.error("There was an error sending your message.", "Error");
+        }
+      });
+    } else {
+      this.toastr.error("Please fill all required fields correctly.", "Validation Error");
+    }
+  }
+  
+}
