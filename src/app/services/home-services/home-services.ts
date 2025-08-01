@@ -6,9 +6,25 @@ import { environment } from '../../../environments/environment.development';
   providedIn: 'root'
 })
 export class HomeServices {
+  private countriesCache: any[] = [];
   constructor(private http:HttpClient) { }
   getHomeData() {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/home`, {
+      withCredentials: false
+    });
+  }
+  getCountryData() {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/countries`, {
+      withCredentials: false
+    });
+  }
+  getStateData(countryId?: string | number) {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/states?country_id=${countryId}`, {
+      withCredentials: false
+    });
+  }
+  getCityData(stateId?: string | number) {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/cities?state_id=${stateId}`, {
       withCredentials: false
     });
   }

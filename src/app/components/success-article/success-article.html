@@ -1,0 +1,68 @@
+<div
+    class="wp-singular page-template page-template-elementor_header_footer page page-id-3126 wp-custom-logo wp-theme-dispnsary tt-magic-cursor elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-3126">
+    <div data-elementor-type="wp-page" data-elementor-id="3126" class="elementor elementor-3126">
+        <div class="elementor-element elementor-element-84686d2 e-flex e-con-boxed e-con e-parent" data-id="84686d2"
+            data-element_type="container">
+            <div class="e-con-inner">
+                <div class="elementor-element elementor-element-db9b336 bg-section e-flex e-con-boxed e-con e-child"
+                    data-id="db9b336" data-element_type="container" data-settings='{"background_background":"classic"}'>
+                    <div class="e-con-inner">
+                        <div class="elementor-element elementor-element-2f77eee at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                            data-id="2f77eee" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                            data-widget_type="heading.default">
+                            <div class="elementor-widget-container">
+                                <h1 class="elementor-heading-title elementor-size-default">
+                                    Image gallery
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="elementor-element elementor-element-d00ca7a e-flex e-con-boxed e-con e-parent" data-id="d00ca7a"
+            data-element_type="container">
+            <div class="e-con-inner">
+                <div class="elementor-element elementor-element-d1d7262 e-con-full e-flex e-con e-child"
+                    data-id="d1d7262" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
+                    <div class="elementor-element elementor-element-6b3d1e5 page-video-gallery elementor-widget elementor-widget-elementskit-video-gallery"
+                        data-id="6b3d1e5" data-element_type="widget"
+                        data-settings='{"ekit_column":"3","ekit_column_tablet":"2","ekit_column_mobile":"1","ekit_we_effect_on":"none"}'
+                        data-widget_type="elementskit-video-gallery.default">
+                        <div class="elementor-widget-container">
+                            <div class="ekit-wid-con">
+                                <div class="ekit-video-gallery-wrapper">
+                                    <div class="ekit-video-gallery ekit-grid ekit-column-3 ekit-column-tablet-2 ekit-column-mobile-1 ekit_play_on"
+                                        data-config='{"rtl":false,"arrows":false,"dots":false,"prevArrow":"","nextArrow":"","autoplay":false,"speed":1000,"infinite":false,"slidesPerView":4,"slidesPerGroup":"","pauseOnMouseEnter":false,"loop":false,"breakpointsInverse":true,"breakpoints":{"360":{"slidesPerView":1,"slidesPerGroup":1,"spaceBetween":10},"768":{"slidesPerView":2,"slidesPerGroup":1,"spaceBetween":10},"1024":{"slidesPerView":4,"slidesPerGroup":1,"spaceBetween":15}}}'
+                                        *ngFor="let image of (imageGallery$ | async) ?? []">
+                                        <div class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
+                                            data-id="ff49469" data-element_type="widget"
+                                            data-settings='{"ekit_we_effect_on":"none"}'
+                                            data-widget_type="image.default">
+                                            <div class="elementor-widget-container">
+                                                <div class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
+                                                    data-id="d533c9f" data-element_type="widget"
+                                                    data-settings='{"ekit_we_effect_on":"none"}'
+                                                    data-widget_type="elementskit-video.default">
+                                                    <div class="elementor-widget-container" data-fancybox="gallery"
+                                                        [attr.data-src]="image.image" [attr.data-caption]="">
+                                                        <img [src]="image.image" alt="" width="440" height="545"
+                                                            loading="lazy" decoding="async" />
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="(imageGallery$ | async)?.length === 0" class="no-results">
+                                        No team members found.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

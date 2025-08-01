@@ -1,0 +1,29 @@
+<div data-elementor-type="wp-page" data-elementor-id="3269" class="elementor elementor-3269">
+   <div class="elementor-element elementor-element-be19cc2 e-flex e-con-boxed e-con e-parent" data-id="be19cc2"
+      data-element_type="container">
+      <div class="e-con-inner">
+         <div class="elementor-element elementor-element-5869846 e-con-full e-flex e-con e-child" data-id="5869846"
+            data-element_type="container">
+            <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child" data-id="b413b14"
+               data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+               <div class="elementor-element elementor-element-c853f02 e-con-full e-flex e-con e-child m-auto"
+                  data-id="c853f02" data-element_type="container">
+                  <form [formGroup]="formData" (ngSubmit)="onClickSubmit(formData.value)" class="form-signin">
+                     <h2 class="form-signin-heading form-group col-md-12 mb-4">Sign in</h2>
+                     <label for="inputEmail" class="sr-only form-group col-md-12 mb-4">Email address</label>
+                     <input type="text" id="username" class="form-control form-group col-md-12 mb-4"
+                        formControlName="userName" placeholder="Username" required autofocus>
+                     <label for="inputPassword" class="sr-onlyform-group col-md-12 mb-4">Password</label>
+                     <input type="password" id="inputPassword" class="form-control form-group col-md-12 mb-4"
+                        formControlName="password" placeholder="Password" required>
+                     <button class="btn btn-lg btn-primary btn-block form-group col-md-12 mb-4" type="submit">Sign
+                        in</button>
+                     <span><a class="nav-link form-group col-md-12 mb-4" routerLink="/forgot-password">Forgot
+                           Password</a></span>
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>

@@ -37,7 +37,37 @@ export class MemberServices {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/centres/list?page=${page}`, {
       withCredentials: false
     });
+  } 
+  getUpcomingEventsData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/events/upcoming/list?page=${page}`, {
+      withCredentials: false
+    });
+  }
+  getPastEventsData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/events/past/list?page=${page}`, {
+      withCredentials: false
+    });
   }  
+  getTestimonialsData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/text-testimonials/list?page=${page}`, {
+      withCredentials: false
+    });
+  }
+  getVideoTestimonialData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/video-testimonials/list?page=${page}`, {
+      withCredentials: false
+    });
+  }
+  getVideoGalleryData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/gallery/video?page=${page}`, {
+      withCredentials: false
+    });
+  }
+  getImageGalleryData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/gallery/image?page=${page}`, {
+      withCredentials: false
+    });
+  }
   getBlogDetail(id:string | number) {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/post/${id}`, {
       withCredentials: false
@@ -64,7 +94,7 @@ export class MemberServices {
     });
   }
   getCommitteeMemberDetail(id:string | number) {
-    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/committee-member/${id}`, {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/committeeMember/${id}`, {
       withCredentials: false
     });
   }
@@ -81,4 +111,19 @@ export class MemberServices {
   getHealerDetail(slug: string) {
     return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/healer/details`, { slug: slug, timezone: "asia/kolkata" });
   }
+  getExpertInterviewData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/media-contents/expert-interview-video?page=${page}`, {
+      withCredentials: false
+    });
+  } 
+  getSuccessArticleData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/media-contents/patient-success-article?page=${page}`, {
+      withCredentials: false
+    });
+  } 
+  getMediaCoverageData(page: number = 1, search: string = '') {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/media-contents/media-coverage-video?page=${page}`, {
+      withCredentials: false
+    });
+  } 
 }

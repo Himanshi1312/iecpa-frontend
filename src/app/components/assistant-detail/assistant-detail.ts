@@ -14,12 +14,12 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class AssistantDetail {
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-  blogDetail$!: Observable<any>;
+  assistantDetail$!: Observable<any>;
 
   constructor(private route: ActivatedRoute, private memberServices: MemberServices) {
-    this.blogDetail$ = this.route.queryParams.pipe(
+    this.assistantDetail$ = this.route.queryParams.pipe(
       map(params => +params['id']),
-      switchMap(id => this.memberServices.getBlogDetail(id).pipe(
+      switchMap(id => this.memberServices.getAssistantDetail(id).pipe(
         map((res: any) => {
           const blog = res.response;
           return {
@@ -28,7 +28,7 @@ export class AssistantDetail {
           };
         }),
         catchError(error => {
-          console.error('Error fetching blog detail:', error);
+          console.error('Error fetching assistant detail:', error);
           return of(null);
         })
       ))

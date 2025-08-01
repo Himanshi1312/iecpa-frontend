@@ -18,6 +18,25 @@ import { PractitionerDetail } from './components/practitioner-detail/practitione
 import { CommitteeMemberDetail } from './components/committee-member-detail/committee-member-detail';
 import { ManufactureDetail } from './components/manufacture-detail/manufacture-detail';
 import { AssistantDetail } from './components/assistant-detail/assistant-detail';
+import { CenterDetail } from './components/center-detail/center-detail';
+import { Events } from './components/events/events';
+import { EventDetail } from './components/event-detail/event-detail';
+import { Testimonials } from './components/testimonials/testimonials';
+import { VideoTestimonials } from './components/video-testimonials/video-testimonials';
+import { ImageGallery } from './components/image-gallery/image-gallery';
+import { ForgotPassword } from './components/auth/forgot-password/forgot-password';
+import { ResetPassword } from './components/auth/reset-password/reset-password';
+import { ExpertInterview } from './components/expert-interview/expert-interview';
+import { SuccessArticle } from './components/success-article/success-article';
+import { MediaCoverage } from './components/media-coverage/media-coverage';
+import { RegisterPractitionerComponent } from './components/auth/register-practitioner/register-practitioner';
+import { RegisterAssistant } from './components/auth/register-assistant/register-assistant';
+import { RegisterManufacture } from './components/auth/register-manufacture/register-manufacture';
+import { LoginComponent } from './components/auth/login/login';
+import { Logout } from './components/auth/logout/logout';
+import { ProfileDetail } from './components/dashboard/profile-detail/profile-detail';
+import { CenterDetailComponent } from './components/dashboard/center-detail/center-detail';
+import { ChangePassword } from './components/dashboard/change-password/change-password';
 
 export const routes: Routes = [
   {
@@ -27,8 +46,11 @@ export const routes: Routes = [
       { path: '', component: Home },
       { path: 'our-team', component: OurTeam },
       { path: 'video-gallery', component: VideoGallery },
+      { path: 'image-gallery', component: ImageGallery },
       { path: 'about-us', component: AboutUs },
       { path: 'blogs', component: Blogs },
+      { path: 'login', component: LoginComponent },
+      { path: 'logout', component: Logout },
       { path: 'centers', component: Centers },
       { path: 'publications', component: Publications },
       { path: 'blog-detail', component: BlogDetail },
@@ -36,11 +58,27 @@ export const routes: Routes = [
       { path: 'committee-member-detail', component: CommitteeMemberDetail },
       { path: 'manufacture-detail', component: ManufactureDetail },
       { path: 'assistant-detail', component: AssistantDetail },
+      { path: 'events', component: Events },
+      { path: 'event-detail', component: EventDetail },
+      { path: 'center-detail', component: CenterDetail },
+      { path: 'testimonials', component: Testimonials },
+      { path: 'video-testimonials', component: VideoTestimonials },
       { path: 'contact-us', component: ContactUs },
       { path: 'assistants', component: AssistantsListing },
       { path: 'committee-members', component: CommitteeMembers },
       { path: 'manufacturers', component: Manufacturers },
       { path: 'practitioners', component: Practitioners },
+      { path: 'register-practitioner', component: RegisterPractitionerComponent },
+      { path: 'register-assistant', component: RegisterAssistant },
+      { path: 'register-manufacturer', component: RegisterManufacture },
+      { path: 'forgot-password', component: ForgotPassword },
+      { path: 'reset-password', component: ResetPassword },
+      { path: 'expert-interview-video', component: ExpertInterview },
+      { path: 'patient-success-article', component: SuccessArticle },
+      { path: 'media-coverage-video', component: MediaCoverage },
+      { path: 'profile-detail', component: ProfileDetail },
+      { path: 'center-detail', component: CenterDetailComponent },
+      { path: 'change-password', component: ChangePassword },
       { path: '**', component: PageNotFound },
       // { path: 'doctors', component: DoctorListComponent },
       // { path: 'complex-form', component: ComplexFormComponent },

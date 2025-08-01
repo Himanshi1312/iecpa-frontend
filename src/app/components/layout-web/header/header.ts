@@ -1,12 +1,53 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { NavigationEnd, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { Auth } from '../../../services/auth-services/auth';
+import { Router } from '@angular/router';
+import { ChangeDetectorRef } from "@angular/core";
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  standalone: true,
+  imports: [RouterLink, CommonModule],
   templateUrl: './header.html',
-  styleUrl: './header.css'
+  styleUrls: ['./header.css']
 })
-export class Header {
+export class Header implements OnInit {
+
+  authToken: string | null = null;
+
+  constructor(private authService: Auth, private router: Router, private cdr: ChangeDetectorRef) { }
+
+  ngOnInit() {
+    this.checkToken();
+
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        this.checkToken();
+      });
+  }
+
+  checkToken() {
+    this.authToken = localStorage.getItem('accessToken');
+    this.cdr.detectChanges();
+  }
+
+  logout() {
+    this.authService.logout().subscribe({
+      next: () => {
+        localStorage.removeItem('accessToken');
+        this.authToken = null;
+        this.cdr.detectChanges(); 
+        this.router.navigate(['/']);
+      },
+      error: () => {
+        this.authToken = null;
+        this.router.navigate(['/']);
+      }
+    });
+  }
+  
 
 }

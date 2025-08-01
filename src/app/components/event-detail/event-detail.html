@@ -1,0 +1,109 @@
+<main id="content" 
+class="site-main post-3638 post type-post status-publish format-standard has-post-thumbnail hentry category-uncategorized tag-healthcare tag-patient-care tag-wellness"
+*ngIf="eventDetail$ | async as event;">
+<div class="page-header bg-section"
+    style="background-image: url('assets/wp-content/uploads/2025/01/page-header-bg.png')">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-12">
+                <div class="page-header-box">
+                    <h1 class="text-anime">{{event.event_name}}</h1>
+                    <div class="post-single-meta wow fadeInUp" data-wow-delay="0.25s">
+                        <ul>
+                            <li><i class="fa-solid fa-calendar-days"></i>{{event.created_at | date}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="page-single-post">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="post-single-image">
+                    <figure class="image-anime"><img fetchpriority="high" width="800" height="450"
+                            [src]="event.image"
+                            class="attachment-large size-large wp-post-image" alt="" decoding="async"></figure>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="post-content">
+                    <div class="post-entry dispnsary-block-style" [innerHTML]="event.description"></div>
+
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <div class="post-tags">
+                                <span class="tag-links">Tags:<a href="../tag/healthcare/index.htm"
+                                        rel="tag">Healthcare</a><a href="../tag/patient-care/index.htm"
+                                        rel="tag">Patient Care</a><a href="../tag/wellness/index.htm"
+                                        rel="tag">Wellness</a></span>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="post-social-sharing">
+                                <ul>
+                                    <li><a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fdemo.awaikenthemes.com%2Fdispnsary%2Fresearch-breakthrough-in-heart-disease-treatment%2F&t=Research%20Breakthrough%20in%20Heart%20Disease%20Treatment"
+                                            rel="nofollow" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                                    </li>
+                                    <li><a href="https://api.whatsapp.com/send?text=https%3A%2F%2Fdemo.awaikenthemes.com%2Fdispnsary%2Fresearch-breakthrough-in-heart-disease-treatment%2F"
+                                            rel="nofollow" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                                    </li>
+                                    <li><a href="https://www.linkedin.com/shareArticle?mini=true&url=https://demo.awaikenthemes.com/dispnsary/research-breakthrough-in-heart-disease-treatment/&title=Research%20Breakthrough%20in%20Heart%20Disease%20Treatment&summary=Selecting%20the%20right%20dispensary%20is%20a%20critical%20decision%20in%20ensuring%20that%20you%20receive%20the%20best%20possible%20care%20and%20treatment.%20Whether%20you%27re%20seeking%20general%20healthcare%2C%20specialized%20services%2C%20or%20just%20routine%20checkups%2C%20the%20right%20dispensary%20can%20make%20all%20the%20diffe"
+                                            rel="nofollow" target="_blank"><i
+                                                class="fab fa-linkedin-in"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment-box">
+                    <section id="comments" class="comments-area">
+
+
+                        <div id="respond" class="comment-respond">
+                            <h2 id="reply-title" class="comment-reply-title">Leave a Reply <small><a
+                                        rel="nofollow" id="cancel-comment-reply-link" href="index.htm#respond"
+                                        style="display:none;">Cancel reply</a></small></h2>
+                            <form action="https://demo.awaikenthemes.com/dispnsary/wp-comments-post.php"
+                                method="post" id="commentform" class="comment-form" novalidate="">
+                                <p class="comment-notes"><span id="email-notes">Your email address will not be
+                                        published.</span> <span class="required-field-message">Required fields
+                                        are marked <span class="required">*</span></span></p>
+                                <p class="comment-form-comment"><label for="comment">Comment <span
+                                            class="required">*</span></label> <textarea id="comment"
+                                        name="comment" cols="45" rows="8" maxlength="65525"
+                                        required=""></textarea></p>
+                                <p class="comment-form-author"><label for="author">Name <span
+                                            class="required">*</span></label> <input id="author" name="author"
+                                        type="text" value="" size="30" maxlength="245" autocomplete="name"
+                                        required=""></p>
+                                <p class="comment-form-email"><label for="email">Email <span
+                                            class="required">*</span></label> <input id="email" name="email"
+                                        type="email" value="" size="30" maxlength="100"
+                                        aria-describedby="email-notes" autocomplete="email" required=""></p>
+                                <p class="comment-form-url"><label for="url">Website</label> <input id="url"
+                                        name="url" type="url" value="" size="30" maxlength="200"
+                                        autocomplete="url"></p>
+                                <p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent"
+                                        name="wp-comment-cookies-consent" type="checkbox" value="yes"> <label
+                                        for="wp-comment-cookies-consent">Save my name, email, and website in
+                                        this browser for the next time I comment.</label></p>
+                                <p class="form-submit"><input name="submit" type="submit" id="submit"
+                                        class="submit" value="Post Comment"> <input type='hidden'
+                                        name='comment_post_ID' value='3638' id='comment_post_ID'>
+                                    <input type='hidden' name='comment_parent' id='comment_parent' value='0'>
+                                </p>
+                            </form>
+                        </div><!-- #respond -->
+
+                    </section><!-- .comments-area -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>

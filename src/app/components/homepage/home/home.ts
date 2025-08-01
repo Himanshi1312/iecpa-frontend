@@ -12,17 +12,22 @@ import { Gallery } from "../gallery/gallery";
 import { Videos } from "../videos/videos";
 import { Practitioners } from "../practitioners/practitioners";
 import { Router } from "@angular/router";
+import { RouterLink } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { FormsModule, NgForm } from '@angular/forms';
 import { ContactUs } from "../../contact-us/contact-us";
 import { Blogs } from "../blogs/blogs";
 import { Centers } from "../centers/centers";
 import { Publications } from "../publications/publications";
+import { VideoTestimonials } from "../video-testimonials/video-testimonials";
+import { Testimonial } from "../testimonial/testimonial";
+import { NgSelectModule } from "@ng-select/ng-select";
 
 @Component({
   selector: "app-home",
   standalone: true,
   imports: [
+    NgSelectModule,
     CommonModule,
     FormsModule,
     CommitteeMembers,
@@ -35,7 +40,10 @@ import { Publications } from "../publications/publications";
     ContactUs,
     Blogs,
     Centers,
-    Publications
+    Publications,
+    VideoTestimonials,
+    Testimonial,
+    RouterLink
   ],
   templateUrl: "./home.html",
   styleUrls: ["./home.css"],
@@ -44,6 +52,8 @@ export class Home {
   homeData$: Observable<any>;
   committee$: Observable<any[]>;
   videos$: Observable<any[]>;
+  videosTestimonial$: Observable<any[]>;
+  testimonial$: Observable<any[]>;
   gallery$: Observable<any[]>;
   events$: Observable<any[]>;
   assistants$: Observable<any[]>;
@@ -58,6 +68,23 @@ export class Home {
     email: "",
     mobile: "",
     message: ""
+  };
+
+  options = [
+    { id: 1, name: 'Option A' },
+    { id: 2, name: 'Option B' }
+  ];
+
+  selectedOption: number | any;
+
+  // Called when user adds a new tag (custom input)
+  addCustomOption = (name: string) => {
+    const newOption = {
+      id: Math.max(...this.options.map(o => o.id)) + 1,
+      name
+    };
+    this.options.push(newOption);
+    return newOption;
   };
 
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
@@ -93,6 +120,24 @@ export class Home {
         }))
       ),
       tap((data) => console.log("Videos:", data))
+    );
+
+    this.videosTestimonial$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.video_testimonials || []).map((video: any) => ({
+          ...video,
+        }))
+      ),
+      tap((data) => console.log("videosTestimonial:", data))
+    );
+
+    this.testimonial$ = this.homeData$.pipe(
+      map((data: any) =>
+        (data?.text_testimonials || []).map((text: any) => ({
+          ...text,
+        }))
+      ),
+      tap((data) => console.log("testimonial:", data))
     );
 
     this.gallery$ = this.homeData$.pipe(

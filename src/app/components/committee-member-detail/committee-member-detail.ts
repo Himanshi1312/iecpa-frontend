@@ -14,21 +14,21 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class CommitteeMemberDetail {
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-  blogDetail$!: Observable<any>;
+  committeeMemberDetail$!: Observable<any>;
 
   constructor(private route: ActivatedRoute, private memberServices: MemberServices) {
-    this.blogDetail$ = this.route.queryParams.pipe(
+    this.committeeMemberDetail$ = this.route.queryParams.pipe(
       map(params => +params['id']),
-      switchMap(id => this.memberServices.getBlogDetail(id).pipe(
+      switchMap(id => this.memberServices.getCommitteeMemberDetail(id).pipe(
         map((res: any) => {
-          const blog = res.response;
+          const committeeMember = res.response;
           return {
-            ...blog,
-            image: `${this.baseUrl}/storage/${blog.image}`
+            ...committeeMember,
+            image: `${this.baseUrl}/storage/${committeeMember.image}`
           };
         }),
         catchError(error => {
-          console.error('Error fetching blog detail:', error);
+          console.error('Error fetching committeeMember detail:', error);
           return of(null);
         })
       ))

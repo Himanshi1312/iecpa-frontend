@@ -8,7 +8,7 @@ import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-blog-detail',
-  standalone: true, // <-- Add this if using Angular standalone components
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './blog-detail.html',
   styleUrls: ['./blog-detail.css']

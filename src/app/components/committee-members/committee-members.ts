@@ -4,10 +4,11 @@ import { MemberServices } from "../../services/member-services/member-services";
 import { environment } from "../../../environments/environment.development";
 import { catchError, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: "app-committee-members",
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: "./committee-members.html",
   styleUrl: "./committee-members.css",
 })

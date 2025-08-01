@@ -1,0 +1,271 @@
+<div data-elementor-type="wp-page" data-elementor-id="3269" class="elementor elementor-3269">
+  <div class="elementor-element elementor-element-be19cc2 e-flex e-con-boxed e-con e-parent" data-id="be19cc2"
+    data-element_type="container">
+    <div class="e-con-inner">
+      <div class="elementor-element elementor-element-5869846 e-con-full e-flex e-con e-child" data-id="5869846"
+        data-element_type="container">
+        <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child" data-id="b413b14"
+          data-element_type="container" data-settings='{"background_background":"classic"}'>
+          <div class="elementor-element elementor-element-c853f02 e-con-full e-flex e-con e-child col-12"
+            data-id="c853f02" data-element_type="container">
+            <div
+              class="elementor-element elementor-element-15c6757 section-title at-heading-animation at-animation-heading-none elementor-widget elementor-widget-heading"
+              data-id="15c6757" data-element_type="widget"
+              data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+              <div class="elementor-widget-container">
+                <h3 class="elementor-heading-title elementor-size-default">
+                  Practitioner Registration
+                </h3>
+              </div>
+            </div>
+            <div
+              class="elementor-element elementor-element-c320da3 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+              data-id="c320da3" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+              data-widget_type="heading.default"></div>
+            <div
+              class="elementor-element elementor-element-74ec625 elementor-widget elementor-widget-elementskit-contact-form7"
+              data-id="74ec625" data-element_type="widget"
+              data-settings='{"_animation":"fadeInUp","_animation_delay":200,"ekit_we_effect_on":"none"}'
+              data-widget_type="elementskit-contact-form7.default">
+              <div class="elementor-widget-container">
+                <div class="ekit-wid-con">
+                  <div class="ekit-form">
+                    <div class="wpcf7 no-js" id="wpcf7-f3274-p3269-o1" lang="en-US" dir="ltr" data-wpcf7-id="3274">
+                      <div class="screen-reader-response">
+                        <p role="status" aria-live="polite" aria-atomic="true"></p>
+                        <ul></ul>
+                      </div>
+                      <form [formGroup]="contactForm" (ngSubmit)="submitForm()" enctype="multipart/form-data">
+                        <div class="row">
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Full Name<span class="text-danger">*</span></label>
+                            <input class="form-control" formControlName="name" placeholder="Full Name" />
+                            <div class="text-danger" *ngIf="f['name'].touched && f['name'].invalid">
+                              Full Name is required.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Email Address<span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" formControlName="email"
+                              placeholder="Email Address" />
+                            <div class="text-danger" *ngIf="f['email'].touched && f['email'].invalid">
+                              Valid Email is required.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Password<span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" formControlName="password"
+                              placeholder="Password" />
+                            <div class="text-danger" *ngIf="f['password'].touched && f['password'].invalid">
+                              Valid Password is required.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Mobile Number<span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" formControlName="mobile"
+                              placeholder="Mobile Number" />
+                            <div class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].invalid">
+                              Valid mobile number required.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">WhatsApp Number</label>
+                            <input type="tel" class="form-control" formControlName="whatsapp_no"
+                              placeholder="WhatsApp Number" />
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Gender<span class="text-danger">*</span></label>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" id="genderMale" value="Male"
+                                formControlName="gender" />
+                              <label class="form-check-label" for="genderMale">Male</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" id="genderFemale" value="Female"
+                                formControlName="gender" />
+                              <label class="form-check-label" for="genderFemale">Female</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="radio" id="genderOther" value="Other"
+                                formControlName="gender" />
+                              <label class="form-check-label" for="genderOther">Other</label>
+                            </div>
+                            <div class="text-danger" *ngIf="f['gender'].touched && f['gender'].invalid">
+                              Gender is required.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Country<span class="text-danger">*</span></label>
+                            <select class="form-control" *ngIf="countries && countries.length"
+                              formControlName="country_id">
+                              <option value="">Select Country</option>
+                              <option *ngFor="let item of countries" [ngValue]="item">{{ item.name }}</option>
+                            </select>
+                            <div class="text-danger" *ngIf="f['country_id'].touched && f['country_id'].invalid">
+                              Country is required.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">State<span class="text-danger">*</span></label>
+                            <select class="form-control" formControlName="state_id">
+                              <option value="">Select State</option>
+                              <option *ngFor="let item of states" [ngValue]="item">{{ item.name }}</option>
+                            </select>
+                            <div class="text-danger" *ngIf="f['state_id'].touched && f['state_id'].invalid">
+                              State is required.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">City<span class="text-danger">*</span></label>
+                            <select class="form-control" formControlName="city_id">
+                              <option value="">Select City</option>
+                              <option *ngFor="let item of cities" [ngValue]="item">{{ item.name }}</option>
+                            </select>
+                            <div class="text-danger" *ngIf="f['city_id'].touched && f['city_id'].invalid">
+                              City is required.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Address</label>
+                            <textarea class="form-control" formControlName="address" rows="2"
+                              placeholder="Address"></textarea>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Profile Image<span class="text-danger">*</span></label>
+                            <input type="file" id="image" class="form-control" (change)="onFileChange($event, 'image')"
+                              accept=".png, .jpg, .jpeg" />
+                            <div class="text-danger" *ngIf="f['image'].touched && f['image'].hasError('required')">
+                              Image is required.
+                            </div>
+                            <div class="text-danger" *ngIf="f['image'].touched && f['image'].hasError('invalidType')">
+                              Only PNG, JPG, or JPEG files are allowed.
+                            </div>
+                            <div class="text-danger"
+                              *ngIf="f['image'].touched && f['image'].hasError('maxSizeExceeded')">
+                              Maximum allowed image size is 2MB.
+                            </div>
+                          </div>
+
+                          <div class="col-12 mt-4 mb-2">
+                            <strong>ECP Centre Details</strong>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">ECP Centre Name<span class="text-danger">*</span></label>
+                            <input class="form-control" formControlName="centre" placeholder="ECP Centre Name" />
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">ECP Centre Email<span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" formControlName="centre_email"
+                              placeholder="ECP Centre Email" />
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">ECP Centre Contact Number<span
+                                class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" formControlName="centre_contact"
+                              placeholder="ECP Centre Contact Number" />
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Centre Address</label>
+                            <textarea class="form-control" formControlName="centre_address" placeholder="Centre Address"
+                              rows="2"></textarea>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">ECP Centre Map Link<span class="text-danger">*</span></label>
+                            <input type="text" id="link" class="form-control" formControlName="link"
+                              placeholder="ECP Centre Map Link" />
+                            <div class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('required')">
+                              Link is required.
+                            </div>
+                            <div class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('invalidUrl')">
+                              Please enter a valid URL (starting with http:// or https://).
+                            </div>
+                            <div class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('pattern')">
+                              Invalid link format.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Centre Image<span class="text-danger">*</span></label>
+                            <input type="file" id="centre_image" class="form-control"
+                              (change)="onFileChange($event, 'centre_image')" accept=".png, .jpg, .jpeg" />
+                            <div class="text-danger"
+                              *ngIf="f['centre_image'].touched && f['centre_image'].hasError('required')">
+                              Image is required.
+                            </div>
+                            <div class="text-danger"
+                              *ngIf="f['centre_image'].touched && f['centre_image'].hasError('invalidType')">
+                              Only PNG, JPG, or JPEG files are allowed.
+                            </div>
+                            <div class="text-danger"
+                              *ngIf="f['centre_image'].touched && f['centre_image'].hasError('maxSizeExceeded')">
+                              Maximum allowed image size is 2MB.
+                            </div>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Doctor/Practitioner Brief Profile</label>
+                            <textarea class="form-control" formControlName="doctorProfile" rows="4"
+                              placeholder="Doctor/Practitioner Brief Profile"></textarea>
+                          </div>
+
+
+                          <div class="form-group col-md-4 mb-4">
+                            <label style="display: flex;">Other Information</label>
+                            <textarea class="form-control" formControlName="otherInfo" rows="4"
+                              placeholder="Other Information"></textarea>
+                          </div>
+
+
+                          <div class="col-md-12 form-btn">
+                            <button class="btn btn-primary" type="submit" [disabled]="contactForm.invalid">
+                              Submit Now
+                            </button>
+                          </div>
+
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

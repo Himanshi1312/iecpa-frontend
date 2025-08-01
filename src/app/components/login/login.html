@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center" style="padding-top: 40px;">
+        <div class="container box shadow p-4 rounded" style="max-width: 400px; margin: 0 auto; background-color: #f9f9f9;">
+          <div class="row">
+            <div class="col-12" style="text-align: center;">
+              <form [formGroup]="formData" (ngSubmit)="onClickSubmit(formData.value)" class="form-signin">
+                <h2 class="form-signin-heading mb-4">Please sign in</h2>
+  
+                <!-- Username Field -->
+                <label for="username" class="sr-only">Username</label>
+                <input
+                  type="text"
+                  id="username"
+                  class="form-control mb-3"
+                  formControlName="userName"
+                  placeholder="Username"
+                  required
+                  autofocus
+                />
+  
+                <!-- Password Field -->
+                <label for="inputPassword" class="sr-only">Password</label>
+                <input
+                  type="password"
+                  id="inputPassword"
+                  class="form-control mb-3"
+                  formControlName="password"
+                  placeholder="Password"
+                  required
+                />
+  
+                <!-- Submit Button -->
+                <button class="btn btn-lg btn-primary btn-block w-100 mb-3" type="submit">
+                  Sign in
+                </button>
+  
+                <!-- Forgot Password Link -->
+                <span>
+                  <a class="nav-link p-0 text-primary" routerLink="/forgot-password">Forgot Password?</a>
+                </span>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

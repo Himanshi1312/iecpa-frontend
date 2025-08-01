@@ -4,11 +4,12 @@ import { MemberServices } from "../../services/member-services/member-services";
 import { environment } from "../../../environments/environment.development";
 import { catchError, map, shareReplay, tap, switchMap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject } from "rxjs";
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: "app-assistants-listing",
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: "./assistants-listing.html",
   styleUrl: "./assistants-listing.css",
 })

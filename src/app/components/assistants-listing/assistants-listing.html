@@ -39,10 +39,12 @@
                         <div class="elementor-element elementor-element-addcfc3 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
                             data-id="addcfc3" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                             data-widget_type="image.default">
+                            <a [routerLink]="['/assistant-detail']" [queryParams]="{ id: member.id }">
                             <div class="elementor-widget-container">
                                 <img fetchpriority="high" decoding="async" width="440" height="545" [src]="member.image"
                                     class="attachment-full size-full wp-image-1695" alt="" />
                             </div>
+                        </a>
                         </div>
                         <div class="elementor-element elementor-element-2342888 e-con-full team-body e-flex e-con e-child"
                             data-id="2342888" data-element_type="container"
@@ -83,7 +85,7 @@
                                     <div class="elementor-icon-box-wrapper">
                                         <div class="elementor-icon-box-content">
                                             <h3 class="elementor-icon-box-title">
-                                                <a href="dr-esther-howard/index.htm">
+                                                <a [routerLink]="['/assistant-detail']" [queryParams]="{ id: member.id }">
                                                     {{member.name}}
                                                 </a>
                                             </h3>

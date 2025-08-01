@@ -1,52 +1,74 @@
 <main id="content" class="site-main">
-    <div class="page-content">
-        <div class="page-blog-archive">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div *ngFor="let publication of (publications$ | async) ?? []" class="row">
-                            <div class="col-lg-4 col-md-6">
-                                <div class="post-item  ">
-                                    <div class="post-item-body">
-                                        <div class="post-item-meta">
-                                            <ul>
-                                                <li>{{publication.created_at | date}}</li>
-                                            </ul>
-                                        </div>
-                                        <div class="post-item-content">
-                                            <h2><a
-                                                    href="#" (click)="openPdfInNewTab(publication.path)">{{publication.name}}</a>
-                                            </h2>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div *ngIf="(publications$ | async)?.length === 0" class="no-results">
-                            No team members found.
-                          </div>
+  <div class="page-content">
+    <div class="page-blog-archive">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div
+              *ngFor="let publication of (publications$ | async) ?? []"
+              class="row"
+            >
+              <div class="col-lg-4 col-md-6">
+                <div class="post-item">
+                  <div class="post-item-body">
+                    <div class="post-item-meta">
+                      <ul>
+                        <li>{{ publication.created_at | date }}</li>
+                      </ul>
                     </div>
+                    <div class="post-item-content">
+                      <h2>
+                        <a
+                          href="#"
+                          (click)="openPdfInNewTab(publication.path)"
+                          >{{ publication.name }}</a
+                        >
+                      </h2>
+                    </div>
+                  </div>
                 </div>
+              </div>
             </div>
+            <div
+              *ngIf="(publications$ | async)?.length === 0"
+              class="no-results"
+            >
+              No team members found.
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-    <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
-        <ul class="pagination justify-content-center">
-            <li class="page-item" [class.disabled]="state.page === 1">
-                <a class="page-link" href="#" (click)="goToPage(state.page - 1)" aria-label="Previous">
-                    <span aria-hidden="true">&laquo;</span>
-                </a>
-            </li>
-            <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index"
-                [class.active]="state.page === i + 1">
-                <a class="page-link" href="#" (click)="goToPage(i + 1)">{{ i + 1 }}</a>
-            </li>
-            <li class="page-item" [class.disabled]="state.page === totalPages">
-                <a class="page-link" href="#" (click)="goToPage(state.page + 1)" aria-label="Next">
-                    <span aria-hidden="true">&raquo;</span>
-                </a>
-            </li>
-
-        </ul>
-    </nav>
+  </div>
+  <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="state.page === 1">
+        <a
+          class="page-link"
+          href="#"
+          (click)="goToPage(state.page - 1)"
+          aria-label="Previous"
+        >
+          <span aria-hidden="true">&laquo;</span>
+        </a>
+      </li>
+      <li
+        class="page-item"
+        *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.active]="state.page === i + 1"
+      >
+        <a class="page-link" href="#" (click)="goToPage(i + 1)">{{ i + 1 }}</a>
+      </li>
+      <li class="page-item" [class.disabled]="state.page === totalPages">
+        <a
+          class="page-link"
+          href="#"
+          (click)="goToPage(state.page + 1)"
+          aria-label="Next"
+        >
+          <span aria-hidden="true">&raquo;</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
 </main>

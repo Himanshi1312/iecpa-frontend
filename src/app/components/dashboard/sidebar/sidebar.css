@@ -1,0 +1,22 @@
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background-color: #506CD7;
+    color: #fff;
+    padding-top: 20px;
+  }
+  
+  .sidebar ul {
+    list-style: none;
+  }
+  
+  .sidebar ul li {
+    padding: 15px 20px;
+    cursor: pointer;
+  }
+  
+  .sidebar ul li.active,
+  .sidebar ul li:hover {
+    background-color: #506CD7;
+  }
+  
