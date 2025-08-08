@@ -1400,7 +1400,7 @@ footer.footer{
 }
 
 .post-entry blockquote{
-	background: var(--e-global-color-secondary) url('assets/images/icon-blockquote.svg') no-repeat;
+	background: var(--e-global-color-secondary) url('/assets/images/icon-blockquote.svg') no-repeat;
 	background-position: 35px 30px;
     background-size: 58px;
     border-radius: 26px;
@@ -3643,7 +3643,7 @@ body.admin-bar .main-header.ekit-sticky--effects{
 	left: 0;
 	bottom: 0;
 	transform: translateY(-50%);
-	background: url("assets/images/icon-sub-heading.svg")no-repeat left center;
+	background: url("/assets/images/icon-sub-heading.svg")no-repeat left center;
 	width: 24px;
 	height: 24px;
 	background-size: cover;

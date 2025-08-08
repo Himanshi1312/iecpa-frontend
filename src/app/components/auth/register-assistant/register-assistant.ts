@@ -213,7 +213,7 @@ export class RegisterAssistant {
     this.authService.register(formData).subscribe({
       next: (response) => {
         console.log("Form submitted successfully:", response);
-        this.router.navigate(["/"]);
+        this.router.navigate(["/dashboard"]);
       },
       error: (error) => {
         console.error("Form submission failed:", error);

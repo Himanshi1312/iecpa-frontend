@@ -38,9 +38,10 @@ export class Header implements OnInit {
     this.authService.logout().subscribe({
       next: () => {
         localStorage.removeItem('accessToken');
+        localStorage.removeItem('isUserLoggedIn');
         this.authToken = null;
         this.cdr.detectChanges(); 
-        this.router.navigate(['/']);
+        this.router.navigate(['/login']);
       },
       error: () => {
         this.authToken = null;

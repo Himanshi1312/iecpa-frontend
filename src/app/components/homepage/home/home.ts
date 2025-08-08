@@ -14,7 +14,7 @@ import { Practitioners } from "../practitioners/practitioners";
 import { Router } from "@angular/router";
 import { RouterLink } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormsModule, NgForm } from "@angular/forms";
 import { ContactUs } from "../../contact-us/contact-us";
 import { Blogs } from "../blogs/blogs";
 import { Centers } from "../centers/centers";
@@ -43,7 +43,7 @@ import { NgSelectModule } from "@ng-select/ng-select";
     Publications,
     VideoTestimonials,
     Testimonial,
-    RouterLink
+    RouterLink,
   ],
   templateUrl: "./home.html",
   styleUrls: ["./home.css"],
@@ -67,12 +67,12 @@ export class Home {
     name: "",
     email: "",
     mobile: "",
-    message: ""
+    message: "",
   };
 
   options = [
-    { id: 1, name: 'Option A' },
-    { id: 2, name: 'Option B' }
+    { id: 1, name: "Option A" },
+    { id: 2, name: "Option B" },
   ];
 
   selectedOption: number | any;
@@ -80,8 +80,8 @@ export class Home {
   // Called when user adds a new tag (custom input)
   addCustomOption = (name: string) => {
     const newOption = {
-      id: Math.max(...this.options.map(o => o.id)) + 1,
-      name
+      id: Math.max(...this.options.map((o) => o.id)) + 1,
+      name,
     };
     this.options.push(newOption);
     return newOption;
@@ -96,9 +96,9 @@ export class Home {
   ) {
     this.homeData$ = this.homeServices.getHomeData().pipe(
       tap((data) => {
-        console.log("Home data:", data);
-        //this.router.navigate(["/about-us"]);
-        this.toastr.success("Standalone toast loaded!", "Success");
+        // console.log("Home data:", data);
+        // //this.router.navigate(["/about-us"]);
+        // this.toastr.success("Standalone toast loaded!", "Success");
       }),
       shareReplay(1)
     );
@@ -233,13 +233,17 @@ export class Home {
           form.resetForm();
         },
         error: (err) => {
-          console.error("Contact form error:", err);
-          this.toastr.error("There was an error sending your message.", "Error");
-        }
+          this.toastr.error(
+            "There was an error sending your message.",
+            "Error"
+          );
+        },
       });
     } else {
-      this.toastr.error("Please fill all required fields correctly.", "Validation Error");
+      this.toastr.error(
+        "Please fill all required fields correctly.",
+        "Validation Error"
+      );
     }
   }
-  
 }

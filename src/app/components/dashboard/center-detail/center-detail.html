@@ -1,1 +1,97 @@
-<p>center-detail works!</p>
+<div *ngIf="loading" class="loading-indicator" style="padding:20px; font-weight:bold;">
+    Loading profile data...
+</div>
+
+<main *ngIf="!loading && profileData as profile" class="main-content p-5">
+    <h2>My Center</h2>
+
+    <div class="profile-section">
+        <form class="profile-form row" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-group col-md-4 mb-4">
+                <label style="display: flex;">
+                    ECP Centre Name<span class="text-danger">*</span>
+                </label>
+                <input class="form-control" formControlName="centre" placeholder="ECP Centre Name" />
+                <div class="text-danger" *ngIf="f['centre'].touched && f['centre'].invalid">
+                    Centre name is required.
+                </div>
+            </div>
+
+            <div class="form-group col-md-4 mb-4">
+                <label style="display: flex;">
+                    ECP Centre Email<span class="text-danger">*</span>
+                </label>
+                <input type="email" class="form-control" formControlName="centre_email"
+                    placeholder="ECP Centre Email" />
+                <div class="text-danger" *ngIf="f['centre_email'].touched && f['centre_email'].invalid">
+                    Valid email is required.
+                </div>
+            </div>
+
+            <div class="form-group col-md-4 mb-4">
+                <label style="display: flex;">
+                    ECP Centre Contact Number<span class="text-danger">*</span>
+                </label>
+                <input type="tel" class="form-control" formControlName="centre_contact"
+                    placeholder="ECP Centre Contact Number" />
+                <div class="text-danger" *ngIf="f['centre_contact'].touched && f['centre_contact'].invalid">
+                    Valid contact number is required.
+                </div>
+            </div>
+
+            <div class="form-group col-md-4 mb-4">
+                <label style="display: flex;">
+                    Centre Address
+                </label>
+                <textarea class="form-control" formControlName="centre_address" placeholder="Centre Address"
+                    rows="2"></textarea>
+            </div>
+
+            <div class="form-group col-md-4 mb-4">
+                <label style="display: flex;">
+                    ECP Centre Map Link<span class="text-danger">*</span>
+                </label>
+                <input type="text" id="link" class="form-control" formControlName="link"
+                    placeholder="ECP Centre Map Link" />
+                <div class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('required')">
+                    Link is required.
+                </div>
+                <div class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('pattern')">
+                    Please enter a valid URL (starting with http:// or https://).
+                </div>
+            </div>
+
+            <div class="form-group col-md-4 mb-4">
+                <label style="display: flex;">
+                    Centre Image<span class="text-danger">*</span>
+                </label>
+                <input type="file" id="centre_image" class="form-control"
+                    (change)="onFileChange($event, 'centre_image')" accept=".png, .jpg, .jpeg" />
+                <div class="text-danger" *ngIf="f['centre_image'].touched && f['centre_image'].hasError('required')">
+                    Image is required.
+                </div>
+                <div class="text-danger" *ngIf="f['centre_image'].touched && f['centre_image'].hasError('invalidType')">
+                    Only PNG, JPG, or JPEG files are allowed.
+                </div>
+                <div class="text-danger"
+                    *ngIf="f['centre_image'].touched && f['centre_image'].hasError('maxSizeExceeded')">
+                    Maximum allowed image size is 2MB.
+                </div>
+            </div>
+
+            <div class="form-group col-md-12 mb-4" *ngIf="imagePreviewUrl">
+                <label>Image Preview:</label><br />
+                <img [src]="imagePreviewUrl" alt="Preview"
+                    style="max-height: 200px; border: 1px solid #ccc; padding: 5px;" />
+            </div>
+
+            <div class="form-group col-md-12">
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+    </div>
+</main>
