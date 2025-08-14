@@ -1,58 +1,60 @@
 <div class="container mt-5" *ngIf="bankDetail$ | async as bankDetail;">
 
-    <h2 class="mb-4">Choose Your Payment Method</h2>
-  
-    <div class="card mb-4 shadow-sm">
-      <div class="card-header bg-primary text-white">
-        <h5 class="mb-0">1. Pay via PayPal</h5>
-      </div>
-      <div class="card-body">
-        <p class="mb-3">Click the button below to proceed to the secure PayPal payment gateway.</p>
-        <a href="https://www.paypal.com/your-paypal-link" target="_blank" class="btn btn-primary">
-          Pay with PayPal
-        </a>
-      </div>
+  <h2 class="mb-4">Choose Your Payment Method</h2>
+
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">1. Pay via PayPal</h5>
     </div>
-  
-    <div class="card shadow-sm">
-      <div class="card-header bg-secondary text-white">
-        <h5 class="mb-0">2. Offline / Manual Bank Payment</h5>
+    <div class="card-body">
+      <p class="mb-3">Click the button below to proceed to the secure PayPal payment gateway.</p>
+      <div class="payment-container">
+        <div id="paypal-button-container" class="paypal-button"></div>
       </div>
-      <div class="card-body">
-  
-        <p class="mb-3">Transfer the payment to the following bank account:</p>
-  
-        <ul class="list-group list-group-flush mb-4">
-          <li class="list-group-item">
-            <strong>Bank Name:</strong> {{ bankDetail.bank_name }}
-          </li>
-          <li class="list-group-item">
-            <strong>Account Holder:</strong> {{ bankDetail.beneficiary_name }}
-          </li>
-          <li class="list-group-item">
-            <strong>Account Number:</strong> {{ bankDetail.account_no }}
-          </li>
-          <li class="list-group-item">
-            <strong>Account Type:</strong> {{ bankDetail.account_type }}
-          </li>
-          <li class="list-group-item">
-            <strong>IFSC Code:</strong> {{ bankDetail.ifsc_code }}
-          </li>
-          <li class="list-group-item" *ngIf="bankDetail.gst_no">
-            <strong>GST No:</strong> {{ bankDetail.gst_no }}
-          </li>
-          <li class="list-group-item" *ngIf="bankDetail.pan_no">
-            <strong>PAN No:</strong> {{ bankDetail.pan_no }}
-          </li>
-          <li class="list-group-item">
-            <strong>Registered Address:</strong> {{ bankDetail.address }}
-          </li>
-          <li class="list-group-item">
-            <strong>Contact:</strong> {{ bankDetail.telephone_no }}
-          </li>
-        </ul>
-      </div>
+
     </div>
   </div>
 
-  
+  <div class="card shadow-sm">
+    <div class="card-header bg-secondary text-white">
+      <h5 class="mb-0">2. Offline / Manual Bank Payment</h5>
+    </div>
+    <div class="card-body">
+
+      <p class="mb-3">Transfer the payment to the following bank account:</p>
+
+      <ul class="list-group list-group-flush mb-4">
+        <li class="list-group-item">
+          <strong>Bank Name:</strong> {{ bankDetail.bank_name }}
+        </li>
+        <li class="list-group-item">
+          <strong>Bank Name:</strong> {{ bankDetail.bank_branch }}
+        </li>
+        <li class="list-group-item">
+          <strong>Account Holder:</strong> {{ bankDetail.beneficiary_name }}
+        </li>
+        <li class="list-group-item">
+          <strong>Account Number:</strong> {{ bankDetail.account_no }}
+        </li>
+        <li class="list-group-item">
+          <strong>Account Type:</strong> {{ bankDetail.account_type }}
+        </li>
+        <li class="list-group-item">
+          <strong>IFSC Code:</strong> {{ bankDetail.ifsc_code }}
+        </li>
+        <li class="list-group-item" *ngIf="bankDetail.gst_no">
+          <strong>GST No:</strong> {{ bankDetail.gst_no }}
+        </li>
+        <li class="list-group-item" *ngIf="bankDetail.pan_no">
+          <strong>PAN No:</strong> {{ bankDetail.pan_no }}
+        </li>
+        <li class="list-group-item">
+          <strong>Registered Address:</strong> {{ bankDetail.address }}
+        </li>
+        <li class="list-group-item">
+          <strong>Contact:</strong> {{ bankDetail.telephone_no }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

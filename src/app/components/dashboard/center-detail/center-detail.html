@@ -3,7 +3,7 @@
 </div>
 
 <main *ngIf="!loading && profileData as profile" class="main-content p-5">
-    <h2>My Center</h2>
+    <h2 class="mb-5">My Center</h2>
 
     <div class="profile-section">
         <form class="profile-form row" [formGroup]="profileForm" (ngSubmit)="onSubmit()">

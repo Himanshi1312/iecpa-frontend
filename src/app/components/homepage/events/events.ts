@@ -1,10 +1,11 @@
 import { Component, Input } from "@angular/core";
 import { Observable } from "rxjs";
 import { CommonModule } from "@angular/common";
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-events',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './events.html',
   styleUrl: './events.css'
 })

@@ -1,4 +1,4 @@
-<div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent" data-id="cf3ac54"
+<div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent mb-5" data-id="cf3ac54"
     data-element_type="container">
     <div class="e-con-inner">
         <div class="elementor-element elementor-element-ec0322e e-con-full e-flex e-con e-child" data-id="ec0322e"
@@ -86,6 +86,22 @@
                         </div>
                         <div *ngIf="(data | async)?.length === 0" class="no-results">
                             No events found.
+                        </div>
+                        <div *ngIf="(data | async)?.length !== 0"
+                            class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button d-flex justify-content-center"
+                            data-id="d9583aa" data-element_type="widget"
+                            data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
+                            data-widget_type="button.default">
+                            <div class="elementor-widget-container">
+                                <div class="elementor-button-wrapper">
+                                    <a class="elementor-button elementor-button-link elementor-size-sm"
+                                        routerLink="/blogs">
+                                        <span class="elementor-button-content-wrapper">
+                                            <span class="elementor-button-text">View More</span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

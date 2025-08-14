@@ -84,8 +84,24 @@
                                 </div>
                             </div>
                         </div>
-                        <div *ngIf="(data | async)?.length === 0" class="no-results">
-                            No events found.
+                        <div *ngIf="(data | async)?.length === 0" class="no-results text-center">
+                            No center found.
+                        </div>
+                    </div>
+                    <div *ngIf="(data | async)?.length !== 0"
+                        class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
+                        data-id="d9583aa" data-element_type="widget"
+                        data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
+                        data-widget_type="button.default">
+                        <div class="elementor-widget-container">
+                            <div class="elementor-button-wrapper">
+                                <a class="elementor-button elementor-button-link elementor-size-sm"
+                                    routerLink="/centers">
+                                    <span class="elementor-button-content-wrapper">
+                                        <span class="elementor-button-text">View More</span>
+                                    </span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>

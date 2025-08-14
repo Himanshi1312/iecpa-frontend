@@ -36,7 +36,7 @@ export class Events {
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
               ...member,
-              image: `${this.baseUrl}/images/events/${member.image}`,
+              image: `${this.baseUrl}/storage/events/${member.image}`,
             }))
           ),
           catchError((error) => {
@@ -58,7 +58,7 @@ export class Events {
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
               ...member,
-              image: `${this.baseUrl}/images/events/${member.image}`,
+              image: `${this.baseUrl}/storage/events/${member.image}`,
             }))
           ),
           catchError((error) => {

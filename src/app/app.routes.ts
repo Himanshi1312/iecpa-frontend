@@ -39,7 +39,6 @@ import { CenterDetailComponent } from "./components/dashboard/center-detail/cent
 import { ChangePassword } from "./components/dashboard/change-password/change-password";
 import { SidebarLayout } from "./components/dashboard/sidebar-layout/sidebar-layout";
 import { authenticateGuard } from "./guard/authenticate-guard";
-import { PaymentTest } from "./components/payment-test/payment-test";
 import { Payment } from "./components/dashboard/payment/payment";
 
 export const routes: Routes = [
@@ -76,7 +75,6 @@ export const routes: Routes = [
       { path: "committee-members", component: CommitteeMembers },
       { path: "manufacturers", component: Manufacturers },
       { path: "practitioners", component: Practitioners },
-      { path: "payment", component: PaymentTest },
 
       {
         path: "register-practitioner",

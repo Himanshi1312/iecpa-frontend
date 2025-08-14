@@ -25,7 +25,7 @@ export class EventDetail {
           const event = res.response;
           return {
             ...event,
-            image: `${this.baseUrl}/images/events/${event.image}`
+            image: `${this.baseUrl}/storage/events/${event.image}`
           };
         }),
         catchError(error => {

@@ -33,7 +33,7 @@ export class Manufacturers {
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
               ...member,
-              image: `${this.baseUrl}/images/members/${member.image}`,
+              image: `${this.baseUrl}/storage/members/${member.image}`,
             }))
           ),
           catchError((error) => {

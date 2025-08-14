@@ -1,7 +1,7 @@
-import { Component } from "@angular/core";
-import { CommonModule } from "@angular/common";
+import { Component, Inject, PLATFORM_ID, OnInit } from "@angular/core";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { HomeServices } from "../../../services/home-services/home-services";
-import { map, shareReplay, tap } from "rxjs/operators";
+import { map, shareReplay } from "rxjs/operators";
 import { Observable } from "rxjs";
 import { environment } from "../../../../environments/environment.development";
 import { CommitteeMembers } from "../committee-members/committee-members";
@@ -11,8 +11,7 @@ import { Events } from "../events/events";
 import { Gallery } from "../gallery/gallery";
 import { Videos } from "../videos/videos";
 import { Practitioners } from "../practitioners/practitioners";
-import { Router } from "@angular/router";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { FormsModule, NgForm } from "@angular/forms";
 import { ContactUs } from "../../contact-us/contact-us";
@@ -22,6 +21,7 @@ import { Publications } from "../publications/publications";
 import { VideoTestimonials } from "../video-testimonials/video-testimonials";
 import { Testimonial } from "../testimonial/testimonial";
 import { NgSelectModule } from "@ng-select/ng-select";
+import { Meta, Title } from "@angular/platform-browser";
 
 @Component({
   selector: "app-home",
@@ -48,20 +48,20 @@ import { NgSelectModule } from "@ng-select/ng-select";
   templateUrl: "./home.html",
   styleUrls: ["./home.css"],
 })
-export class Home {
-  homeData$: Observable<any>;
-  committee$: Observable<any[]>;
-  videos$: Observable<any[]>;
-  videosTestimonial$: Observable<any[]>;
-  testimonial$: Observable<any[]>;
-  gallery$: Observable<any[]>;
-  events$: Observable<any[]>;
-  assistants$: Observable<any[]>;
-  manufacturers$: Observable<any[]>;
-  practitioners$: Observable<any[]>;
-  publications$: Observable<any[]>;
-  posts$: Observable<any[]>;
-  centers$: Observable<any[]>;
+export class Home implements OnInit {
+  homeData$!: Observable<any>;
+  committee$!: Observable<any[]>;
+  videos$!: Observable<any[]>;
+  videosTestimonial$!: Observable<any[]>;
+  testimonial$!: Observable<any[]>;
+  gallery$!: Observable<any[]>;
+  events$!: Observable<any[]>;
+  assistants$!: Observable<any[]>;
+  manufacturers$!: Observable<any[]>;
+  practitioners$!: Observable<any[]>;
+  publications$!: Observable<any[]>;
+  posts$!: Observable<any[]>;
+  centers$!: Observable<any[]>;
 
   contact = {
     name: "",
@@ -77,7 +77,6 @@ export class Home {
 
   selectedOption: number | any;
 
-  // Called when user adds a new tag (custom input)
   addCustomOption = (name: string) => {
     const newOption = {
       id: Math.max(...this.options.map((o) => o.id)) + 1,
@@ -92,102 +91,125 @@ export class Home {
   constructor(
     private homeServices: HomeServices,
     private router: Router,
-    private toastr: ToastrService
-  ) {
-    this.homeData$ = this.homeServices.getHomeData().pipe(
-      tap((data) => {
-        // console.log("Home data:", data);
-        // //this.router.navigate(["/about-us"]);
-        // this.toastr.success("Standalone toast loaded!", "Success");
-      }),
-      shareReplay(1)
-    );
+    private toastr: ToastrService,
+    private meta: Meta,
+    private title: Title,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
+
+  ngOnInit() {
+    // ✅ Get meta info (works in SSR)
+    this.homeServices.getSettings().subscribe({
+      next: (seo) => {
+        this.title.setTitle(seo.response.meta_title || "Default Title");
+
+        this.meta.updateTag({
+          name: "description",
+          content: seo.response.meta_description || "",
+        });
+        this.meta.updateTag({
+          name: "keywords",
+          content: seo.response.meta_keywords || "",
+        });
+        this.meta.updateTag({
+          property: "og:title",
+          content: seo.response.meta_title || "",
+        });
+        this.meta.updateTag({
+          property: "og:description",
+          content: seo.response.meta_description || "",
+        });
+        this.meta.updateTag({
+          property: "og:image",
+          content: seo.response.meta_image || "",
+        });
+
+        // ✅ Only set URL on browser
+        if (isPlatformBrowser(this.platformId)) {
+          this.meta.updateTag({
+            property: "og:url",
+            content: window.location.href,
+          });
+        }
+      },
+      error: (err) => {
+        console.error("Failed to load meta settings:", err);
+      },
+    });
+
+    // ✅ Home data observable
+    this.homeData$ = this.homeServices.getHomeData().pipe(shareReplay(1));
 
     this.committee$ = this.homeData$.pipe(
       map((data: any) =>
         (data?.committee_members || []).map((member: any) => ({
           ...member,
-          image: `${this.baseUrl}/images/members/${member.image}`,
+          image: `${this.baseUrl}/storage/${member.image}`,
         }))
-      ),
-      tap((data) => console.log("Committee members:", data))
+      )
     );
 
     this.videos$ = this.homeData$.pipe(
       map((data: any) =>
-        (data?.videos || []).map((video: any) => ({
-          ...video,
-        }))
-      ),
-      tap((data) => console.log("Videos:", data))
+        (data?.videos || []).map((video: any) => ({ ...video }))
+      )
     );
 
     this.videosTestimonial$ = this.homeData$.pipe(
       map((data: any) =>
-        (data?.video_testimonials || []).map((video: any) => ({
-          ...video,
-        }))
-      ),
-      tap((data) => console.log("videosTestimonial:", data))
+        (data?.video_testimonials || []).map((video: any) => ({ ...video }))
+      )
     );
 
     this.testimonial$ = this.homeData$.pipe(
       map((data: any) =>
-        (data?.text_testimonials || []).map((text: any) => ({
-          ...text,
-        }))
-      ),
-      tap((data) => console.log("testimonial:", data))
+        (data?.text_testimonials || []).map((text: any) => ({ ...text }))
+      )
     );
 
     this.gallery$ = this.homeData$.pipe(
       map((data: any) =>
         (data?.galleries || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/images/gallery/${item.image}`,
+          image: `${this.baseUrl}/storage/${item.image}`,
         }))
-      ),
-      tap((data) => console.log("Gallery:", data))
+      )
     );
 
     this.assistants$ = this.homeData$.pipe(
       map((data: any) =>
         (data?.assistants || []).map((member: any) => ({
           ...member,
-          image: `${this.baseUrl}/images/members/${member.image}`,
+          image: `${this.baseUrl}/storage/${member.image}`,
         }))
-      ),
-      tap((data) => console.log("assistants:", data))
+      )
     );
 
     this.practitioners$ = this.homeData$.pipe(
       map((data: any) =>
         (data?.practitioners || []).map((member: any) => ({
           ...member,
-          image: `${this.baseUrl}/images/members/${member.image}`,
+          image: `${this.baseUrl}/storage/${member.image}`,
         }))
-      ),
-      tap((data) => console.log("practitioners:", data))
+      )
     );
 
     this.manufacturers$ = this.homeData$.pipe(
       map((data: any) =>
         (data?.manufacturers || []).map((member: any) => ({
           ...member,
-          image: `${this.baseUrl}/images/members/${member.image}`,
+          image: `${this.baseUrl}/storage/${member.image}`,
         }))
-      ),
-      tap((data) => console.log("manufacturers:", data))
+      )
     );
 
     this.events$ = this.homeData$.pipe(
       map((data: any) =>
         (data?.events || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/images/events/${item.image}`,
+          image: `${this.baseUrl}/storage/${item.image}`,
         }))
-      ),
-      tap((data) => console.log("events:", data))
+      )
     );
 
     this.posts$ = this.homeData$.pipe(
@@ -196,28 +218,25 @@ export class Home {
           ...item,
           image: `${this.baseUrl}/storage/${item.image}`,
         }))
-      ),
-      tap((data) => console.log("posts:", data))
+      )
     );
 
     this.publications$ = this.homeData$.pipe(
       map((data: any) =>
         (data?.publications || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/images/publications/${item.image}`,
+          image: `${this.baseUrl}/storage/${item.image}`,
         }))
-      ),
-      tap((data) => console.log("publications:", data))
+      )
     );
 
     this.centers$ = this.homeData$.pipe(
       map((data: any) =>
-        (data?.centers || []).map((item: any) => ({
+        (data?.centres || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/images/centers/${item.image}`,
+          image: `${this.baseUrl}/storage/${item.image}`,
         }))
-      ),
-      tap((data) => console.log("centers:", data))
+      )
     );
   }
 
@@ -228,11 +247,11 @@ export class Home {
   submitForm(form: NgForm): void {
     if (form.valid) {
       this.homeServices.contactForm(this.contact).subscribe({
-        next: (res) => {
+        next: () => {
           this.toastr.success("Your message has been sent!", "Success");
           form.resetForm();
         },
-        error: (err) => {
+        error: () => {
           this.toastr.error(
             "There was an error sending your message.",
             "Error"
