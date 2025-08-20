@@ -68,7 +68,7 @@
           <a
             class="page-link"
             href="#"
-            (click)="goToPage(state.page - 1)"
+            (click)="goToPage(state.page - 1); $event.preventDefault()"
             aria-label="Previous"
           >
             <span aria-hidden="true">&laquo;</span>
@@ -79,13 +79,19 @@
           *ngFor="let page of [].constructor(totalPages); let i = index"
           [class.active]="state.page === i + 1"
         >
-          <a class="page-link" href="#" (click)="goToPage(i + 1)">{{ i + 1 }}</a>
+          <a
+            class="page-link"
+            href="#"
+            (click)="goToPage(i + 1); $event.preventDefault()"
+          >
+            {{ i + 1 }}
+          </a>
         </li>
         <li class="page-item" [class.disabled]="state.page === totalPages">
           <a
             class="page-link"
             href="#"
-            (click)="goToPage(state.page + 1)"
+            (click)="goToPage(state.page + 1); $event.preventDefault()"
             aria-label="Next"
           >
             <span aria-hidden="true">&raquo;</span>
@@ -93,5 +99,6 @@
         </li>
       </ul>
     </nav>
+    
   </main>
   

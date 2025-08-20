@@ -34,7 +34,7 @@ export class CommitteeMembers {
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
               ...member,
-              image: `${this.baseUrl}/storage/members/${member.image}`,
+              image: `${this.baseUrl}/storage/${member.image}`,
             }))
           ),
           catchError((error) => {

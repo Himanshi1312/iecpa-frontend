@@ -30,7 +30,7 @@ export class Centers {
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({
               ...item,
-              image: `${this.baseUrl}/${item.image}`,
+              image: `${this.baseUrl}/storage/${item.image}`,
             }))
           ),
           catchError((error) => {

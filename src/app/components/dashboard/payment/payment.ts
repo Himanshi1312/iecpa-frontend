@@ -1,11 +1,22 @@
-import { Component, AfterViewInit, Input, inject } from "@angular/core";
+import {
+  Component,
+  AfterViewInit,
+  AfterViewChecked,
+  Input,
+  ViewChild,
+  ElementRef,
+  inject,
+} from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { ActivatedRoute } from "@angular/router";
 import { Observable, of } from "rxjs";
 import { map, switchMap, catchError } from "rxjs/operators";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
+import { Payment as PaymentService } from "../../../services/payment-services/payment";
 import { environment } from "../../../../environments/environment.development";
+import { ToastrService } from "ngx-toastr";
+import { Router } from "@angular/router";
 
 declare const paypal: any;
 
@@ -16,34 +27,48 @@ declare const paypal: any;
   templateUrl: "./payment.html",
   styleUrls: ["./payment.css"],
 })
-export class Payment implements AfterViewInit {
+export class Payment implements AfterViewInit, AfterViewChecked {
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-  private readonly clientId = environment.PAYPAL_CLIENT_ID; // Make sure this is in your environment
+  private readonly clientId = environment.PAYPAL_CLIENT_ID;
   private http = inject(HttpClient);
 
   @Input() amount: string = "10.00";
   @Input() referenceId?: string;
 
+  @ViewChild("paypalContainer", { static: false })
+  paypalContainer!: ElementRef;
+
   bankDetail$!: Observable<any>;
   private isPayPalRendered = false;
+  isViewReady = false;
+
+  membershipStatus: string | null = null;
+  validityPeriod: { from: string; to: string } | null = null;
+  isMembershipValid: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
-    private dashboardServices: Dashboard
+    private dashboardServices: Dashboard,
+    private paymentService: PaymentService,
+    private toastr: ToastrService,
+    private router: Router
   ) {
     this.bankDetail$ = this.route.queryParams.pipe(
       map((params) => +params["id"]),
       switchMap((id) =>
         this.dashboardServices.getPaymentData().pipe(
           map((res: any) => {
-            const blog = res.response.bankdetails;
-            return {
-              ...blog,
-              image: `${this.baseUrl}/storage/${blog.image}`,
-            };
+            const blog = res?.response?.bankdetails;
+            return blog
+              ? {
+                  ...blog,
+                  image: `${this.baseUrl}/storage/${blog.image}`,
+                }
+              : null;
           }),
           catchError((error) => {
             console.error("Error fetching assistant detail:", error);
+            this.toastr.error("Failed to load bank details.", "Error");
             return of(null);
           })
         )
@@ -52,12 +77,56 @@ export class Payment implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.loadPayPalScript()
-      .then(() => this.renderPayPalButton())
-      .catch((err) => {
-        console.error("PayPal SDK failed to load", err);
-        alert("Unable to load PayPal. Please try again later.");
-      });
+    this.isViewReady = true;
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) {
+      this.toastr.error("User not logged in", "Error");
+      return;
+    }
+
+    this.dashboardServices.getMembershipData(userId).subscribe({
+      next: (res: any) => {
+        if (res.success) {
+          const data = res.data;
+          this.membershipStatus = data.membership_status;
+          this.validityPeriod = data.validity_period;
+
+          const today = new Date().toISOString().split("T")[0];
+          this.isMembershipValid =
+            data.membership_status === "Active" &&
+            data.validity_period.from <= today &&
+            data.validity_period.to >= today;
+
+          if (!this.isMembershipValid) {
+            this.toastr.warning(
+              "Your membership is not active or has expired.",
+              "Membership Inactive"
+            );
+          }
+
+          this.isViewReady = true;
+        }
+      },
+      error: (err) => {
+        console.error("Error fetching membership data", err);
+        this.toastr.error("Failed to fetch membership info.", "Error");
+      },
+    });
+  }
+
+  ngAfterViewChecked(): void {
+    if (!this.isPayPalRendered && this.paypalContainer) {
+      this.loadPayPalScript()
+        .then(() => this.renderPayPalButton())
+        .catch((err) => {
+          console.error("PayPal SDK failed to load", err);
+          this.toastr.error(
+            "Unable to load PayPal. Please try again later.",
+            "Load Error"
+          );
+        });
+    }
   }
 
   private renderPayPalButton(): void {
@@ -72,8 +141,8 @@ export class Payment implements AfterViewInit {
           label: "paypal",
         },
 
-        createOrder: (data: any, actions: any) => {
-          return actions.order.create({
+        createOrder: async (data: any, actions: any) => {
+          const orderId = await actions.order.create({
             purchase_units: [
               {
                 amount: {
@@ -83,45 +152,84 @@ export class Payment implements AfterViewInit {
               },
             ],
           });
+
+          const userId = localStorage.getItem("userId");
+
+          this.paymentService
+            .sendOrderData({ order_id: orderId, amount: this.amount }, userId)
+            .subscribe({
+              next: (res: any) => {
+                console.log("Order data sent:", res);
+                this.toastr.success(
+                  "Order created successfully!",
+                  "Order Success"
+                );
+              },
+              error: (err: any) => {
+                console.error("Failed to send order data", err);
+                this.toastr.error("Failed to send order data.", "Order Error");
+              },
+            });
+
+          return orderId;
         },
 
         onApprove: async (data: any, actions: any) => {
           try {
             const details = await actions.order.capture();
-            alert(
+
+            this.toastr.success(
               `Payment completed by ${
                 details?.payer?.name?.given_name || "user"
-              }`
+              }`,
+              "Payment Success"
             );
 
-            // Optional: Send transaction to backend
-            /*
-          this.http.post(`${this.baseUrl}/api/paypal/verify`, {
-            orderId: data.orderID,
-            payerId: data.payerID,
-            transaction: details
-          }).subscribe({
-            next: (res) => console.log('Server acknowledged payment:', res),
-            error: (err) => console.error('Server error:', err)
-          });
-          */
+            this.paymentService.sendPaymentData(details).subscribe({
+              next: (res: any) => {
+                console.log("Payment data sent to backend:", res);
+                this.toastr.success(
+                  "Payment data sent to backend!",
+                  "Backend Success"
+                );
+                this.router.navigate(["/thank-you"], {
+                  state: { paymentId: details?.id },
+                });
+              },
+              error: (err: any) => {
+                console.error("Failed to send payment data", err);
+                this.toastr.error(
+                  "Failed to send payment data.",
+                  "Backend Error"
+                );
+              },
+            });
           } catch (err) {
             console.error("Error during payment approval", err);
-            alert("Something went wrong after payment approval.");
+            this.toastr.error(
+              "Something went wrong after payment approval.",
+              "Approval Error"
+            );
           }
         },
 
         onCancel: (data: any) => {
           console.warn("Payment cancelled by user:", data);
-          alert("You cancelled the payment. No money was taken.");
+          this.toastr.info(
+            "You cancelled the payment. No money was taken.",
+            "Payment Cancelled"
+          );
         },
 
         onError: (err: any) => {
           console.error("PayPal error occurred:", err);
-          alert("A PayPal error occurred. Please try again.");
+          this.toastr.error(
+            "A PayPal error occurred. Please try again.",
+            "PayPal Error"
+          );
         },
       })
-      .render("#paypal-button-container");
+      .render(this.paypalContainer.nativeElement);
 
     this.isPayPalRendered = true;
   }

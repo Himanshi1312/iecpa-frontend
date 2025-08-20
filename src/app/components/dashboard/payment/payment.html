@@ -2,6 +2,7 @@
 
   <h2 class="mb-4">Choose Your Payment Method</h2>
 
+<ng-container *ngIf="!isMembershipValid; else membershipInvalid">
   <div class="card mb-4 shadow-sm">
     <div class="card-header bg-primary text-white">
       <h5 class="mb-0">1. Pay via PayPal</h5>
@@ -9,11 +10,33 @@
     <div class="card-body">
       <p class="mb-3">Click the button below to proceed to the secure PayPal payment gateway.</p>
       <div class="payment-container">
-        <div id="paypal-button-container" class="paypal-button"></div>
+        <div *ngIf="isViewReady">
+          <div #paypalContainer id="paypal-button-container"></div>
+        </div>
       </div>
-
     </div>
   </div>
+</ng-container>
+<ng-template #membershipInvalid>
+<div class="card mb-4 shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Membership Details</h5>
+  </div>
+  <div class="card-body">
+    <p class="mb-3">Here are your membership details:</p>
+    <div class="payment-container">
+      <div *ngIf="isViewReady">
+        <div>
+          {{ membershipStatus ? 'Membership Status: ' + membershipStatus : 'Membership Status: Not Available' }}
+        </div>
+        <div>
+          {{ validityPeriod ? 'Validity Period: ' + validityPeriod.from + ' to ' + validityPeriod.to : 'Validity Period: Not Available' }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</ng-template>
 
   <div class="card shadow-sm">
     <div class="card-header bg-secondary text-white">

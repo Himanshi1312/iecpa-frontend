@@ -40,6 +40,8 @@ import { ChangePassword } from "./components/dashboard/change-password/change-pa
 import { SidebarLayout } from "./components/dashboard/sidebar-layout/sidebar-layout";
 import { authenticateGuard } from "./guard/authenticate-guard";
 import { Payment } from "./components/dashboard/payment/payment";
+import { ThankYou } from "./components/thank-you/thank-you";
+import { PaymentHistory } from "./components/dashboard/payment-history/payment-history";
 
 export const routes: Routes = [
   {
@@ -102,6 +104,11 @@ export const routes: Routes = [
         component: ForgotPassword,
         canActivate: [authenticateGuard],
       },
+      {
+        path: "thank-you",
+        component: ThankYou,
+        canActivate: [authenticateGuard],
+      },
       { path: "expert-interview-video", component: ExpertInterview },
       { path: "patient-success-article", component: SuccessArticle },
       { path: "media-coverage-video", component: MediaCoverage },
@@ -115,6 +122,7 @@ export const routes: Routes = [
           { path: "centers", component: CenterDetailComponent },
           { path: "change-password", component: ChangePassword },
           { path: "payment", component: Payment },
+          { path: "payment-history", component: PaymentHistory },
         ],
       },
 

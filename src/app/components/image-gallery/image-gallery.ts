@@ -29,7 +29,7 @@ export class ImageGallery {
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({
               ...item,
-              image: `${this.baseUrl}/storage/gallery/${item.image}`,
+              image: `${this.baseUrl}/storage/${item.image}`,
             }))
           ),
           catchError((error) => {

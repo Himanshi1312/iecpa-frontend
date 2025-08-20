@@ -16,7 +16,6 @@ export class HomeServices {
   }
   getSettings(): Observable<any> {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/setting`, {
-      withCredentials: false
     });
   }
   getCountryData() {

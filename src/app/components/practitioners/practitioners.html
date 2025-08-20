@@ -39,12 +39,20 @@
                         <div class="elementor-element elementor-element-addcfc3 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
                             data-id="addcfc3" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                             data-widget_type="image.default">
-                            <a [routerLink]="['/practitioner-detail']" [queryParams]="{ id: member.id }">
-                            <div class="elementor-widget-container">
-                                <img fetchpriority="high" decoding="async" width="440" height="545" [src]="member.image"
-                                    class="attachment-full size-full wp-image-1695" alt="" />
-                            </div>
-                        </a>
+                            <ng-container *ngIf="member.payments[0]?.length > 0; else noLinkImage">
+                                <a [routerLink]="['/practitioner-detail']" [queryParams]="{ id: member.id }">
+                                    <div class="elementor-widget-container">
+                                        <img fetchpriority="high" decoding="async" width="440" height="545"
+                                            [src]="member.image" class="attachment-full size-full wp-image-1695"
+                                            alt="" />
+                                    </div>
+                                </a>
+                            </ng-container>
+                            <ng-template #noLinkImage>
+                                <div class="elementor-widget-container">
+                                    <img fetchpriority="high" decoding="async" width="440" height="545"
+                                        [src]="member.image" class="attachment-full size-full wp-image-1695" alt="" />
+                                </div>
                         </div>
                         <div class="elementor-element elementor-element-2342888 e-con-full team-body e-flex e-con e-child"
                             data-id="2342888" data-element_type="container"
@@ -85,7 +93,8 @@
                                     <div class="elementor-icon-box-wrapper">
                                         <div class="elementor-icon-box-content">
                                             <h3 class="elementor-icon-box-title">
-                                                <a [routerLink]="['/practitioner-detail']" [queryParams]="{ id: member.id }">
+                                                <a [routerLink]="['/practitioner-detail']"
+                                                    [queryParams]="{ id: member.id }">
                                                     {{member.name}}
                                                 </a>
                                             </h3>
@@ -102,7 +111,7 @@
                 </div>
                 <div *ngIf="(practitioners$ | async)?.length === 0" class="no-results">
                     No team members found.
-                  </div>
+                </div>
             </div>
         </div>
         <!-- Unwrap currentPage$ using *ngIf -->
@@ -111,7 +120,8 @@
 
                 <!-- Previous button -->
                 <li class="page-item" [class.disabled]="state.page === 1">
-                    <a class="page-link" href="#" (click)="goToPage(state.page - 1)" aria-label="Previous">
+                    <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()"
+                        aria-label="Previous">
                         <span aria-hidden="true">&laquo;</span>
                     </a>
                 </li>
@@ -119,12 +129,13 @@
                 <!-- Page numbers -->
                 <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index"
                     [class.active]="state.page === i + 1">
-                    <a class="page-link" href="#" (click)="goToPage(i + 1)">{{ i + 1 }}</a>
+                    <a class="page-link" href="#" (click)="goToPage(i + 1); $event.preventDefault()">{{ i + 1 }}</a>
                 </li>
 
                 <!-- Next button -->
                 <li class="page-item" [class.disabled]="state.page === totalPages">
-                    <a class="page-link" href="#" (click)="goToPage(state.page + 1)" aria-label="Next">
+                    <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()"
+                        aria-label="Next">
                         <span aria-hidden="true">&raquo;</span>
                     </a>
                 </li>

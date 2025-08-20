@@ -69,4 +69,20 @@ export class Dashboard {
       }
     );
   }
+  getPaymentHistoryData(user_id: string | number | null, page: number = 1) {
+    return this.http.get(
+      `${environment.BACKEND_API_BASE_URL}/api/member/payment/history/${user_id}?page=${page}`,
+      {
+        withCredentials: false,
+      }
+    );
+  }
+  getMembershipData(user_id: string | number | null) {
+    return this.http.get(
+      `${environment.BACKEND_API_BASE_URL}/api/membership/${user_id}`,
+      {
+        withCredentials: false,
+      }
+    );
+  }
 }
