@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  const authToken = localStorage.getItem('accessToken');
+  const authToken = "34|dpIczea8oBljJZxplfOBzOsXwwlc0d6Hpd5F6rD8d56df2ab";
 
   if (authToken) {
     const authReq = req.clone({

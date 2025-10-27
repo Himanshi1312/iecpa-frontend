@@ -22,6 +22,8 @@ import { Publications } from "../publications/publications";
 import { VideoTestimonials } from "../video-testimonials/video-testimonials";
 import { Testimonial } from "../testimonial/testimonial";
 import { NgSelectModule } from "@ng-select/ng-select";
+import { ActivatedRoute } from '@angular/router';
+import { Meta, Title } from '@angular/platform-browser';
 
 @Component({
   selector: "app-home",
@@ -92,7 +94,10 @@ export class Home {
   constructor(
     private homeServices: HomeServices,
     private router: Router,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private route: ActivatedRoute,
+    private meta: Meta,
+    private titleService: Title
   ) {
     this.homeData$ = this.homeServices.getHomeData().pipe(
       tap((data) => {
@@ -102,6 +107,19 @@ export class Home {
       }),
       shareReplay(1)
     );
+
+    this.route.data.subscribe(({ metaData }) => {
+      const data = metaData.response;
+      this.titleService.setTitle(data.meta_title || 'Default Title');
+
+      this.meta.addTags([
+        { name: 'description', content: data.meta_description },
+        { name: 'keywords', content: data.meta_keywords },
+        { name: 'robots', content: `${data.meta_index}, ${data.meta_follow}` },
+        { property: 'og:title', content: data.og_title },
+        { property: 'og:image', content: data.og_image }
+      ]);
+    });
 
     this.committee$ = this.homeData$.pipe(
       map((data: any) =>

@@ -42,13 +42,14 @@ import { authenticateGuard } from "./guard/authenticate-guard";
 import { Payment } from "./components/dashboard/payment/payment";
 import { ThankYou } from "./components/thank-you/thank-you";
 import { PaymentHistory } from "./components/dashboard/payment-history/payment-history";
+import { MetaResolver } from "./resolvers/meta-resolver";
 
 export const routes: Routes = [
   {
     path: "",
     component: Layout,
     children: [
-      { path: "", component: Home },
+      { path: "", component: Home, resolve: { metaData: MetaResolver } },
       { path: "our-team", component: OurTeam },
       { path: "video-gallery", component: VideoGallery },
       { path: "image-gallery", component: ImageGallery },
@@ -60,11 +61,18 @@ export const routes: Routes = [
         canActivate: [authenticateGuard],
       },
       { path: "logout", component: Logout },
-      { path: "centers", component: Centers },
+      {
+        path: "centers",
+        component: Centers,
+        resolve: { metaData: MetaResolver },
+      },
       { path: "publications", component: Publications },
       { path: "blog-detail", component: BlogDetail },
       { path: "practitioner-detail", component: PractitionerDetail },
-      { path: "committee-member-detail", component: CommitteeMemberDetail },
+      {
+        path: "committee-member-detail",
+        component: CommitteeMemberDetail,
+      },
       { path: "manufacture-detail", component: ManufactureDetail },
       { path: "assistant-detail", component: AssistantDetail },
       { path: "events", component: Events },
@@ -74,7 +82,11 @@ export const routes: Routes = [
       { path: "video-testimonials", component: VideoTestimonials },
       { path: "contact-us", component: ContactUs },
       { path: "assistants", component: AssistantsListing },
-      { path: "committee-members", component: CommitteeMembers },
+      {
+        path: "committee-members",
+        component: CommitteeMembers,
+        resolve: { metaData: MetaResolver },
+      },
       { path: "manufacturers", component: Manufacturers },
       { path: "practitioners", component: Practitioners },
 

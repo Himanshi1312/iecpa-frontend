@@ -79,11 +79,39 @@ export class Payment implements AfterViewInit, AfterViewChecked {
   ngAfterViewInit(): void {
     this.isViewReady = true;
     const userId = localStorage.getItem("userId");
+    const userRole = localStorage.getItem("userRole");
 
     if (!userId) {
       this.toastr.error("User not logged in", "Error");
       return;
     }
+    this.paymentService.plansDataShow().subscribe({
+      next: (res: any) => {
+        if (res.success && res.data) {
+          const data = res.data;
+          switch (userRole) {
+            case "practitioner":
+              this.amount = data.practitioners_fee || "10.00";
+              break;
+            case "assistant":
+              this.amount = data.assistants_fee || "10.00";
+              break;
+            case "manufacturer":
+              this.amount = data.manufacturers_fee || "10.00";
+              break;
+            default:
+              this.amount = "10.00";
+          }
+          console.log("Amount set based on role:", this.amount);
+        } else {
+          this.toastr.error("Failed to fetch plan data.", "Error");
+        }
+      },
+      error: (err) => {
+        console.error("Error fetching plan data", err);
+        this.toastr.error("Failed to load membership fees.", "Error");
+      },
+    });
 
     this.dashboardServices.getMembershipData(userId).subscribe({
       next: (res: any) => {

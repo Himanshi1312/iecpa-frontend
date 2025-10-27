@@ -1,6 +1,7 @@
 <div class="container mt-5" *ngIf="bankDetail$ | async as bankDetail;">
 
   <h2 class="mb-4">Choose Your Payment Method</h2>
+  <h3>Plan Fee: {{amount}}</h3>
 
 <ng-container *ngIf="!isMembershipValid; else membershipInvalid">
   <div class="card mb-4 shadow-sm">

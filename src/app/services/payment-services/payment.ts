@@ -54,4 +54,12 @@ export class Payment {
         }
       );
     }
+    plansDataShow() {
+      return this.http.get(
+        `${environment.BACKEND_API_BASE_URL}/api/member-plan-fee`,
+        {
+          withCredentials: false,
+        }
+      );
+    }
 }

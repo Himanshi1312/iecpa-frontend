@@ -52,6 +52,7 @@ export class Auth {
           localStorage.setItem("isUserLoggedIn", isLoggedIn ? "true" : "false");
           localStorage.setItem("accessToken", response.token);
           localStorage.setItem("userId", response.id);
+          localStorage.setItem("userRole", response.user_type);
           this.isUserLoggedInSubject.next(isLoggedIn);
           return isLoggedIn;
         }),

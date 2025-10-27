@@ -30,7 +30,7 @@ export class Header implements OnInit {
   }
 
   checkToken() {
-    this.authToken = localStorage.getItem('accessToken');
+    this.authToken = "34|dpIczea8oBljJZxplfOBzOsXwwlc0d6Hpd5F6rD8d56df2ab";
     this.cdr.detectChanges();
   }
 

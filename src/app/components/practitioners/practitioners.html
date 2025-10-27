@@ -39,20 +39,15 @@
                         <div class="elementor-element elementor-element-addcfc3 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
                             data-id="addcfc3" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                             data-widget_type="image.default">
-                            <ng-container *ngIf="member.payments[0]?.length > 0; else noLinkImage">
-                                <a [routerLink]="['/practitioner-detail']" [queryParams]="{ id: member.id }">
-                                    <div class="elementor-widget-container">
-                                        <img fetchpriority="high" decoding="async" width="440" height="545"
-                                            [src]="member.image" class="attachment-full size-full wp-image-1695"
-                                            alt="" />
-                                    </div>
-                                </a>
-                            </ng-container>
-                            <ng-template #noLinkImage>
+                            <a [routerLink]="member.payments?.length > 0 ? ['/manufacture-detail'] : null"
+                                [queryParams]="{ id: member.id }" [class.disabled]="!(member.payments?.length > 0)"
+                                [attr.aria-disabled]="!(member.payments?.length > 0)" tabindex="0"
+                                (click)="member.payments?.length > 0 ? null : $event.preventDefault()">
                                 <div class="elementor-widget-container">
                                     <img fetchpriority="high" decoding="async" width="440" height="545"
                                         [src]="member.image" class="attachment-full size-full wp-image-1695" alt="" />
                                 </div>
+                            </a>
                         </div>
                         <div class="elementor-element elementor-element-2342888 e-con-full team-body e-flex e-con e-child"
                             data-id="2342888" data-element_type="container"
@@ -93,8 +88,12 @@
                                     <div class="elementor-icon-box-wrapper">
                                         <div class="elementor-icon-box-content">
                                             <h3 class="elementor-icon-box-title">
-                                                <a [routerLink]="['/practitioner-detail']"
-                                                    [queryParams]="{ id: member.id }">
+                                                <a [routerLink]="member.payments?.length > 0 ? ['/manufacture-detail'] : null"
+                                                    [queryParams]="{ id: member.id }"
+                                                    [class.disabled]="!(member.payments?.length > 0)"
+                                                    [attr.aria-disabled]="!(member.payments?.length > 0)"
+                                                    tabindex="0"
+                                                    (click)="member.payments?.length > 0 ? null : $event.preventDefault()">
                                                     {{member.name}}
                                                 </a>
                                             </h3>

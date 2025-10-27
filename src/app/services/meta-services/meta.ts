@@ -1,0 +1,35 @@
+import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable, of } from "rxjs";
+import { catchError, tap } from "rxjs/operators";
+
+@Injectable({ providedIn: "root" })
+export class Meta {
+  private apiUrl = "http://127.0.0.1:8000/api/setting";
+
+  constructor(private http: HttpClient) {}
+
+  getMetaSettings(slug: string): Observable<any> {
+    let request$: Observable<any>;
+console.log("slug",slug)
+    if (slug === "home") {
+      request$ = this.http.get<any>(this.apiUrl);
+    } else if (slug === "centers") {
+      request$ = this.http.get<any>("http://127.0.0.1:8000/api/about-us");
+    } else if (slug === "committee-members") {
+      request$ = this.http.get<any>("http://127.0.0.1:8000/api/about-us");
+    } else if (slug === "blogs") {
+      request$ = this.http.get<any>("http://127.0.0.1:8000/api/contact-us");
+    } else {
+      return of(null);
+    }
+
+    return request$.pipe(
+      tap(() => console.log(`Fetching meta settings for slug: ${slug}`)),
+      catchError((error) => {
+        console.error(`Error fetching meta settings for slug: ${slug}`, error);
+        return of(null); // fallback value on error
+      })
+    );
+  }
+}
