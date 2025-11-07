@@ -27,7 +27,7 @@ export class Practitioners {
       switchMap(({ page, search }) =>
         this.memberServices.getPractitionersData(page, search).pipe(
           tap((res: any) => {
-            console.log("API Response:", res);
+            // console.log("API Response:", res);
             this.totalPages = res.response.last_page;
           }),
           map((res: any) =>

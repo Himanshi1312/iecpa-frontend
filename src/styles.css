@@ -1,7 +1,12 @@
 @import "@ng-select/ng-select/themes/default.theme.css";
+
+:root {
+  --primary-color: #3A56DB;
+}
+
 .container-search {
   backdrop-filter: blur(4px);
-  padding: 40px 20px;
+  padding: 20px 20px;
   text-align: center;
 }
 
@@ -31,11 +36,9 @@
 }
 
 .container-search .search-bar button {
-  background-image: linear-gradient(
-    90deg,
-    var(--e-global-color-accent) 0%,
-    var(--e-global-color-accentsecondary) 100%
-  );
+  background-image: linear-gradient(90deg,
+      var(--e-global-color-accent) 0%,
+      var(--e-global-color-accentsecondary) 100%);
   color: white;
   border: none;
   padding: 12px 30px;
@@ -54,12 +57,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 30px;
+  margin-top: 10px;
   gap: 20px;
 }
 
 .container-search .category-card {
-  background: rgba(255, 255, 255, 0.1);
+  background: #fff;
   border-radius: 12px;
   padding: 20px;
   width: 120px;
@@ -70,6 +73,7 @@
   transition: 0.3s;
   cursor: pointer;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border-bottom: 4px solid #000;
 }
 
 .container-search .category-card:hover {
@@ -101,24 +105,26 @@
     border-radius: 10px;
   }
 }
+
 .elementor-13 .elementor-element.elementor-element-010f2f5 img {
-  max-width: 75%;
+  max-width: 100%;
 }
-.elementor-13 .elementor-element .e-con-inner > .elementor-element-437f651 {
+
+.elementor-13 .elementor-element .e-con-inner>.elementor-element-437f651 {
   overflow: hidden;
 }
+
 /* .elementor-13 .elementor-element .e-con-inner > .elementor-element-437f651 > .e-con-inner {
     padding-top: 0px;
   }
    */
 
 .wp-singular .elementor-element-f23f453 .nav-tabs .nav-link {
-  color: linear-gradient(
-    90deg,
-    var(--e-global-color-accent) 0%,
-    var(--e-global-color-accentsecondary) 100%
-  ) !important;
+  color: linear-gradient(90deg,
+      var(--e-global-color-accent) 0%,
+      var(--e-global-color-accentsecondary) 100%) !important;
 }
+
 .wp-singular .elementor-element-f23f453 .nav-tabs .active {
   color: var(--e-global-color-primary) !important;
   border: 1px solid grey !important;
@@ -130,13 +136,15 @@
   inset: 0px auto auto 0px;
   margin-top: 0px;
   transform: translate(106px, 38px);
-  
+
 }
+
 .join-btn {
   display: inline-block;
   margin-top: 10px;
   padding: 12px 24px;
-  background-color: #506CD7; /* IECPA Blue */
+  background-color: #506CD7;
+  /* IECPA Blue */
   color: white;
   text-decoration: none;
   border-radius: 5px !important;
@@ -148,4 +156,314 @@
 
 .join-btn:hover {
   background-color: #4753BF;
+}
+
+.page-btn .btn {
+  background: linear-gradient(90deg,
+      rgba(236, 51, 55, 1) 0%,
+      rgba(198, 12, 16, 1) 100%);
+  font-size: 16px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  font-weight: 800;
+  border-radius: 100px;
+  color: #fff;
+  line-height: normal;
+  border: 2px solid transparent;
+}
+
+.page-btn .btn.hovered {
+  background: transparent;
+  font-size: 16px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  font-weight: 800;
+  border-radius: 100px;
+  color: #000;
+  line-height: normal;
+  border: 2px solid rgba(236, 51, 55, 1);
+}
+
+.page-btn .btn:hover {
+  background: transparent;
+  color: #000;
+  border: 2px solid rgba(236, 51, 55, 1);
+}
+
+.overview {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(58, 86, 219, 0.1) 100%);
+}
+
+.benefits-sec .pricingPlans .plans-box {
+  background: linear-gradient(180deg,
+      rgba(58, 86, 219, 1) 0%,
+      rgba(0, 19, 108, 1) 100%);
+  color: #fff;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.plans-box .yearPrice sup {
+  top: -20px;
+}
+
+.yearPrice h6 {
+  color: #FFCC53;
+}
+
+.plans-box .planItems ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+.committe-members-sec .title-box {
+  margin-top: 0;
+  border-radius: 0;
+  width: 100% !important;
+  border: none !important;
+}
+
+.committe-members-sec .commite-member-box {
+  padding: 10px;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  border-bottom: 4px solid var(--e-global-color-accent);
+  overflow: hidden !important;
+  transition: 0.3s ease-in-out;
+  position: relative;
+}
+
+.committe-members-sec .commite-member-box .elementor-13 .elementor-element .elementor-widget-container {
+  border-radius: 20px;
+}
+
+.committe-members-sec .commite-member-box:hover::after {
+  top: 0 !important;
+}
+
+.committe-members-sec .commite-member-box::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--e-global-color-accent);
+  transition: all 0.4s ease-in-out;
+  z-index: 0;
+}
+
+.committe-members-sec .title-box::after {
+  display: none;
+}
+
+.committe-members-sec .title-box,
+.committe-members-sec .committee-box-img {
+  z-index: 1;
+  background-color: transparent !important;
+}
+
+.commite-member-box .right-arrow i {
+  padding: 10px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  transform: rotate(-45deg);
+  display: inline-block;
+  transition: 0.3s ease-in-out;
+}
+
+.committe-members-sec .commite-member-box:hover .right-arrow i {
+  background: #fff;
+  color: var(--e-global-color-accent);
+  transform: rotate(0deg);
+
+}
+
+/* practitioners */
+.title-box {
+  margin-top: 0;
+  border-radius: 0;
+  width: 100% !important;
+  border: none !important;
+  overflow: visible !important;
+}
+
+.commite-member-box {
+  padding: 10px;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  border-bottom: 4px solid var(--e-global-color-accent);
+  overflow: hidden !important;
+  transition: 0.3s ease-in-out;
+}
+
+.commite-member-box .elementor-13 .elementor-element .elementor-widget-container {
+  border-radius: 20px;
+}
+
+.commite-member-box:hover::after {
+  top: 0 !important;
+}
+
+.commite-member-box::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--e-global-color-accent);
+  transition: all 0.4s ease-in-out;
+  z-index: 0;
+}
+
+.title-box::after {
+  display: none;
+}
+
+.title-box,
+.committee-box-img {
+  z-index: 1;
+  background-color: transparent !important;
+}
+
+.commite-member-box .right-arrow i {
+  padding: 10px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  transform: rotate(-45deg);
+  display: inline-block;
+  transition: 0.3s ease-in-out;
+}
+
+.commite-member-box:hover .right-arrow i {
+  background: #fff;
+  color: var(--e-global-color-accent);
+  transform: rotate(0deg);
+
+}
+
+.aboutEECP .eecpStats .statsBox .number h4 {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--primary-color);
+  padding-bottom: 10px;
+  border-bottom: 4px solid rgb(58 86 219 / 40%);
+  margin-bottom: 6px;
+  width: calc(100% - 50px);
+}
+
+.mainCta .ctaInner .ctaRightImg img {
+  position: absolute;
+  bottom: 0;
+  width: 420px;
+  right: 80px;
+}
+
+.mainCta .ctaInner a.btn {
+  background: #fff;
+}
+
+.countryLable span {
+  position: absolute;
+  padding: 5px 30px;
+  top: 0;
+  left: 0;
+  background: var(--primary-color);
+  color: #fff;
+  border-radius: 0px 0px 26px 0px;
+  box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.1);
+}
+
+.right-arrow:has(span) {
+  position: absolute;
+  top: -60px;
+  left: 0;
+  right: 0;
+}
+
+.right-arrow:has(span) {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  padding: 8px 20px;
+  background: var(--primary-color);
+  color: #fff;
+  border-radius: 100px;
+  font-size: 14px;
+  margin: auto;
+  line-height: normal;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease-in-out;
+}
+
+.commite-member-box:hover .right-arrow {
+  top: -70px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.practitionersItems .commite-member-box .committee-box-img .elementor-widget-container {
+  border-radius: 10px;
+}
+
+.f-button {
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+
+.watch-video-btn {
+  width: 100%
+}
+
+.watch-video-btn a {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  background: #fff;
+  border-radius: 100px;
+  width: fit-content;
+  padding: 6px 16px 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+
+.watch-video-btn a .icon-play {
+  background: #F40000;
+  border-radius: 100%;
+  height: 34px;
+  width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: #fff
+}
+
+.videoTestimonials .videoTestimonialItems .video-thumbnail-box img{
+    height: 220px;
+    object-fit: cover;
 }

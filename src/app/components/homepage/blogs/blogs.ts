@@ -12,3 +12,5 @@ import { RouterLink } from "@angular/router";
 export class Blogs {
   @Input() data!: Observable<any[]>;
 }
+
+

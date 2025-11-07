@@ -1,0 +1,25 @@
+.elementor-heading-title {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    line-height: 1.4em !important;
+    color: var(--e-global-color-accent) !important;
+    margin-bottom: 10px !important;
+}
+
+.elementskit-box-header .elementskit-info-box-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px !important;
+    height: fit-content !important;
+    background: #E5E9FF;
+}
+
+.elementor-282 .elementor-element.elementor-element-85425a2{
+    background: transparent;
+}
+
+.elementor-282 .elementor-element.elementor-element-85425a2{
+   bottom: 14px !important;
+    margin-right: 200px;
+}

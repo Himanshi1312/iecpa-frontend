@@ -40,9 +40,9 @@
                         <i aria-hidden="true" class="elementkit-infobox-icon fas fa-envelope"></i>
                       </div>
                     </div>
-                    <div class="box-body">
+                    <div class="box-body"  *ngIf="data">
                       <h3 class="elementskit-info-box-title">Email:</h3>
-                      <p>info</p>
+                      <p>{{data.email}}</p>
                     </div>
                   </div>
                 </a>
@@ -102,7 +102,7 @@
     <div class="elementor-element elementor-element-8e961d2 e-flex e-con-boxed e-con e-parent" data-id="8e961d2"
       data-element_type="container">
       <div class="e-con-inner">
-        <div class="elementor-element elementor-element-0ce231e e-con-full e-flex e-con e-child" data-id="0ce231e"
+        <div class="elementor-element elementor-element-0ce231e e-con-full e-flex e-con e-child p-0" data-id="0ce231e"
           data-element_type="container">
           <div class="elementor-element elementor-element-0d2d786 elementor-widget elementor-widget-dispnsary-site-logo"
             data-id="0d2d786" data-element_type="widget"
@@ -112,9 +112,8 @@
               <div class="ata-site-logo">
                 <a data-elementor-open-lightbox="" class="elementor-clickable" routerLink="/">
                   <div class="ata-site-logo-set">
-                    <div class="ata-site-logo-container">
-                      <img class="ata-site-logo-img elementor-animation-"
-                        src="/assets/wp-content/uploads/2024/11/logo-1.svg" alt="default-logo" />
+                    <div class="ata-site-logo-container" *ngIf="data">
+                      <img class="ata-site-logo-img elementor-animation-" [src]="data.image" alt="default-logo" />
                     </div>
                   </div>
                 </a>
@@ -414,11 +413,13 @@
             data-widget_type="button.default">
             <div class="elementor-widget-container">
               <div class="dropdown hover-dropdown" *ngIf="!authToken">
-                <div class="dropdown">
-                  <button class="btn btn-secondary" style="background-color: #506CD7; border:none" type="button"
-                    data-bs-toggle="dropdown" aria-expanded="false">
-                    Log In/ Sign Up
-                  </button>
+                <div class="dropdown ">
+                  <div class="page-btn">
+                    <button class="btn" style="" type="button"
+                      data-bs-toggle="dropdown" aria-expanded="false">
+                      Log In/ Sign Up
+                    </button>
+                  </div>
                   <ul class="dropdown-menu">
                     <li><a class="dropdown-item m-1 p-2" routerLink="login">Login</a></li>
                     <li><a class="dropdown-item m-1 p-2" href="#" data-bs-toggle="modal"
@@ -427,12 +428,13 @@
                 </div>
               </div>
               <div class="elementskit-commentor-image ekit-testimonial--avatar" *ngIf="authToken">
-                <img data-bs-toggle="dropdown" style="border-radius: 50px;" loading="lazy" decoding="async" width="50" height="50"
-                  src="/assets/wp-content/uploads/2024/12/author-1.jpg" class="attachment-full size-full" alt="">
-                  <ul class="dropdown-menu">
-                    <li><a class="dropdown-item m-1 p-2" routerLink="dashboard">Profile</a></li>
-                    <li><a class="dropdown-item m-1 p-2" (click)="logout()">Logout</a></li>
-                  </ul>
+                <img data-bs-toggle="dropdown" style="border-radius: 50px;" loading="lazy" decoding="async" width="50"
+                  height="50" src="/assets/wp-content/uploads/2024/12/author-1.jpg" class="attachment-full size-full"
+                  alt="">
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item m-1 p-2" routerLink="dashboard">Profile</a></li>
+                  <li><a class="dropdown-item m-1 p-2" (click)="logout()">Logout</a></li>
+                </ul>
               </div>
             </div>
           </div>

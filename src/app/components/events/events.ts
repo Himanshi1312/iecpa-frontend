@@ -30,7 +30,7 @@ export class Events {
       switchMap(({ upcomingpage, search }) =>
         this.memberServices.getUpcomingEventsData(upcomingpage, search).pipe(
           tap((res: any) => {
-            console.log("API Response:", res);
+            // console.log("API Response:", res);
             this.upcomingTotalPages = res.response.last_page;
           }),
           map((res: any) =>
@@ -52,7 +52,7 @@ export class Events {
       switchMap(({ pastpage, search }) =>
         this.memberServices.getPastEventsData(pastpage, search).pipe(
           tap((res: any) => {
-            console.log("API Response:", res);
+            // console.log("API Response:", res);
             this.pastTotalPages = res.response.last_page;
           }),
           map((res: any) =>

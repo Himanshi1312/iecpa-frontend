@@ -1,0 +1,7 @@
+.team-body::after{
+    display: none;
+}
+
+.team-member-item:hover .team-body .elementor-icon-box-title a{
+    color: #081030;
+}

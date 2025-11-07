@@ -24,6 +24,9 @@ import { Testimonial } from "../testimonial/testimonial";
 import { NgSelectModule } from "@ng-select/ng-select";
 import { ActivatedRoute } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
+import { Auth } from '../../../services/auth-services/auth';
+import { ChangeDetectorRef } from "@angular/core";
+import { AboutUs } from "../../about-us/about-us";
 
 @Component({
   selector: "app-home",
@@ -65,6 +68,7 @@ export class Home {
   posts$: Observable<any[]>;
   centers$: Observable<any[]>;
 
+
   contact = {
     name: "",
     email: "",
@@ -88,7 +92,8 @@ export class Home {
     this.options.push(newOption);
     return newOption;
   };
-
+  data: any = null;
+  authToken: string | null = null;
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
 
   constructor(
@@ -97,7 +102,9 @@ export class Home {
     private toastr: ToastrService,
     private route: ActivatedRoute,
     private meta: Meta,
-    private titleService: Title
+    private titleService: Title,
+    private authService: Auth,
+    private cdr: ChangeDetectorRef,
   ) {
     this.homeData$ = this.homeServices.getHomeData().pipe(
       tap((data) => {
@@ -263,5 +270,36 @@ export class Home {
         "Validation Error"
       );
     }
+  }
+  ngOnInit() {
+    this.checkToken();
+    this.router.events
+      .subscribe(() => {
+        this.checkToken();
+      });
+  }
+
+  checkToken() {
+  if (typeof window === 'undefined') return;
+
+  setTimeout(() => {
+    this.authToken = localStorage.getItem('accessToken') ?? "";
+    this.cdr.markForCheck();
+  });
+}
+  logout() {
+    this.authService.logout().subscribe({
+      next: () => {
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('isUserLoggedIn');
+        this.authToken = null;
+        this.cdr.detectChanges();
+        this.router.navigate(['/login']);
+      },
+      error: () => {
+        this.authToken = null;
+        this.router.navigate(['/']);
+      }
+    });
   }
 }

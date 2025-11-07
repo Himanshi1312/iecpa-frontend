@@ -51,8 +51,8 @@ export class Publications {
       console.error("Invalid PDF URL");
       return;
     }
-  
+
     window.open(pdfUrl, '_blank');
   }
-  
+
 }

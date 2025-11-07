@@ -2,9 +2,12 @@ import { NavigationEnd, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Auth } from '../../../services/auth-services/auth';
+import { environment } from '../../../../environments/environment.development';
+import { HomeServices } from '../../../services/home-services/home-services';
 import { Router } from '@angular/router';
 import { ChangeDetectorRef } from "@angular/core";
-import { filter } from 'rxjs';
+import { filter, of } from 'rxjs';
+import { catchError, map, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-header',
@@ -14,13 +17,18 @@ import { filter } from 'rxjs';
   styleUrls: ['./header.css']
 })
 export class Header implements OnInit {
-
+  data: any = null;
   authToken: string | null = null;
-
-  constructor(private authService: Auth, private router: Router, private cdr: ChangeDetectorRef) { }
+  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+  constructor(
+    private authService: Auth,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    private homeService: HomeServices) { }
 
   ngOnInit() {
     this.checkToken();
+    this.fetchData();
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
@@ -30,8 +38,8 @@ export class Header implements OnInit {
   }
 
   checkToken() {
-    this.authToken = "34|dpIczea8oBljJZxplfOBzOsXwwlc0d6Hpd5F6rD8d56df2ab";
-    this.cdr.detectChanges();
+    if (typeof window === 'undefined') return;
+    this.authToken = localStorage?.getItem('accessToken') ?? "";
   }
 
   logout() {
@@ -40,7 +48,7 @@ export class Header implements OnInit {
         localStorage.removeItem('accessToken');
         localStorage.removeItem('isUserLoggedIn');
         this.authToken = null;
-        this.cdr.detectChanges(); 
+        this.cdr.detectChanges();
         this.router.navigate(['/login']);
       },
       error: () => {
@@ -49,6 +57,25 @@ export class Header implements OnInit {
       }
     });
   }
-  
+
+  fetchData(): void {
+    this.homeService.getSettings()
+      .pipe(
+        map((res: any) => {
+          const data = res?.response;
+          if (data?.image) {
+            data.image = `${this.baseUrl}/images/logo/${data.image}`;
+          }
+          return data;
+        }),
+        catchError((error) => {
+          console.error('Error fetching data:', error);
+          return of(null);
+        })
+      )
+      .subscribe((data: any | null) => {
+        this.data = data;
+      });
+  }
 
 }
