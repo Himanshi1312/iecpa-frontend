@@ -12,6 +12,13 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 })
 export class Centers {
   @Input() data!: Observable<any[]>;
+  ngOnInit() {
+    if (this.data) {
+      this.data.subscribe((members) => {
+        console.log("centers Data:", members);
+      });
+    }
+  }
   centerSlider: OwlOptions = {
     loop: true,
     margin: 20,

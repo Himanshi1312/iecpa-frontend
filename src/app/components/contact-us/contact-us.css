@@ -1,0 +1,148 @@
+.get-in-touch.contact-us {
+    padding: 50px 0;
+    background: #f9f9f9 !important
+}
+
+.get-in-touch .contact-info ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0
+}
+
+.get-in-touch .contact-info ul li {
+    position: relative
+}
+
+.get-in-touch .contact-info ul li:first-child {
+    position: relative;
+    margin-right: 10px
+}
+
+.get-in-touch .contact-info ul li:nth-child(2) {
+    position: relative;
+    margin-right: 30px
+}
+
+.get-in-touch .contact-info ul li:last-child {
+    width: 54%;
+    position: relative
+}
+
+.get-in-touch .contact-info ul li:last-child i {
+    position: absolute;
+    left: 32px
+}
+
+.get-in-touch .contact-info ul li:nth-child(2) i {
+    position: absolute;
+    left: 20px
+}
+
+.get-in-touch .contact-info ul li:first-child i {
+    position: absolute;
+    left: 0
+}
+
+.get-in-touch .contact-info ul li i {
+    box-shadow: 0px 8px 24px 0px rgba(149, 157, 165, .2);
+    background-color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+.get-in-touch .contact-info ul li span {
+    display: block;
+    font-weight: 600;
+    color: var(--second-color)
+}
+
+.get-in-touch .contact-info ul li a {
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+    text-wrap-mode: nowrap;
+}
+
+.get-in-touch .clinic-img img {
+    width: 100%;
+    height: 340px;
+    border: 1.3px solid #ddd;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.get-in-touch .map {
+    width: 100%;
+    height: 340px;
+    border: 1.3px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden
+}
+
+.get-in-touch .map iframe {
+    width: 100%;
+    height: 100%
+}
+
+.get-in-touch .contact-form {
+    box-shadow: 0px 8px 24px 0px rgba(149, 157, 165, .2);
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative
+}
+
+.contact-form .wpcf7 form .wpcf7-response-output {
+    margin: 1em .5em .6em
+}
+
+.get-in-touch .contact-form p {
+    margin-bottom: 0;
+    width: 100%
+}
+
+.get-in-touch .contact-form .form-label {
+    margin-bottom: 5px;
+    font-size: 14px
+}
+
+.get-in-touch .contact-form .input-group {
+    margin-bottom: 15px;
+    position: relative
+}
+
+.get-in-touch .contact-form .input-group-text {
+    position: absolute;
+    border: 0;
+    z-index: 5;
+    background: 0 0;
+    height: 45px
+}
+
+.get-in-touch .contact-form .form-control {
+    height: 45px;
+    border: 1px solid #ddd;
+    background: #f8fafb;
+    border-radius: 5px !important;
+}
+
+.get-in-touch .contact-form textarea.form-control {
+    height: 100px
+}
+
+.get-in-touch .content-box.head h3 {
+    line-height: 38px
+}
+
+.get-in-touch .contact-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
