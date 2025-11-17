@@ -5,11 +5,20 @@
             <div class="row align-items-center">
                 <div class="col-md-12">
                     <div class="page-header-box">
-                        <h1 class="entry-title">Our blogs</h1>
+                        <h1 class="entry-title">IECPA Blogs & Articles</h1>
+                        <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                            data-id="ca7d37e" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                            data-widget_type="heading.default">
+                            <div class="elementor-widget-container">
+                                <p class="elementor-heading-title elementor-size-default fs-6 fw-medium">
+                                    Explore expert insights, research updates, and educational articles from global EECP
+                                    practitioners.
+                                </p>
+                            </div>
+                        </div>
                         <div role="navigation" aria-label="Breadcrumbs" class="breadcrumb-trail breadcrumbs">
                             <ol class="trail-items">
-                                <li class="trail-item trail-begin"><a href="../index.htm"
-                                        rel="home"><span>Home</span></a></li>
+                                <li class="trail-item trail-begin"><a href="/" rel="home"><span>Home</span></a></li>
                                 <li class="trail-item trail-end"><span><span>Blog</span></span></li>
                             </ol>
                         </div>
@@ -22,43 +31,53 @@
     <div class="page-content">
         <div class="page-blog-archive">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div *ngFor="let blog of (blogs$ | async) ?? []" class="row">
-                            <div class="col-lg-4 col-md-6">
-                                <div class="post-item  ">
-                                    <div class="post-featured-image">
-                                        <a [routerLink]="['/blog-detail']" [queryParams]="{ id: blog.id }">
-                                            <figure class="image-anime"><img fetchpriority="high" width="800"
-                                                    height="450" [src]="blog.image"
-                                                    class="attachment-large size-large wp-post-image" alt=""
-                                                    decoding="async"></figure>
-                                        </a>
-                                    </div>
-                                    <div class="post-item-body">
-                                        <div class="post-item-meta">
-                                            <ul>
-                                                <li><a [routerLink]="['/blog-detail']" [queryParams]="{ id: blog.id }" title="Posts by awaiken"
-                                                        rel="author">awaiken</a></li>
-                                                <li>{{blog.created_at | date}}</li>
-                                            </ul>
-                                        </div>
-                                        <div class="post-item-content">
-                                            <h2><a
-                                                    href="../research-breakthrough-in-heart-disease-treatment/index.htm">{{blog.title}}</a>
-                                            </h2>
-                                        </div>
-                                        <div class="post-item-btn">
-                                            <a href="../research-breakthrough-in-heart-disease-treatment/index.htm">Read
-                                                More</a>
+                <div class="row g-4">
+                    <div class="col-lg-3" *ngFor="let item of (blogs$ | async) ?? []">
+                        <div class="post-item shadow rounded-3 mb-0 h-100 p-3">
+                            <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
+                                data-id="ff49469" data-element_type="widget"
+                                data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="image.default">
+                                <div class="elementor-widget-container rounded-2 border border-2">
+                                    <a routerLink="/blog-detail" [queryParams]="{ id: item.id }">
+                                        <img [src]="item.image" alt="{{item.title}}" width="440" height="545"
+                                            loading="lazy" decoding="async" />
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child m-0 w-100 rounded-0 border-0 p-0 pt-3"
+                                data-id="f1d7542" data-element_type="container"
+                                data-settings='{"background_background":"classic"}'>
+                                <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
+                                    data-id="66f3b3b" data-element_type="widget"
+                                    data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
+                                    <div class="elementor-widget-container">
+                                        <div class="elementor-icon-box-wrapper">
+                                            <div class="elementor-icon-box-content">
+                                                <h3 class="elementor-icon-box-title text-start">
+                                                    <a class="fs-6 fw-semibold" routerLink="/blog-detail"
+                                                        [queryParams]="{ id: item.id }">
+                                                        {{ item.title }}
+                                                    </a>
+                                                </h3>
+                                                <p class="meta-date-text text-start text-muted small m-0 fw-bold">
+                                                    {{ item.created_at | date }}
+                                                </p>
+                                            </div>
+                                            <div class="right-arrow mt-2 text-start d-flex">
+                                                <a class="d-inline-flex align-items-center gap-2 fs-6 fw-semibold"
+                                                    routerLink="/blog-detail" [queryParams]="{ id: item.id }">
+                                                    Read More
+                                                    <i class="icon icon-right-arrow"></i>
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div *ngIf="(blogs$ | async)?.length === 0" class="no-results">
-                            No team members found.
-                          </div>
+                    </div>
+                    <div *ngIf="(blogs$ | async)?.length === 0" class="no-results">
+                        No team members found.
                     </div>
                 </div>
             </div>
@@ -69,7 +88,8 @@
 
             <!-- Previous button -->
             <li class="page-item" [class.disabled]="state.page === 1">
-                <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()" aria-label="Previous">
+                <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()"
+                    aria-label="Previous">
                     <span aria-hidden="true">&laquo;</span>
                 </a>
             </li>
@@ -82,7 +102,8 @@
 
             <!-- Next button -->
             <li class="page-item" [class.disabled]="state.page === totalPages">
-                <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()" aria-label="Next">
+                <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()"
+                    aria-label="Next">
                     <span aria-hidden="true">&raquo;</span>
                 </a>
             </li>

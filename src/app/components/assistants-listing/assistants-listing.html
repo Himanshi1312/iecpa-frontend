@@ -1,106 +1,47 @@
-<div
-    class="wp-singular page-template page-template-elementor_header_footer page page-id-4281 page-parent wp-custom-logo wp-theme-dispnsary tt-magic-cursor elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-4281">
-    <div data-elementor-type="wp-page" data-elementor-id="4281" class="elementor elementor-4281">
-        <div class="elementor-element elementor-element-77aa087 e-flex e-con-boxed e-con e-parent" data-id="77aa087"
-            data-element_type="container">
-            <div class="e-con-inner">
-                <div class="elementor-element elementor-element-f23f453 bg-section e-flex e-con-boxed e-con e-child"
-                    data-id="f23f453" data-element_type="container" data-settings='{"background_background":"classic"}'>
-                    <div class="e-con-inner">
-                        <div class="elementor-element elementor-element-1065bd2 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                            data-id="1065bd2" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                            data-widget_type="heading.default">
-                            <div class="elementor-widget-container">
-                                <h1 class="elementor-heading-title elementor-size-default">
-                                    Our Team
-                                </h1>
-                                <div
-                                    class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
-                                    <div class="search-bar">
-                                        <input #searchInput type="text" placeholder="What are you looking for?"
-                                            (keydown.enter)="search(searchInput.value)" />
-                                        <button (click)="search(searchInput.value)">Search</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="elementor-element elementor-element-18875fa e-flex e-con-boxed e-con e-parent" data-id="18875fa"
-            data-element_type="container">
-            <div class="e-con-inner">
-                <div *ngFor="let member of (assistants$ | async) ?? []"
-                    class="elementor-element elementor-element-7df6a39 e-con-full e-flex e-con e-child"
-                    data-id="7df6a39" data-element_type="container">
-                    <div class="elementor-element elementor-element-c8e8915 e-con-full team-member-item e-flex e-con e-child"
-                        data-id="c8e8915" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
-                        <div class="elementor-element elementor-element-addcfc3 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                            data-id="addcfc3" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                            data-widget_type="image.default">
-                            <a [routerLink]="member.payments?.length > 0 ? ['/manufacture-detail'] : null"
-                                [queryParams]="{ id: member.id }" [class.disabled]="!(member.payments?.length > 0)"
-                                [attr.aria-disabled]="!(member.payments?.length > 0)" tabindex="0"
-                                (click)="member.payments?.length > 0 ? null : $event.preventDefault()">
-                                <div class="elementor-widget-container">
-                                    <img fetchpriority="high" decoding="async" width="440" height="545"
-                                        [src]="member.image" class="attachment-full size-full wp-image-1695" alt="" />
-                                </div>
-                            </a>
-                        </div>
-                        <div class="elementor-element elementor-element-2342888 e-con-full team-body e-flex e-con e-child"
-                            data-id="2342888" data-element_type="container"
-                            data-settings='{"background_background":"classic"}'>
-                            <div class="elementor-element elementor-element-20f81f5 elementor-shape-rounded elementor-grid-0 e-grid-align-center elementor-widget elementor-widget-social-icons"
-                                data-id="20f81f5" data-element_type="widget"
-                                data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="social-icons.default">
-                                <div class="elementor-widget-container">
-                                    <div class="elementor-social-icons-wrapper elementor-grid">
-                                        <span class="elementor-grid-item">
-                                            <a class="elementor-icon elementor-social-icon elementor-social-icon-instagram elementor-repeater-item-986cd4e"
-                                                href="#" target="_blank">
-                                                <span class="elementor-screen-only">Instagram</span>
-                                                <i class="fab fa-instagram"></i>
-                                            </a>
-                                        </span>
-                                        <span class="elementor-grid-item">
-                                            <a class="elementor-icon elementor-social-icon elementor-social-icon-icon-facebook elementor-repeater-item-06d131e"
-                                                href="#" target="_blank">
-                                                <span class="elementor-screen-only">Icon-facebook</span>
-                                                <i class="icon icon-facebook"></i>
-                                            </a>
-                                        </span>
-                                        <span class="elementor-grid-item">
-                                            <a class="elementor-icon elementor-social-icon elementor-social-icon-icon-dribbble-2 elementor-repeater-item-ffe588c"
-                                                href="#" target="_blank">
-                                                <span class="elementor-screen-only">Icon-dribbble-2</span>
-                                                <i class="icon icon-dribbble-2"></i>
-                                            </a>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="elementor-element elementor-element-a35c6f4 elementor-widget elementor-widget-icon-box"
-                                data-id="a35c6f4" data-element_type="widget"
-                                data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
-                                <div class="elementor-widget-container">
-                                    <div class="elementor-icon-box-wrapper">
-                                        <div class="elementor-icon-box-content">
-                                            <h3 class="elementor-icon-box-title">
-                                                <a [routerLink]="member.payments?.length > 0 ? ['/manufacture-detail'] : null"
-                                                    [queryParams]="{ id: member.id }"
-                                                    [class.disabled]="!(member.payments?.length > 0)"
-                                                    [attr.aria-disabled]="!(member.payments?.length > 0)"
-                                                    tabindex="0"
-                                                    (click)="member.payments?.length > 0 ? null : $event.preventDefault()">
-                                                    {{member.name}}
-                                                </a>
-                                            </h3>
-
-                                            <p class="elementor-icon-box-description">
-                                                {{member.specialization}}
-                                            </p>
+<section class="assistants">
+    <div
+        class="wp-singular page-template page-template-elementor_header_footer page page-id-4281 page-parent wp-custom-logo wp-theme-dispnsary tt-magic-cursor elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-4281">
+        <div data-elementor-type="wp-page" data-elementor-id="4281" class="elementor elementor-4281">
+            <div class="elementor-element elementor-element-77aa087 e-flex e-con-boxed e-con e-parent" data-id="77aa087"
+                data-element_type="container">
+                <div class="e-con-inner">
+                    <div class="elementor-element elementor-element-f23f453 bg-section page-header e-flex e-con-boxed e-con e-child"
+                        data-id="f23f453" data-element_type="container"
+                        data-settings='{"background_background":"classic"}'>
+                        <div class="e-con-inner py-0">
+                            <div class="row justify-content-center">
+                                <div class="col-md-8">
+                                    <div class="elementor-element elementor-element-1065bd2 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                        data-id="1065bd2" data-element_type="widget"
+                                        data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+                                        <div class="elementor-widget-container">
+                                            <h1 class="elementor-heading-title elementor-size-default mb-3">
+                                                Our IECPA Assistants
+                                            </h1>
+                                            <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                                data-id="ca7d37e" data-element_type="widget"
+                                                data-settings='{"ekit_we_effect_on":"none"}'
+                                                data-widget_type="heading.default">
+                                                <div class="elementor-widget-container">
+                                                    <p
+                                                        class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                                        Meet the skilled assistants who support ECP practitioners and
+                                                        ensure
+                                                        smooth, efficient, and high-quality patient care across
+                                                        IECPA-affiliated
+                                                        centers.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
+                                                <div class="search-bar">
+                                                    <input #searchInput type="text"
+                                                        placeholder="What are you looking for?"
+                                                        (keydown.enter)="search(searchInput.value)" />
+                                                    <button (click)="search(searchInput.value)">Search</button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -108,42 +49,104 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="assistantsItems py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3" *ngFor="let member of (assistants$ | async) ?? []">
+                    <div class="assistantsItemsBox">
+                        <div class="team-member-item commite-member-box w-100 p-0 "
+                            data-settings='{"animation":"fadeInUp"}'>
+                            <div
+                                class="elementor-element elementor-element-ff49469 image-anime elementor-widget elementor-widget-image committee-box-img mb-0">
+                                <div class="elementor-widget-container">
+
+                                    <a [routerLink]="member.payments?.length > 0 ? ['/assistant-detail'] : null"
+                                        [queryParams]="{ id: member.id }"
+                                        [class.disabled]="!(member.payments?.length > 0)"
+                                        [attr.aria-disabled]="!(member.payments?.length > 0)"
+                                        (click)="member.payments?.length > 0 ? null : $event.preventDefault()">
+                                        <img [src]="member.image" [alt]="member.name" width="440" height="545"
+                                            loading="lazy" decoding="async" />
+                                    </a>
+
+                                </div>
+                            </div>
+                            <!-- CONTENT BOX -->
+                            <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pb-4 mb-1"
+                                data-settings='{"background_background":"classic"}'>
+                                <div
+                                    class="elementor-element elementor-element-a35c6f4 elementor-widget elementor-widget-icon-box">
+                                    <div class="elementor-widget-container">
+                                        <a [routerLink]="member.payments?.length > 0 ? ['/assistant-detail'] : null"
+                                            [queryParams]="{ id: member.id }"
+                                            [class.disabled]="!(member.payments?.length > 0)"
+                                            [attr.aria-disabled]="!(member.payments?.length > 0)"
+                                            (click)="member.payments?.length > 0 ? null : $event.preventDefault()"
+                                            class="elementor-icon-box-wrapper">
+                                            <div class="elementor-icon-box-content text-center">
+                                                <h3 class="elementor-icon-box-title">
+
+                                                    {{ member.name }}
+
+                                                </h3>
+                                                <p class="elementor-icon-box-description">
+                                                    {{ member.specialization }}
+                                                </p>
+                                            </div>
+                                            <div class="right-arrow">
+                                                <span>View Profile</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- /CONTENT BOX -->
+
+                        </div>
+                        <!-- /TEAM ITEM -->
+
+                    </div>
+                </div>
+
+                <!-- WHEN NO DATA -->
                 <div *ngIf="(assistants$ | async)?.length === 0" class="no-results">
                     No team members found.
                 </div>
+
             </div>
         </div>
-
-        <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
-            <ul class="pagination justify-content-center">
-
-
-                <li class="page-item" [class.disabled]="state.page === 1">
-                    <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()"
-                        aria-label="Previous">
-                        <span aria-hidden="true">&laquo;</span>
-                    </a>
-                </li>
-
-                <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index"
-                    [class.active]="state.page === i + 1">
-                    <a class="page-link" href="#" (click)="goToPage(i + 1); $event.preventDefault()">
-                        {{ i + 1 }}
-                    </a>
-                </li>
-
-
-                <li class="page-item" [class.disabled]="state.page === totalPages">
-                    <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()"
-                        aria-label="Next">
-                        <span aria-hidden="true">&raquo;</span>
-                    </a>
-                </li>
-
-            </ul>
-        </nav>
-
-
-
     </div>
-</div>
+
+    <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+
+
+            <li class="page-item" [class.disabled]="state.page === 1">
+                <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()"
+                    aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+
+            <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index"
+                [class.active]="state.page === i + 1">
+                <a class="page-link" href="#" (click)="goToPage(i + 1); $event.preventDefault()">
+                    {{ i + 1 }}
+                </a>
+            </li>
+
+
+            <li class="page-item" [class.disabled]="state.page === totalPages">
+                <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()"
+                    aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+</section>

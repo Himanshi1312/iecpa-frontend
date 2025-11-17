@@ -838,7 +838,7 @@ header.main-header .header-sticky.active {
 	background-position: bottom center;
 	background-repeat: no-repeat;
 	background-size: 100% auto;
-	padding: 125px 0;
+	padding: 60px 0;
 	overflow: hidden;
 }
 
@@ -849,9 +849,9 @@ header.main-header .header-sticky.active {
 }
 
 .page-header-box h1 {
-	font-size: 68px !important;
-	letter-spacing: -0.02em !important;
-	line-height: 1.2em !important;
+	font-size: 50px;
+	letter-spacing: -0.02em;
+	line-height: 1.2em;
 	margin-bottom: 20px;
 	word-wrap: break-word;
 }
@@ -1081,7 +1081,7 @@ footer.footer {
 /* Archive and Single CSS */
 
 .page-blog-archive {
-	padding: 100px 0px;
+	padding: 80px 0px;
 }
 
 .post-item {
@@ -1240,7 +1240,7 @@ footer.footer {
 }
 
 .page-single-post {
-	padding: 100px 0;
+	padding: 80px 0;
 }
 
 .page-single-post.single-page .post-entry {

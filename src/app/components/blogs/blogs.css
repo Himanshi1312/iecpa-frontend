@@ -1,0 +1,11 @@
+.team-body::after {
+    display: none;
+}
+
+
+.team-body .elementor-icon-box-title a{
+    color: var( --e-global-color-primary );
+}
+.right-arrow a {
+    color: rgba(198, 12, 16, 1);
+}

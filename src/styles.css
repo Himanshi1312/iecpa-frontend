@@ -17,6 +17,7 @@
   background: #fff;
   border-radius: 50px;
   padding: 10px;
+  width: 400px;
   max-width: 1000px;
   margin: 0 auto;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
@@ -324,7 +325,7 @@
   width: 100%;
   background-color: var(--e-global-color-accent);
   transition: all 0.4s ease-in-out;
-  z-index: 0;
+  z-index: -1;
 }
 
 .title-box::after {
@@ -408,6 +409,7 @@
   margin: auto;
   line-height: normal;
   opacity: 0;
+  z-index: 1;
   visibility: hidden;
   transition: 0.3s ease-in-out;
 }
@@ -483,7 +485,6 @@
 
 .bottom-line {
   font-size: 14px;
-  color: var(--e-global-color-accent) !important
 }
 
 .bottom-line::after {
@@ -513,6 +514,55 @@
 }
 
 
-.team-member-item .right-arrow a {
+/* .team-member-item .right-arrow a {
   color: rgba(198, 12, 16, 1);
+} */
+
+
+.pagination {
+    margin-top: 30px;
+}
+
+.pagination .page-item {
+    margin: 0 4px;
+}
+
+.pagination .page-link {
+    color: var(--primary-color);
+    border: 1px solid #dcdcdc;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #b4b4b4;
+    pointer-events: none;
+    background-color: #f5f5f5;
+    border-color: #e0e0e0;
+}
+
+.pagination .page-link:focus {
+    box-shadow: none;
+}
+
+
+.team-sidebar-body ul li .elementor-icon-list-text span {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--e-global-color-primary);
+    width: 50%;
 }

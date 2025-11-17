@@ -1,17 +1,27 @@
-<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835" *ngIf="assistantDetail$ | async as assistantDetail;">>
+<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
+    *ngIf="assistantDetail$ | async as assistantDetail;">>
     <div class="elementor-element elementor-element-4a8f54b e-flex e-con-boxed e-con e-parent" data-id="4a8f54b"
         data-element_type="container">
         <div class="e-con-inner">
-            <div class="elementor-element elementor-element-66c134b bg-section e-flex e-con-boxed e-con e-child"
+            <div class="elementor-element elementor-element-66c134b bg-section page-header e-flex e-con-boxed e-con e-child"
                 data-id="66c134b" data-element_type="container"
                 data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-                <div class="e-con-inner">
+                <div class="e-con-inner py-0">
                     <div class="elementor-element elementor-element-e791399 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
                         data-id="e791399" data-element_type="widget"
                         data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
                         data-widget_type="heading.default">
                         <div class="elementor-widget-container">
-                            <h1 class="elementor-heading-title elementor-size-default">{{assistantDetail.name}}</h1>
+                            <h1 class="elementor-heading-title elementor-size-default fs-1">{{assistantDetail.name}}</h1>
+                            <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                data-id="ca7d37e" data-element_type="widget"
+                                data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+                                <div class="elementor-widget-container">
+                                    <p class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                        {{assistantDetail.specialization}}
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="elementor-element elementor-element-4ffb559  elementor-widget elementor-widget-elementskit-breadcrumb"
@@ -25,9 +35,9 @@
     </div>
     <div class="elementor-element elementor-element-7185b2e e-flex e-con-boxed e-con e-parent" data-id="7185b2e"
         data-element_type="container">
-        <div class="e-con-inner">
-            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child"
-                data-id="a1e7451" data-element_type="container">
+        <div class="e-con-inner py-5 row">
+            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child col-md-4" data-id="a1e7451"
+                data-element_type="container">
                 <div class="elementor-element elementor-element-a4f5a1c e-con-full sticky-column e-flex  e-con e-child"
                     data-id="a4f5a1c" data-element_type="container"
                     data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;}">
@@ -39,12 +49,12 @@
                             data-widget_type="image.default">
                             <div class="elementor-widget-container">
                                 <img fetchpriority="high" decoding="async" width="440" height="545"
-                                    [src]="assistantDetail.image"
-                                    class="attachment-full size-full wp-image-1695" alt="">
+                                    [src]="assistantDetail.image" class="attachment-full size-full wp-image-1695"
+                                    alt="">
                             </div>
                         </div>
                     </div>
-                    <div class="elementor-element elementor-element-747a9e2 e-con-full e-flex e-con e-child"
+                    <div class="elementor-element elementor-element-747a9e2 e-con-full e-flex e-con e-child p-4"
                         data-id="747a9e2" data-element_type="container"
                         data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
                         <div class="elementor-element elementor-element-42f691b team-sidebar-body elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
@@ -54,22 +64,24 @@
                             <div class="elementor-widget-container">
                                 <ul class="elementor-icon-list-items">
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Name:</span><span> {{assistantDetail.name}}</span>
+                                        <span class="elementor-icon-list-text justify-content-between"><span>Name:</span><span>
+                                                {{assistantDetail.name}}</span>
                                         </span>
                                     </li>
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Position:
-                                        </span> {{assistantDetail.specialization}}</span>
+                                        <span class="elementor-icon-list-text justify-content-between"><span>Position:
+                                            </span> {{assistantDetail.specialization}}</span>
                                     </li>
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Phone:</span> {{assistantDetail.mobile}}</span>
+                                        <span class="elementor-icon-list-text justify-content-between"><span>Phone:</span>
+                                            {{assistantDetail.mobile}}</span>
                                     </li>
                                     <li class="elementor-icon-list-item">
                                         <span
-                                            class="elementor-icon-list-text"><span>E-mail:</span>{{assistantDetail.email}}</span>
+                                            class="elementor-icon-list-text justify-content-between"><span>E-mail:</span>{{assistantDetail.email}}</span>
                                     </li>
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Experience:</span> 16
+                                        <span class="elementor-icon-list-text justify-content-between"><span>Experience:</span> 16
                                             years</span>
                                     </li>
                                 </ul>
@@ -119,8 +131,8 @@
                     </div>
                 </div>
             </div>
-            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child"
-                data-id="eea782d" data-element_type="container">
+            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child col-md-8" data-id="eea782d"
+                data-element_type="container">
                 <div class="elementor-element elementor-element-8a26a32 e-con-full e-flex e-con e-child"
                     data-id="8a26a32" data-element_type="container">
                     <div class="elementor-element elementor-element-3b3360b at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"

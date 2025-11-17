@@ -1,0 +1,9 @@
+a.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+ .team-member-item:hover .team-body .elementor-icon-box-title a{
+
+ }

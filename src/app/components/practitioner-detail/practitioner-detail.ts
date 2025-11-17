@@ -15,7 +15,13 @@ import { ActivatedRoute } from '@angular/router';
 export class PractitionerDetail {
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
   PractitionerDetail$!: Observable<any>;
-
+  ngOnInit() {
+    if (this.PractitionerDetail$) {
+      this.PractitionerDetail$.subscribe((members) => {
+        console.log("Practitioner Data:", members);
+      });
+    }
+  }
   constructor(private route: ActivatedRoute, private memberServices: MemberServices) {
     this.PractitionerDetail$ = this.route.queryParams.pipe(
       map(params => +params['id']),

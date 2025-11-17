@@ -1,23 +1,39 @@
-<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835" *ngIf="committeeMemberDetail$ | async as committeeMember;">>
+<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
+    *ngIf="committeeMemberDetail$ | async as committeeMember;">
     <div class="elementor-element elementor-element-4a8f54b e-flex e-con-boxed e-con e-parent" data-id="4a8f54b"
         data-element_type="container">
         <div class="e-con-inner">
-            <div class="elementor-element elementor-element-66c134b bg-section e-flex e-con-boxed e-con e-child"
+            <div class="elementor-element elementor-element-66c134b bg-section page-header e-flex e-con-boxed e-con e-child"
                 data-id="66c134b" data-element_type="container"
                 data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-                <div class="e-con-inner">
-                    <div class="elementor-element elementor-element-e791399 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                        data-id="e791399" data-element_type="widget"
-                        data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                        data-widget_type="heading.default">
-                        <div class="elementor-widget-container">
-                            <h1 class="elementor-heading-title elementor-size-default">{{committeeMember.name}}</h1>
+                <div class="e-con-inner py-0">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="elementor-element elementor-element-e791399 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                data-id="e791399" data-element_type="widget"
+                                data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                                data-widget_type="heading.default">
+                                <div class="elementor-widget-container">
+                                    <h1 class="elementor-heading-title elementor-size-default fs-1 mb-1">{{committeeMember.name}}
+                                    </h1>
+                                    <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                        data-id="ca7d37e" data-element_type="widget"
+                                        data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+                                        <div class="elementor-widget-container">
+                                            <p
+                                                class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                                {{committeeMember.specialization}}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="elementor-element elementor-element-4ffb559  elementor-widget elementor-widget-elementskit-breadcrumb"
+                                data-id="4ffb559" data-element_type="widget"
+                                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                                data-widget_type="elementskit-breadcrumb.default">
+                            </div>
                         </div>
-                    </div>
-                    <div class="elementor-element elementor-element-4ffb559  elementor-widget elementor-widget-elementskit-breadcrumb"
-                        data-id="4ffb559" data-element_type="widget"
-                        data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                        data-widget_type="elementskit-breadcrumb.default">
                     </div>
                 </div>
             </div>
@@ -25,9 +41,9 @@
     </div>
     <div class="elementor-element elementor-element-7185b2e e-flex e-con-boxed e-con e-parent" data-id="7185b2e"
         data-element_type="container">
-        <div class="e-con-inner">
-            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child"
-                data-id="a1e7451" data-element_type="container">
+        <div class="e-con-inner py-5">
+            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child" data-id="a1e7451"
+                data-element_type="container">
                 <div class="elementor-element elementor-element-a4f5a1c e-con-full sticky-column e-flex  e-con e-child"
                     data-id="a4f5a1c" data-element_type="container"
                     data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;}">
@@ -39,8 +55,8 @@
                             data-widget_type="image.default">
                             <div class="elementor-widget-container">
                                 <img fetchpriority="high" decoding="async" width="440" height="545"
-                                    [src]="committeeMember.image"
-                                    class="attachment-full size-full wp-image-1695" alt="">
+                                    [src]="committeeMember.image" class="attachment-full size-full wp-image-1695"
+                                    alt="">
                             </div>
                         </div>
                     </div>
@@ -54,15 +70,17 @@
                             <div class="elementor-widget-container">
                                 <ul class="elementor-icon-list-items">
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Name:</span><span> {{committeeMember.name}}</span>
+                                        <span class="elementor-icon-list-text"><span>Name:</span><span>
+                                                {{committeeMember.name}}</span>
                                         </span>
                                     </li>
                                     <li class="elementor-icon-list-item">
                                         <span class="elementor-icon-list-text"><span>Position:
-                                        </span> {{committeeMember.specialization}}</span>
+                                            </span> {{committeeMember.specialization}}</span>
                                     </li>
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Phone:</span> {{committeeMember.mobile}}</span>
+                                        <span class="elementor-icon-list-text"><span>Phone:</span>
+                                            {{committeeMember.mobile}}</span>
                                     </li>
                                     <li class="elementor-icon-list-item">
                                         <span
@@ -119,8 +137,8 @@
                     </div>
                 </div>
             </div>
-            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child"
-                data-id="eea782d" data-element_type="container">
+            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child" data-id="eea782d"
+                data-element_type="container">
                 <div class="elementor-element elementor-element-8a26a32 e-con-full e-flex e-con e-child"
                     data-id="8a26a32" data-element_type="container">
                     <div class="elementor-element elementor-element-3b3360b at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
@@ -128,7 +146,7 @@
                         data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
                         data-widget_type="heading.default">
                         <div class="elementor-widget-container">
-                            <h2 class="elementor-heading-title elementor-size-default">Personal biography</h2>
+                            <h2 class="elementor-heading-title elementor-size-default fs-2 fw-bold">Personal biography</h2>
                         </div>
                     </div>
                     <div class="elementor-element elementor-element-0875b17  elementor-widget elementor-widget-text-editor"

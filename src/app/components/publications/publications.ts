@@ -18,6 +18,13 @@ export class Publications {
 
   searchState$ = new BehaviorSubject<{ page: number }>({ page: 1 });
   publications$: Observable<any[]>;
+  ngOnInit() {
+    if (this.publications$) {
+      this.publications$.subscribe((res) => {
+        console.log("publications Data:", res);
+      });
+    }
+  }
   totalPages = 1;
   constructor(private memberServices: MemberServices) {
     this.publications$ = this.searchState$.pipe(
