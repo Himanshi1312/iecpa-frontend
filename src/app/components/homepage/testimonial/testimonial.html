@@ -1,84 +1,86 @@
-<section class="testimonials">
-  <div class="elementor-element elementor-element-cc27dcf e-flex e-con-boxed e-con e-parent" data-id="cc27dcf"
-    data-element_type="container" data-settings='{"background_background":"classic"}'>
-    <div class="e-con-inner">
-      <div class="elementor-element elementor-element-aa1e8f2 e-con-full e-flex e-con e-child" data-id="aa1e8f2"
-        data-element_type="container">
-        <div
-          class="elementor-element elementor-element-8934534 section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
-          data-id="8934534" data-element_type="widget"
-          data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
-          <div class="elementor-widget-container">
-            <h3 class="elementor-heading-title elementor-size-default">
-              <img width="24" height="24" src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt=""
-                class="me-3">Testimonials
-            </h3>
+<section class="testimonials py-5">
+  <div class="container-fluid px-5">
+    <div class="elementor-element elementor-element-cc27dcf e-flex e-con-boxed e-con e-parent" data-id="cc27dcf"
+      data-element_type="container" data-settings='{"background_background":"classic"}'>
+      <div class="e-con-inner py-0">
+        <div class="elementor-element elementor-element-aa1e8f2 e-con-full e-flex e-con e-child mb-0" data-id="aa1e8f2"
+          data-element_type="container">
+          <div
+            class="elementor-element elementor-element-8934534 section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
+            data-id="8934534" data-element_type="widget"
+            data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+            <div class="elementor-widget-container">
+              <h3 class="elementor-heading-title elementor-size-default">
+                <img width="24" height="24" src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt=""
+                  class="me-3">Testimonials
+              </h3>
+            </div>
+          </div>
+          <div
+            class="elementor-element elementor-element-5bf086f at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+            data-id="5bf086f" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+            data-widget_type="heading.default">
+            <div class="elementor-widget-container">
+              <h2 class="elementor-heading-title elementor-size-default">
+                Patient stories of care and recovery
+              </h2>
+            </div>
           </div>
         </div>
-        <div
-          class="elementor-element elementor-element-5bf086f at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-          data-id="5bf086f" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-          data-widget_type="heading.default">
-          <div class="elementor-widget-container">
-            <h2 class="elementor-heading-title elementor-size-default">
-              Patient stories of care and recovery
-            </h2>
-          </div>
-        </div>
-      </div>
-      <div class="elementor-element elementor-element-052c2c8 e-con-full e-flex e-con e-child" data-id="052c2c8"
-        data-element_type="container">
-        <div
-          class="elementor-element elementor-element-39fb384 slider-testimonial elementor-widget elementor-widget-elementskit-testimonial"
-          data-id="39fb384" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-          data-widget_type="elementskit-testimonial.default">
-          <div class="elementor-widget-container pb-4">
-            <div class="ekit-wid-con">
-              <div class="elementskit-testimonial-slider ekit_testimonial_style_5 arrow_inside"
-                data-config='{"rtl":false,"arrows":true,"dots":false,"pauseOnHover":true,"autoplay":true,"speed":1000,"slidesPerGroup":1,"slidesPerView":3,"loop":true,"spaceBetween":30,"breakpoints":{"320":{"slidesPerView":1,"slidesPerGroup":1,"spaceBetween":10},"768":{"slidesPerView":2,"slidesPerGroup":1,"spaceBetween":30},"1024":{"slidesPerView":3,"slidesPerGroup":1,"spaceBetween":30}}}'>
-                <div class="ekit-main-swiper swiper">
-                  <owl-carousel-o [options]="testimonialSlider">
-                    <ng-container *ngFor="let item of (data | async) ?? []">
-                      <ng-template carouselSlide>
-                        <div class="swiper-slide-inner">
-                          <div
-                            class="elementskit-single-testimonial-slider elementskit-testimonial-slider-block-style elementskit-testimonial-slider-block-style-two p-3 rounded-4">
-                            <div class="elementskit-commentor-header">
-                              <ul class="elementskit-stars">
-                                <li *ngFor="let star of [1,2,3,4,5]">
-                                  <a>
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
-                                      <path
-                                        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z">
-                                      </path>
-                                    </svg>
-                                  </a>
-                                </li>
-                              </ul>
-                            </div>
-                            <div class="elementskit-commentor-content">
-                              <p class="fs-6">{{ item.content || '' }}</p>
-                            </div>
-                            <div class="elementskit-commentor-bio">
-                              <div class="elementkit-commentor-details client_left">
-                                <div class="elementskit-commentor-image ekit-testimonial--avatar">
-                                  <img loading="lazy" decoding="async" width="60" height="60"
-                                    src="/assets/wp-content/uploads/2024/12/author-1.jpg" alt="{{item.name}}">
-                                </div>
-                                <div class="elementskit-profile-info">
-                                  <strong class="elementskit-author-name fs-6 mb-0">{{ item.name || '' }}</strong>
-                                  <span class="elementskit-author-des fs-6">Cardiologist</span>
+        <div class="elementor-element elementor-element-052c2c8 e-con-full e-flex e-con e-child" data-id="052c2c8"
+          data-element_type="container">
+          <div
+            class="elementor-element elementor-element-39fb384 slider-testimonial elementor-widget elementor-widget-elementskit-testimonial"
+            data-id="39fb384" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+            data-widget_type="elementskit-testimonial.default">
+            <div class="elementor-widget-container pb-4">
+              <div class="ekit-wid-con">
+                <div class="elementskit-testimonial-slider ekit_testimonial_style_5 arrow_inside"
+                  data-config='{"rtl":false,"arrows":true,"dots":false,"pauseOnHover":true,"autoplay":true,"speed":1000,"slidesPerGroup":1,"slidesPerView":3,"loop":true,"spaceBetween":30,"breakpoints":{"320":{"slidesPerView":1,"slidesPerGroup":1,"spaceBetween":10},"768":{"slidesPerView":2,"slidesPerGroup":1,"spaceBetween":30},"1024":{"slidesPerView":3,"slidesPerGroup":1,"spaceBetween":30}}}'>
+                  <div class="ekit-main-swiper swiper">
+                    <owl-carousel-o [options]="testimonialSlider">
+                      <ng-container *ngFor="let item of (data | async) ?? []">
+                        <ng-template carouselSlide>
+                          <div class="swiper-slide-inner">
+                            <div
+                              class="elementskit-single-testimonial-slider elementskit-testimonial-slider-block-style elementskit-testimonial-slider-block-style-two p-3 rounded-4">
+                              <div class="elementskit-commentor-header">
+                                <ul class="elementskit-stars">
+                                  <li *ngFor="let star of [1,2,3,4,5]">
+                                    <a>
+                                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                                        <path
+                                          d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z">
+                                        </path>
+                                      </svg>
+                                    </a>
+                                  </li>
+                                </ul>
+                              </div>
+                              <div class="elementskit-commentor-content">
+                                <p class="fs-6">{{ item.content || '' }}</p>
+                              </div>
+                              <div class="elementskit-commentor-bio">
+                                <div class="elementkit-commentor-details client_left">
+                                  <div class="elementskit-commentor-image ekit-testimonial--avatar">
+                                    <img loading="lazy" decoding="async" width="60" height="60"
+                                      src="/assets/wp-content/uploads/2024/12/author-1.jpg" alt="{{item.name}}">
+                                  </div>
+                                  <div class="elementskit-profile-info">
+                                    <strong class="elementskit-author-name fs-6 mb-0">{{ item.name || '' }}</strong>
+                                    <span class="elementskit-author-des fs-6">Cardiologist</span>
+                                  </div>
                                 </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                      </ng-template>
-                    </ng-container>
-                    <ng-container *ngIf="(data | async)?.length === 0">
-                      <div class="no-results">No members found.</div>
-                    </ng-container>
-                  </owl-carousel-o>
+                        </ng-template>
+                      </ng-container>
+                      <ng-container *ngIf="(data | async)?.length === 0">
+                        <div class="no-results">No members found.</div>
+                      </ng-container>
+                    </owl-carousel-o>
+                  </div>
                 </div>
               </div>
             </div>

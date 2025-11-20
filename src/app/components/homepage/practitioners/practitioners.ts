@@ -23,14 +23,25 @@ export class Practitioners {
     autoHeight: false,   // ✅ adjusts height automatically
     autoWidth: false,   // keep false for responsive width
     responsive: {
-      0: { items: 1 },
-      600: { items: 2 },
-      1000: { items: 4 },
-    },
+      0: {
+        items: 1
+      },
+      400: {
+        items: 2
+      },
+      740: {
+        items: 4
+      },
+      1000: {
+        items: 5
+      }
+    }
   }
-   ngOnInit() {
+  ngOnInit() {
     if (this.data) {
-      this.data.subscribe((members) => {});
+      this.data.subscribe((members) => {
+        console.log("Practitioners data:", members);
+      });
     }
   }
 }

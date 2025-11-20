@@ -46,6 +46,14 @@ export class Practitioners {
     );
   }
 
+  ngOnInit() {
+    if (this.practitioners$) {
+      this.practitioners$.subscribe((members) => {
+        console.log("practitioners$ data:", members);
+      });
+    }
+  }
+
   goToPage(page: number) {
     const state = this.searchState$.getValue();
     this.searchState$.next({ ...state, page });

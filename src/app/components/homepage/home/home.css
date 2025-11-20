@@ -1,8 +1,8 @@
 .elementor-heading-title {
-    font-size: 18px !important;
+    font-size: 20px !important;
     font-weight: 600 !important;
     line-height: 1.4em !important;
-    color: var(--e-global-color-accent) !important;
+    color: #3A56DB !important;
     margin-bottom: 10px !important;
 }
 
@@ -15,11 +15,11 @@
     background: #E5E9FF;
 }
 
-.elementor-282 .elementor-element.elementor-element-85425a2{
+.elementor-282 .elementor-element.elementor-element-85425a2 {
     background: transparent;
 }
 
-.elementor-282 .elementor-element.elementor-element-85425a2{
-   bottom: 14px !important;
+.elementor-282 .elementor-element.elementor-element-85425a2 {
+    bottom: 14px !important;
     margin-right: 200px;
 }

@@ -1,13 +1,15 @@
 import { NavigationEnd, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, HostListener, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { Auth } from '../../../services/auth-services/auth';
 import { environment } from '../../../../environments/environment.development';
 import { HomeServices } from '../../../services/home-services/home-services';
 import { Router } from '@angular/router';
 import { ChangeDetectorRef } from "@angular/core";
 import { filter, of } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import { catchError, map } from 'rxjs/operators';
+import { Dashboard } from '../../../services/dashboard-services/dashboard';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-header',
@@ -17,43 +19,57 @@ import { catchError, map, tap } from 'rxjs/operators';
   styleUrls: ['./header.css']
 })
 export class Header implements OnInit {
+
   data: any = null;
   authToken: string | null = null;
+  profileData: any = null;
+
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+
   constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
     private authService: Auth,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private homeService: HomeServices) { }
+    private homeService: HomeServices,
+    private profileService: Dashboard,
+    private http: HttpClient
+  ) { }
 
   ngOnInit() {
-    this.checkToken();
+
+    // 👉 SSR-safe localStorage access
+    if (isPlatformBrowser(this.platformId)) {
+
+      this.authToken = localStorage.getItem("accessToken") ?? "";
+
+      const userId = localStorage.getItem("userId");
+      if (userId) {
+        this.loadProfile(userId);
+      }
+    }
+
     this.fetchData();
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
-        this.checkToken();
+        if (isPlatformBrowser(this.platformId)) {
+          this.authToken = localStorage.getItem("accessToken") ?? "";
+        }
       });
   }
-
-  checkToken() {
-    if (typeof window === 'undefined') return;
-    this.authToken = localStorage?.getItem('accessToken') ?? "";
-  }
-
   logout() {
     this.authService.logout().subscribe({
       next: () => {
-        localStorage.removeItem('accessToken');
-        localStorage.removeItem('isUserLoggedIn');
+        if (isPlatformBrowser(this.platformId)) {
+          localStorage.removeItem('accessToken');
+          localStorage.removeItem('isUserLoggedIn');
+        }
         this.authToken = null;
         this.cdr.detectChanges();
         this.router.navigate(['/login']);
-      },
-      error: () => {
-        this.authToken = null;
-        this.router.navigate(['/']);
+
       }
     });
   }
@@ -63,19 +79,46 @@ export class Header implements OnInit {
       .pipe(
         map((res: any) => {
           const data = res?.response;
+          console.log("topheaderData",data);
           if (data?.image) {
             data.image = `${this.baseUrl}/images/logo/${data.image}`;
           }
           return data;
         }),
-        catchError((error) => {
-          console.error('Error fetching data:', error);
-          return of(null);
-        })
+        catchError(() => of(null))
       )
       .subscribe((data: any | null) => {
         this.data = data;
+        this.cdr.detectChanges(); // fix expression changed
       });
   }
 
+  getProfileData(id: string | number) {
+    return this.http.get(
+      `${environment.BACKEND_API_BASE_URL}/api/member-profile/${id}`
+    );
+  }
+
+  loadProfile(id: string) {
+    this.getProfileData(id).subscribe({
+      next: (res: any) => {
+        this.profileData = res.response;
+
+        if (this.profileData?.image) {
+          this.profileData.image = `${this.baseUrl}/storage/${this.profileData.image}`;
+        }
+
+        this.cdr.detectChanges();  // fix ExpressionChanged error
+      }
+    });
+  }
+
+  isSticky = false;
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.isSticky = window.scrollY > 120;
+    }
+  }
 }

@@ -153,6 +153,7 @@
   transition: background-color 0.3s ease;
   cursor: pointer;
   border: none;
+  border-radius: 100px !important;
 }
 
 .join-btn:hover {
@@ -357,7 +358,7 @@
 }
 
 .aboutEECP .eecpStats .statsBox .number h4 {
-  font-size: 30px;
+  font-size: 40px;
   font-weight: 600;
   color: var(--primary-color);
   padding-bottom: 10px;
@@ -520,49 +521,113 @@
 
 
 .pagination {
-    margin-top: 30px;
+  margin-top: 30px;
 }
 
 .pagination .page-item {
-    margin: 0 4px;
+  margin: 0 4px;
 }
 
 .pagination .page-link {
-    color: var(--primary-color);
-    border: 1px solid #dcdcdc;
-    padding: 8px 14px;
-    border-radius: 6px;
-    font-size: 14px;
-    transition: all 0.25s ease;
+  color: var(--primary-color);
+  border: 1px solid #dcdcdc;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.25s ease;
 }
 
 .pagination .page-link:hover {
-    background-color: var(--primary-color);
-    color: #fff;
-    border-color: var(--primary-color);
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
 }
 
 .pagination .page-item.active .page-link {
-    background-color: var(--primary-color);
-    color: #fff;
-    border-color: var(--primary-color);
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
 }
 
 .pagination .page-item.disabled .page-link {
-    color: #b4b4b4;
-    pointer-events: none;
-    background-color: #f5f5f5;
-    border-color: #e0e0e0;
+  color: #b4b4b4;
+  pointer-events: none;
+  background-color: #f5f5f5;
+  border-color: #e0e0e0;
 }
 
 .pagination .page-link:focus {
-    box-shadow: none;
+  box-shadow: none;
 }
 
 
 .team-sidebar-body ul li .elementor-icon-list-text span {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--e-global-color-primary);
-    width: 50%;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--e-global-color-primary);
+  width: 50%;
+}
+
+.about-info-item .elementskit-infobox:hover .elementskit-info-box-icon svg path {
+  fill: #fff;
+}
+
+
+.overview .elementor.elementor .e-con>.elementor-widget {
+  width: 90% !important;
+}
+
+.committe-members-sec .elementor-13 .elementor-element-ff49469 img,
+.practitioners .elementor-element-ff49469 img,
+.manufacturers .elementor-13 .elementor-element-ff49469 img {
+  width: 302px !important;
+  height: 284px !important;
+}
+
+.assistants .elementor-13 .elementor-element-ff49469 img {
+  width: 238px;
+  height: 224px;
+}
+
+
+.ekit-wid-con .ekit-form form input:not([type=submit]):not([type=checkbox]):not([type=radio]),
+.elementor-3269 .elementor-element.elementor-element-74ec625 .ekit-form form input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+.wpcf7-form input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+.elementor-3269 .elementor-element.elementor-element-74ec625 .wpcf7-form textarea,
+.elementor-3269 .elementor-element.elementor-element-74ec625 .ekit-wid-con .ekit-form form textarea,
+.elementor-3269 .elementor-element.elementor-element-74ec625 .ekit-form form select {
+  padding: 10px !important;
+  height: 50px !important;
+  margin-bottom: 10px !important;
+  border-radius: 10px !important;
+}
+
+.elementor-3269 .elementor-element.elementor-element-74ec625 .ekit-form form label {
+  color: #444;
+  font-size: 14px;
+  padding-left: 6px;
+}
+
+input#centre_image::file-selector-button {
+  background: #f3f3ff;
+}
+
+input.form-control {
+  font-size: 16px !important;
+  letter-spacing: 0.2px;
+}
+
+input.form-control::placeholder,
+select.form-control {
+  font-size: 14px !important;
+  letter-spacing: 0.2px;
+}
+
+.form-control.gender {
+  background: #f3f3ff;
+  padding: 10px !important;
+  height: 50px !important;
+  margin-bottom: 10px !important;
+  border-radius: 10px !important;
+  border: none !important;
 }
