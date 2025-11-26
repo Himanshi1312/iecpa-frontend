@@ -38,7 +38,6 @@ export class LoginComponent implements OnInit {
   onClickSubmit(): void {
     if (this.formData.valid) {
       const { userName, password } = this.formData.value;
-
       this.authService.login(userName, password).subscribe({
         next: (response) => {
           this.toastr.success("Login successful!", "Success");
@@ -47,7 +46,6 @@ export class LoginComponent implements OnInit {
         },
         error: (error) => {
           const errors = error.error.errors;
-
           if (errors && typeof errors === "object") {
             for (const field in errors) {
               if (Array.isArray(errors[field])) {
@@ -57,19 +55,6 @@ export class LoginComponent implements OnInit {
               }
             }
           }
-          // if (errors && typeof errors === 'object') {
-          //    const allMessages: string[] = [];
-
-          //    for (const field in errors) {
-          //      if (Array.isArray(errors[field])) {
-          //        allMessages.push(...errors[field]);
-          //      }
-          //    }
-
-          //    if (allMessages.length) {
-          //      this.toastr.error(allMessages.join('<br/>'), "Error", { enableHtml: true });
-          //    }
-          //  }
           else {
             this.toastr.error("Invalid Credentials", "Error");
           }

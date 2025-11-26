@@ -40,10 +40,9 @@ export class Header implements OnInit {
 
     // 👉 SSR-safe localStorage access
     if (isPlatformBrowser(this.platformId)) {
-
       this.authToken = localStorage.getItem("accessToken") ?? "";
-
       const userId = localStorage.getItem("userId");
+      console.log("User ID from localStorage:", userId);
       if (userId) {
         this.loadProfile(userId);
       }
@@ -65,6 +64,7 @@ export class Header implements OnInit {
         if (isPlatformBrowser(this.platformId)) {
           localStorage.removeItem('accessToken');
           localStorage.removeItem('isUserLoggedIn');
+          localStorage.removeItem('userId');
         }
         this.authToken = null;
         this.cdr.detectChanges();
@@ -79,7 +79,7 @@ export class Header implements OnInit {
       .pipe(
         map((res: any) => {
           const data = res?.response;
-          console.log("topheaderData",data);
+          console.log("topheaderData", data);
           if (data?.image) {
             data.image = `${this.baseUrl}/images/logo/${data.image}`;
           }
@@ -103,11 +103,10 @@ export class Header implements OnInit {
     this.getProfileData(id).subscribe({
       next: (res: any) => {
         this.profileData = res.response;
-
+        console.log("ID:", id, "Profile Data:", this.profileData);
         if (this.profileData?.image) {
           this.profileData.image = `${this.baseUrl}/storage/${this.profileData.image}`;
         }
-
         this.cdr.detectChanges();  // fix ExpressionChanged error
       }
     });
@@ -115,10 +114,10 @@ export class Header implements OnInit {
 
   isSticky = false;
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.isSticky = window.scrollY > 120;
-    }
-  }
+  // @HostListener('window:scroll', [])
+  // onWindowScroll() {
+  //   if (isPlatformBrowser(this.platformId)) {
+  //     this.isSticky = window.scrollY > 120;
+  //   }
+  // }
 }

@@ -1,3 +1,22 @@
+<!-- Success Modal -->
+<div class="modal fade" id="registerSuccessModal" tabindex="-1" aria-labelledby="registerSuccessModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="registerSuccessModalLabel">Registration Successful</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Thank you for submitting your registration. Please proceed to complete your membership payment.
+      </div>
+      <div class="modal-footer">
+        <a type="button" class="btn btn-primary" (click)="goToPayment()" data-bs-dismiss="modal">Okay</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div
     class="ekit-template-content-markup ekit-template-content-footer ekit-template-content-theme-support text-white pt-5 overflow-hidden"

@@ -41,7 +41,7 @@ export class ProfileDetail implements OnInit {
     private cdr: ChangeDetectorRef,
     private homeService: HomeServices,
     private toastr: ToastrService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.profileForm = this.fb.group({
@@ -65,6 +65,7 @@ export class ProfileDetail implements OnInit {
 
     this.loadCountries().subscribe(() => {
       const id = localStorage.getItem("userId");
+      console.log("Loading profile data for user ID:", id);
       this.reloadProfileData(id);
     });
 
@@ -103,7 +104,7 @@ export class ProfileDetail implements OnInit {
     this.profileService.getProfileData(id).subscribe({
       next: (res: any) => {
         this.profileData = res.response;
-
+        console.log("Profile data loaded:", this.profileData);
         this.profileForm.patchValue(
           {
             name: this.profileData.name,
@@ -121,8 +122,8 @@ export class ProfileDetail implements OnInit {
         this.businessCardPreviewUrl = this.profileData
           .business_card_advertisement
           ? this.baseUrl +
-            "/storage/" +
-            this.profileData.business_card_advertisement
+          "/storage/" +
+          this.profileData.business_card_advertisement
           : null;
 
         const selectedCountry = this.countries.find(
@@ -305,6 +306,7 @@ export class ProfileDetail implements OnInit {
     });
 
     const id = localStorage.getItem("userId");
+    console.log("Submitting profile update for user ID:", id);
     this.profileService.updateProfileData(formData, id).subscribe({
       next: (response) => {
         if (response.success) {

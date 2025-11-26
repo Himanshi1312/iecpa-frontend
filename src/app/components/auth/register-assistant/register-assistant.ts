@@ -1,4 +1,6 @@
 import { Component, OnInit } from "@angular/core";
+import { isPlatformBrowser } from '@angular/common';
+import { Inject, PLATFORM_ID } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -10,16 +12,17 @@ import { CommonModule } from "@angular/common";
 import { Auth } from "../../../services/auth-services/auth";
 import { Router, RouterLink } from "@angular/router";
 import { HomeServices } from "../../../services/home-services/home-services";
+import { ToastrService } from "ngx-toastr";
 import { ChangeDetectorRef } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 import { ValidationErrors } from "@angular/forms";
 
 @Component({
   selector: "app-register-assistant",
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   standalone: true,
   templateUrl: "./register-assistant.html",
-  styleUrl: "./register-assistant.css",
+  styleUrls: ["./register-assistant.css"],
 })
 export class RegisterAssistant {
   contactForm!: FormGroup;
@@ -32,8 +35,17 @@ export class RegisterAssistant {
     private authService: Auth,
     private router: Router,
     private homeService: HomeServices,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    private toastr: ToastrService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) { }
+  formatFieldName(field: string): string {
+    return field
+      .split('_')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+  }
+
 
   ngOnInit(): void {
     this.contactForm = this.fb.group({
@@ -74,6 +86,8 @@ export class RegisterAssistant {
       doctorProfile: [""],
       otherInfo: [""],
     });
+
+    console.log("contactForm data", this.contactForm)
 
     this.loadCountries();
 
@@ -211,13 +225,33 @@ export class RegisterAssistant {
     formData.append("user_type", "assistant");
 
     this.authService.register(formData).subscribe({
-      next: (response) => {
-        console.log("Form submitted successfully:", response);
-        this.router.navigate(["/dashboard"]);
-      },
-      error: (error) => {
-        console.error("Form submission failed:", error);
-      },
+      next: (response: any) => {
+        console.log("Register API response:", response);
+
+        if (response?.status === "success") {
+          this.toastr.success("Registration successful!", "Success");
+          this.router.navigate(['/dashboard']);
+          if (isPlatformBrowser(this.platformId)) {
+            const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
+            setTimeout(() => {
+              modal.show();
+            }, 200);
+          }
+        } else {
+          const errors = response?.error?.error?.errors;
+          if (errors) {
+            Object.keys(errors).forEach((field) => {
+              const cleanFieldName = this.formatFieldName(field); // <-- FIX APPLIED
+              this.toastr.error(errors[field][0], cleanFieldName);
+            });
+          } else {
+            this.toastr.error("Unknown error occurred", "Error");
+          }
+        }
+      }
     });
+
   }
+}
+function openModal() {
 }
