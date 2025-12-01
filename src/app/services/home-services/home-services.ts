@@ -7,6 +7,9 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class HomeServices {
+  getHeaderData() {
+    throw new Error('Method not implemented.');
+  }
   private countriesCache: any[] = [];
   constructor(private http:HttpClient) { }
   getHomeData() {

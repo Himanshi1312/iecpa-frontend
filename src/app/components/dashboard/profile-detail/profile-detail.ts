@@ -101,8 +101,10 @@ export class ProfileDetail implements OnInit {
   }
 
   reloadProfileData(id: string | null | number): void {
+    console.log("Fetching profile data for ID:", id);
     this.profileService.getProfileData(id).subscribe({
       next: (res: any) => {
+        console.log("Profile data response:", res);
         this.profileData = res.response;
         console.log("Profile data loaded:", this.profileData);
         this.profileForm.patchValue(
@@ -306,7 +308,7 @@ export class ProfileDetail implements OnInit {
     });
 
     const id = localStorage.getItem("userId");
-    console.log("Submitting profile update for user ID:", id);
+    console.log("Submitting profile update for user ID:", localStorage);
     this.profileService.updateProfileData(formData, id).subscribe({
       next: (response) => {
         if (response.success) {
@@ -322,3 +324,7 @@ export class ProfileDetail implements OnInit {
     });
   }
 }
+function getProfileData(id: string | number | null): any {
+  throw new Error("Function not implemented.");
+}
+

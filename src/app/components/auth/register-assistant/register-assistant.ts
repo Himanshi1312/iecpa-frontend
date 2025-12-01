@@ -19,7 +19,7 @@ import { ValidationErrors } from "@angular/forms";
 
 @Component({
   selector: "app-register-assistant",
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule],
   standalone: true,
   templateUrl: "./register-assistant.html",
   styleUrls: ["./register-assistant.css"],

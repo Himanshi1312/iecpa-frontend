@@ -1,8 +1,8 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { HomeServices } from "../../../services/home-services/home-services";
-import { map, shareReplay, tap } from "rxjs/operators";
-import { Observable } from "rxjs";
+import { catchError, map, shareReplay, switchMap, tap } from "rxjs/operators";
+import { Observable, of } from "rxjs";
 import { environment } from "../../../../environments/environment.development";
 import { CommitteeMembers } from "../committee-members/committee-members";
 import { Assistants } from "../assistants/assistants";
@@ -27,6 +27,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Auth } from '../../../services/auth-services/auth';
 import { ChangeDetectorRef } from "@angular/core";
 import { AboutUs } from "../../about-us/about-us";
+import { HttpClient } from "@angular/common/http";
+import { MemberServices } from "../../../services/member-services/member-services";
 
 @Component({
   selector: "app-home",
@@ -67,7 +69,7 @@ export class Home {
   publications$: Observable<any[]>;
   posts$: Observable<any[]>;
   centers$: Observable<any[]>;
-
+  MemberPlans$: Observable<any[]>;
 
   contact = {
     name: "",
@@ -95,6 +97,7 @@ export class Home {
   data: any = null;
   authToken: string | null = null;
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+  http: any;
 
   constructor(
     private homeServices: HomeServices,
@@ -105,6 +108,8 @@ export class Home {
     private titleService: Title,
     private authService: Auth,
     private cdr: ChangeDetectorRef,
+    private httpClient: HttpClient,
+    private memberServices: MemberServices
   ) {
     this.homeData$ = this.homeServices.getHomeData().pipe(
       tap((data) => {
@@ -244,6 +249,26 @@ export class Home {
       ),
       tap((data) => console.log("centers:", data))
     );
+    this.MemberPlans$ = this.memberServices.getMembershipPlans().pipe(
+      tap((res: any) => {
+        console.log("Membership Plans API Response:", res);
+      }),
+      map((res: any) => {
+        const item = res.data || null;
+
+        if (!item) return [];
+
+        return [{
+          ...item,
+          image: item.image ? `${this.baseUrl}/storage/${item.image}` : null
+        }];
+      }),
+      catchError((error) => {
+        console.error("Error:", error);
+        return of([]);
+      }),
+      shareReplay(1)
+    );
   }
 
   trackById(index: number, item: any): any {
@@ -273,6 +298,7 @@ export class Home {
   }
   ngOnInit() {
     this.checkToken();
+    // this.MemberPlans$.subscribe();
     this.router.events
       .subscribe(() => {
         this.checkToken();
@@ -280,13 +306,13 @@ export class Home {
   }
 
   checkToken() {
-  if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') return;
 
-  setTimeout(() => {
-    this.authToken = localStorage.getItem('accessToken') ?? "";
-    this.cdr.markForCheck();
-  });
-}
+    setTimeout(() => {
+      this.authToken = localStorage.getItem('accessToken') ?? "";
+      this.cdr.markForCheck();
+    });
+  }
   logout() {
     this.authService.logout().subscribe({
       next: () => {

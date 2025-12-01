@@ -58,14 +58,15 @@ export class Auth {
       .post<any>(`${this.baseUrl}/api/login`, {
         email: userName,
         password: password,
-        role: "healer",
       })
       .pipe(
         map((response) => {
-          const isLoggedIn = !!response.token;
+          // const isLoggedIn = !!response;
+          const isLoggedIn = response;
+          console.log("LOGIN RESPONSE111111111:", response);
           localStorage.setItem("isUserLoggedIn", isLoggedIn ? "true" : "false");
           localStorage.setItem("accessToken", response.token);
-          localStorage.setItem("userId", response.response.id);
+          localStorage.setItem("userId", response.id);
           localStorage.setItem("userRole", response.user_type);
           this.isUserLoggedInSubject.next(isLoggedIn);
           return isLoggedIn;

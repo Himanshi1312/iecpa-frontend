@@ -88,14 +88,15 @@
               data-widget_type="elementskit-icon-box.default">
               <div class="elementor-widget-container">
                 <div class="ekit-wid-con">
-                  <a href="tel:{{data.mobile}}" class="ekit_global_links">
+                  <a [href]="'tel:' + (data?.mobile || '')" class="ekit_global_links">
                     <div class="elementskit-infobox text-left text- icon-lef-right-aligin elementor-animation-">
                       <div class="box-body">
                         <h3 class="elementskit-info-box-title">Contact:</h3>
-                        <p>{{data.mobile}}</p>
+                        <p>{{ data?.mobile }}</p>
                       </div>
                     </div>
                   </a>
+
                 </div>
               </div>
             </div>
@@ -116,8 +117,9 @@
                 <div class="ata-site-logo">
                   <a data-elementor-open-lightbox="" class="elementor-clickable" routerLink="/">
                     <div class="ata-site-logo-set">
-                      <div class="ata-site-logo-container" *ngIf="data">
+                      <div class="ata-site-logo-container d-flex align-items-center gap-3" *ngIf="data">
                         <img class="ata-site-logo-img elementor-animation-" [src]="data.image" alt="default-logo" />
+                        <h6 class="mb-0 fs-6 fw-semibold">{{data.title}}</h6>
                       </div>
                     </div>
                   </a>
@@ -147,13 +149,12 @@
                       <li id="menu-item-10341"
                         class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-10341 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
                         data-vertical-menu="750px">
-                        <a routerLink="/" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Home<i aria-hidden="true"
-                            class="elementskit-submenu-indicator"></i></a>
+                        <a routerLink="/" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Home</a>
                       </li>
                       <li id="menu-item-4271"
                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
                         data-vertical-menu="750px">
-                        <a routerLink="blogs" class="ekit-menu-nav-link">Blog</a>
+                        <a routerLink="blogs" class="ekit-menu-nav-link">Blogs</a>
                       </li>
                       <li id="menu-item-4271"
                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
@@ -422,8 +423,8 @@
                   </ul>
                 </div>
                 <div class="elementskit-commentor-image ekit-testimonial--avatar" *ngIf="authToken">
-                  <img *ngIf="profileData" data-bs-toggle="dropdown" style="border-radius: 50px;" loading="lazy" decoding="async" width="50"
-                    height="50" [src]="profileData?.image" class="attachment-full size-full"
+                  <img *ngIf="profileData" data-bs-toggle="dropdown" style="border-radius: 50px;" loading="lazy"
+                    decoding="async" width="50" height="50" [src]="profileData?.image" class="attachment-full size-full"
                     alt="">
                   <ul class="dropdown-menu">
                     <li><a class="dropdown-item m-1 p-2" routerLink="dashboard">Profile</a></li>

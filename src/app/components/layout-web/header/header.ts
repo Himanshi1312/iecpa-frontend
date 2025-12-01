@@ -5,7 +5,7 @@ import { Auth } from '../../../services/auth-services/auth';
 import { environment } from '../../../../environments/environment.development';
 import { HomeServices } from '../../../services/home-services/home-services';
 import { Router } from '@angular/router';
-import { ChangeDetectorRef } from "@angular/core";
+import { ChangeDetectorRef } from '@angular/core';
 import { filter, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { Dashboard } from '../../../services/dashboard-services/dashboard';
@@ -37,14 +37,13 @@ export class Header implements OnInit {
   ) { }
 
   ngOnInit() {
-
-    // 👉 SSR-safe localStorage access
     if (isPlatformBrowser(this.platformId)) {
+      console.log("Header component running in browser", localStorage.getItem("userId"));
       this.authToken = localStorage.getItem("accessToken") ?? "";
       const userId = localStorage.getItem("userId");
       console.log("User ID from localStorage:", userId);
-      if (userId) {
-        this.loadProfile(userId);
+      if (userId !== null) {
+        this.reloadProfileData(userId);
       }
     }
 
@@ -58,6 +57,7 @@ export class Header implements OnInit {
         }
       });
   }
+
   logout() {
     this.authService.logout().subscribe({
       next: () => {
@@ -69,7 +69,6 @@ export class Header implements OnInit {
         this.authToken = null;
         this.cdr.detectChanges();
         this.router.navigate(['/login']);
-
       }
     });
   }
@@ -85,11 +84,14 @@ export class Header implements OnInit {
           }
           return data;
         }),
-        catchError(() => of(null))
+        catchError((error) => {
+          console.error('Error fetching data:', error);
+          return of(null); // Gracefully handle errors
+        })
       )
       .subscribe((data: any | null) => {
         this.data = data;
-        this.cdr.detectChanges(); // fix expression changed
+        this.cdr.detectChanges(); // Fix expression changed error
       });
   }
 
@@ -99,25 +101,33 @@ export class Header implements OnInit {
     );
   }
 
-  loadProfile(id: string) {
+  reloadProfileData(id?: string | null | number): void {
+    console.log("Head Fetching profile data for ID:", id);
+    if (!id) return; // Early exit if id is null or undefined
     this.getProfileData(id).subscribe({
       next: (res: any) => {
+        console.log("Head Profile data response:", res);
         this.profileData = res.response;
-        console.log("ID:", id, "Profile Data:", this.profileData);
+        console.log("ID:", id, "Profile Data:", this.profileData, this.profileData?.image);
         if (this.profileData?.image) {
           this.profileData.image = `${this.baseUrl}/storage/${this.profileData.image}`;
         }
-        this.cdr.detectChanges();  // fix ExpressionChanged error
+        this.cdr.detectChanges();  // Fix ExpressionChanged error
+      },
+      error: (err) => {
+        console.error('Error fetching profile data:', err);
       }
     });
   }
 
+  // Optional sticky header functionality (if required)
   isSticky = false;
 
-  // @HostListener('window:scroll', [])
-  // onWindowScroll() {
-  //   if (isPlatformBrowser(this.platformId)) {
-  //     this.isSticky = window.scrollY > 120;
-  //   }
-  // }
+  // Uncomment if sticky behavior is required
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.isSticky = window.scrollY > 120;
+    }
+  }
 }

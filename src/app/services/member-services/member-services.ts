@@ -7,7 +7,7 @@ import { environment } from '../../../environments/environment.development';
 })
 export class MemberServices {
 
-  constructor(private http:HttpClient) { }
+  constructor(private http: HttpClient) { }
   getAssistentsData(page: number = 1, search: string = '') {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/assistants/list?page=${page}&search=${search}`, {
       withCredentials: false
@@ -25,6 +25,11 @@ export class MemberServices {
   }
   getCommitteeMembersData(page: number = 1, search: string = '') {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/committeeMembers/list?page=${page}&search=${search}`, {
+      withCredentials: false
+    });
+  }
+  getMembershipPlans() {
+    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/member-plan-fee`, {
       withCredentials: false
     });
   }
@@ -68,37 +73,37 @@ export class MemberServices {
       withCredentials: false
     });
   }
-  getBlogDetail(id:string | number) {
+  getBlogDetail(id: string | number) {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/post/${id}`, {
       withCredentials: false
     });
   }
-  getCenterDetail(id:string | number) {
+  getCenterDetail(id: string | number) {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/centre/${id}`, {
       withCredentials: false
     });
   }
-  getPractitionerDetail(id:string | number) {
+  getPractitionerDetail(id: string | number) {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/practitioner/${id}`, {
       withCredentials: false
     });
   }
-  getManufactureDetail(id:string | number) {
+  getManufactureDetail(id: string | number) {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/manufacturer/${id}`, {
       withCredentials: false
     });
   }
-  getAssistantDetail(id:string | number) {
+  getAssistantDetail(id: string | number) {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/assistant/${id}`, {
       withCredentials: false
     });
   }
-  getCommitteeMemberDetail(id:string | number) {
+  getCommitteeMemberDetail(id: string | number) {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/committeeMember/${id}`, {
       withCredentials: false
     });
   }
-  getEventDetail(id:string | number) {
+  getEventDetail(id: string | number) {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/get/event/${id}`, {
       withCredentials: false
     });

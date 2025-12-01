@@ -2,7 +2,7 @@ header .sticky {
     position: fixed;
     top: 0;
     background: #fff;
-    z-index: 9999999;
+    z-index: 999;
     left: 0;
     right: 0;
     width: 100%;

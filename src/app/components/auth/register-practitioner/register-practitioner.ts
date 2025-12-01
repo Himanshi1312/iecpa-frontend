@@ -6,13 +6,15 @@ import {
   ReactiveFormsModule,
   FormControl,
 } from "@angular/forms";
-import { CommonModule } from "@angular/common";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { Auth } from "../../../services/auth-services/auth";
 import { Router, RouterLink } from "@angular/router";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { ChangeDetectorRef } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 import { ValidationErrors } from "@angular/forms";
+import { ToastrService } from "ngx-toastr";
+
 
 @Component({
   standalone: true,
@@ -31,8 +33,15 @@ export class RegisterPractitionerComponent implements OnInit {
     private authService: Auth,
     private router: Router,
     private homeService: HomeServices,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    private toastr: ToastrService,
+  ) { }
+  formatFieldName(field: string): string {
+    return field
+      .split('_')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+  }
 
   ngOnInit(): void {
     this.contactForm = this.fb.group({
@@ -207,16 +216,38 @@ export class RegisterPractitionerComponent implements OnInit {
       }
     });
 
-    formData.append("user_type", "assistant");
+    formData.append("user_type", "practitioner");
 
     this.authService.register(formData).subscribe({
-      next: (response) => {
-        console.log("Form submitted successfully:", response);
-        this.router.navigate(["/dashboard"]);
-      },
-      error: (error) => {
-        console.error("Form submission failed:", error);
-      },
+      next: (response: any) => {
+        console.log("Register API response:", response);
+
+        if (response?.status === "success") {
+          this.toastr.success("Registration successful!", "Success");
+          this.router.navigate(['/dashboard']);
+          if (isPlatformBrowser(this.platformId)) {
+            const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
+            setTimeout(() => {
+              modal.show();
+            }, 200);
+          }
+        } else {
+          const errors = response?.error?.error?.errors;
+          console.log("practitionersErrors", errors);
+          if (errors) {
+            Object.keys(errors).forEach((field) => {
+              const cleanFieldName = this.formatFieldName(field); // <-- FIX APPLIED
+              this.toastr.error(errors[field][0], cleanFieldName);
+            });
+          } else {
+            this.toastr.error("Unknown error occurred", "Error");
+          }
+        }
+      }
     });
+
+  }
+  platformId(platformId: any) {
+    throw new Error("Method not implemented.");
   }
 }

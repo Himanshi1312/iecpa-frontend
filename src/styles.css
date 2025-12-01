@@ -582,6 +582,7 @@
 .manufacturers .elementor-13 .elementor-element-ff49469 img {
   width: 302px !important;
   height: 284px !important;
+  object-fit: cover !important;
 }
 
 .assistants .elementor-13 .elementor-element-ff49469 img {
@@ -633,6 +634,17 @@ select.form-control {
 }
 
 a {
-    color: inherit;
-    text-decoration:none !important;
+  color: inherit;
+  text-decoration: none !important;
+}
+
+.elementskit-navbar-nav-default .elementskit-navbar-nav.elementskit-menu-po-center {
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.toast-container{
+  position: fixed !important;
 }

@@ -309,23 +309,7 @@
                   class="page-btn text-start d-flex gap-3 elementor-element elementor-element-4bcb627 elementor-align-right elementor-widget elementor-widget-button"
                   data-id="4bcb627" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                   data-widget_type="button.default">
-                  <div class="elementor-widget-container">
-                    <div class="dropdown hover-dropdown" *ngIf="!authToken">
-                      <div class="dropdown ">
-                        <div class="">
-                          <button class="btn" style="" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Log In/ Sign Up
-                          </button>
-                        </div>
-                        <ul class="dropdown-menu">
-                          <li><a class="dropdown-item m-1 p-2" routerLink="login">Login</a></li>
-                          <li><a class="dropdown-item m-1 p-2" href="#" data-bs-toggle="modal"
-                              data-bs-target="#joinnow">Register</a></li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <button class="btn hovered" style="" type="button">
+                  <button class="btn hovered" style="" type="button" routerLink="/contact-us">
                     Contact Us
                   </button>
                 </div>
@@ -527,8 +511,8 @@
         </div>
       </div>
     </section>
-    <section class="benefits-sec py-5">
-      <div class="container-fluid px-5">
+    <section class="benefits-sec py-5" *ngIf="MemberPlans$ | async as MemberPlans">
+      <div class="container-xxl px-5" >
         <div class="row justify-content-center mb-5">
           <div class="col-md-6">
             <div class="section-head-box text-center">
@@ -554,14 +538,17 @@
             </div>
           </div>
         </div>
-        <div class="pricingPlans">
+        <div class="pricingPlans" >
           <div class="row">
             <div class="col-md-4">
               <div class="plans-box position-relative">
                 <h5 class="text-white">EECP Practitioners</h5>
                 <div class="yearPrice text-white">
-                  <h6 class="fs-1 lh-sm my-3">$80<sup class="fs-6">USD</sup> <span
-                      class="fs-6 bg-white bg-opacity-10 p-1 px-3 rounded ms-2 text-white">Year</span></h6>
+                  <h6 class="fs-1 lh-sm my-3">
+                    ${{ MemberPlans[0].practitioners_fee }}
+                    <sup class="fs-6">USD</sup>
+                    <span class="fs-6 bg-white bg-opacity-10 p-1 px-3 rounded ms-2 text-white">Year</span>
+                  </h6>
                   <p class="mb-2">All Memberships Valid for 1 Year (from Date of Payment/Renewal)</p>
                 </div>
                 <hr class="my-4">
@@ -575,36 +562,36 @@
                       24/7 Support at Any Time</li>
                   </ul>
                 </div>
-                <a href="#" class="btn btn-light w-100 p-2 mt-2 fs-6 fw-medium lh-base">Register Now</a>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="plans-box position-relative">
-                <h5 class="text-white">EECP Manufacturers</h5>
-                <div class="yearPrice text-white">
-                  <h6 class="fs-1 lh-sm my-3">$100<sup class="fs-6">USD</sup> <span
-                      class="fs-6 bg-white bg-opacity-10 p-1 px-3 rounded ms-2 text-white">Year</span></h6>
-                  <p class="mb-2">All Memberships Valid for 1 Year (from Date of Payment/Renewal)</p>
-                </div>
-                <hr class="my-4">
-                <div class="planItems">
-                  <ul>
-                    <li><i aria-hidden="true" class="icon icon-check elementskit-submenu-indicator"></i>
-                      24/7 Support at Any Time</li>
-                    <li><i aria-hidden="true" class="icon icon-check elementskit-submenu-indicator"></i>
-                      24/7 Support at Any Time</li>
-                    <li><i aria-hidden="true" class="icon icon-check elementskit-submenu-indicator"></i>
-                      24/7 Support at Any Time</li>
-                  </ul>
-                </div>
-                <a href="#" class="btn btn-light w-100 p-2 mt-2 fs-6 fw-medium lh-base">Register Now</a>
+                <a routerLink="/register-practitioner" class="btn btn-light w-100 p-2 mt-2 fs-6 fw-medium lh-base">Register Now</a>
               </div>
             </div>
             <div class="col-md-4">
               <div class="plans-box position-relative">
                 <h5 class="text-white">EECP Assistants</h5>
                 <div class="yearPrice text-white">
-                  <h6 class="fs-1 lh-sm my-3">$50<sup class="fs-6">USD</sup> <span
+                  <h6 class="fs-1 lh-sm my-3">${{ MemberPlans[0].assistants_fee }}<sup class="fs-6">USD</sup> <span
+                      class="fs-6 bg-white bg-opacity-10 p-1 px-3 rounded ms-2 text-white">Year</span></h6>
+                  <p class="mb-2">All Memberships Valid for 1 Year (from Date of Payment/Renewal)</p>
+                </div>
+                <hr class="my-4">
+                <div class="planItems">
+                  <ul>
+                    <li><i aria-hidden="true" class="icon icon-check elementskit-submenu-indicator"></i>
+                      24/7 Support at Any Time</li>
+                    <li><i aria-hidden="true" class="icon icon-check elementskit-submenu-indicator"></i>
+                      24/7 Support at Any Time</li>
+                    <li><i aria-hidden="true" class="icon icon-check elementskit-submenu-indicator"></i>
+                      24/7 Support at Any Time</li>
+                  </ul>
+                </div>
+                <a routerLink="/register-assistant" class="btn btn-light w-100 p-2 mt-2 fs-6 fw-medium lh-base">Register Now</a>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="plans-box position-relative">
+                <h5 class="text-white">EECP Manufacturers</h5>
+                <div class="yearPrice text-white">
+                  <h6 class="fs-1 lh-sm my-3">${{ MemberPlans[0].manufacturers_fee }}<sup class="fs-6">USD</sup> <span
                       class="fs-6 bg-white bg-opacity-10 p-1 px-3 rounded ms-2 text-white">Year</span></h6>
                   <p class="mb-2">All Memberships Valid for 1 Year (from Date of Payment/Renewal)</p>
                 </div>
@@ -622,6 +609,7 @@
                 <a href="#" class="btn btn-light w-100 p-2 mt-2 fs-6 fw-medium lh-base">Register Now</a>
               </div>
             </div>
+
           </div>
         </div>
       </div>
