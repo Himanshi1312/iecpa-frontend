@@ -13,7 +13,7 @@
                                     data-id="1065bd2" data-element_type="widget"
                                     data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
                                     <div class="elementor-widget-container">
-                                        <h1 class="elementor-heading-title elementor-size-default">
+                                        <h1 class="elementor-heading-title elementor-size-default mb-2">
                                             Our IECPA Committee Members
                                         </h1>
                                         <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
@@ -74,14 +74,15 @@
                                         <a [routerLink]="['/committee-member-detail']" [queryParams]="{ id: member.id }"
                                             class="elementor-icon-box-wrapper d-flex align-items-center">
                                             <div class="elementor-icon-box-content text-start">
-                                                <h3 class="elementor-icon-box-title">
+                                                <h3 class="elementor-icon-box-title fs-5">
                                                     <a class="fs-6" [routerLink]="['/committee-member-detail']"
                                                         [queryParams]="{ id: member.id }">
                                                         {{ member.name }}
                                                     </a>
                                                 </h3>
                                                 <p class="elementor-icon-box-description">
-                                                    {{ member.specialization }}
+                                                    <!-- {{ member.specialization }} -->
+                                                        Cardiologist
                                                 </p>
                                             </div>
                                             <div class="right-arrow">

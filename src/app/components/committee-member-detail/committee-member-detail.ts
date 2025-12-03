@@ -22,6 +22,7 @@ export class CommitteeMemberDetail {
       switchMap(id => this.memberServices.getCommitteeMemberDetail(id).pipe(
         map((res: any) => {
           const committeeMember = res.response;
+          console.log('Fetched committeeMember detail:', committeeMember);
           return {
             ...committeeMember,
             image: `${this.baseUrl}/storage/${committeeMember.image}`

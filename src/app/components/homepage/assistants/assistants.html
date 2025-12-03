@@ -1,4 +1,5 @@
-<section class="assistants" style="background: linear-gradient(140deg,rgba(231, 235, 255, 1) 0%, rgba(255, 255, 255, 1) 100%);">
+<section class="assistants"
+  style="background: linear-gradient(140deg,rgba(231, 235, 255, 1) 0%, rgba(255, 255, 255, 1) 100%);">
   <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent" data-id="fefcfe5"
     data-element_type="container">
     <div class="e-con-inner">
@@ -58,7 +59,10 @@
                       class="elementor-icon-box-wrapper">
                       <div class="elementor-icon-box-content text-center">
                         <h3 class="elementor-icon-box-title">
-                          <a class="fs-6" [routerLink]="['/practitioner-detail']" [queryParams]="{ id: member.id }">
+                          <a class="fs-6" [routerLink]="member.payments?.length > 0 ? ['/practitioner-detail'] : null"
+                            [queryParams]="{ id: member.id }" [class.disabled]="!(member.payments?.length > 0)"
+                            [attr.aria-disabled]="!(member.payments?.length > 0)"
+                            (click)="member.payments?.length > 0 ? null : $event.preventDefault()">
                             {{ member.name }}
                           </a>
                         </h3>
@@ -67,7 +71,12 @@
                         </p>
                       </div>
                       <div class="right-arrow">
-                        <span>View Profile</span>
+                        <a [routerLink]="member.payments?.length > 0 ? ['/practitioner-detail'] : null"
+                          [queryParams]="{ id: member.id }" [class.disabled]="!(member.payments?.length > 0)"
+                          [attr.aria-disabled]="!(member.payments?.length > 0)"
+                          (click)="member.payments?.length > 0 ? null : $event.preventDefault()"> <span>View
+                            Profile</span></a>
+
                       </div>
                     </a>
                   </div>

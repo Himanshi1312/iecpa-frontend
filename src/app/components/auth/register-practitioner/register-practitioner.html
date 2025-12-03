@@ -4,8 +4,8 @@
     <div class="e-con-inner py-5">
       <div class="elementor-element elementor-element-5869846 e-con-full e-flex e-con e-child" data-id="5869846"
         data-element_type="container">
-        <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child" data-id="b413b14"
-          data-element_type="container" data-settings='{"background_background":"classic"}'>
+        <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child p-4 rounded-5"
+          data-id="b413b14" data-element_type="container" data-settings='{"background_background":"classic"}'>
           <div class="elementor-element elementor-element-c853f02 e-con-full e-flex e-con e-child col-12"
             data-id="c853f02" data-element_type="container">
             <div
@@ -13,7 +13,7 @@
               data-id="15c6757" data-element_type="widget"
               data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
               <div class="elementor-widget-container">
-                <h2 class="form-signin-heading form-group col-md-12 mb-4">
+                <h2 class="form-signin-heading form-group col-md-12 my-3 fs-3 fw-semibold">
                   Practitioner Registration
                 </h2>
               </div>
@@ -39,7 +39,7 @@
                         <div class="row">
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Full Name<span class="text-danger">*</span></label>
                             <input class="form-control" formControlName="name" placeholder="Full Name" />
                             <div class="text-danger" *ngIf="f['name'].touched && f['name'].invalid">
@@ -48,7 +48,7 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Email Address<span class="text-danger">*</span></label>
                             <input type="email" class="form-control" formControlName="email"
                               placeholder="Email Address" />
@@ -58,7 +58,7 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Password<span class="text-danger">*</span></label>
                             <input type="password" class="form-control" formControlName="password"
                               placeholder="Password" />
@@ -68,7 +68,7 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Mobile Number<span class="text-danger">*</span></label>
                             <input type="tel" class="form-control" formControlName="mobile"
                               placeholder="Mobile Number" />
@@ -78,29 +78,31 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">WhatsApp Number</label>
                             <input type="tel" class="form-control" formControlName="whatsapp_no"
                               placeholder="WhatsApp Number" />
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Gender<span class="text-danger">*</span></label>
-                            <div class="form-check form-check-inline">
-                              <input class="form-check-input" type="radio" id="genderMale" value="Male"
-                                formControlName="gender" />
-                              <label class="form-check-label" for="genderMale">Male</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                              <input class="form-check-input" type="radio" id="genderFemale" value="Female"
-                                formControlName="gender" />
-                              <label class="form-check-label" for="genderFemale">Female</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                              <input class="form-check-input" type="radio" id="genderOther" value="Other"
-                                formControlName="gender" />
-                              <label class="form-check-label" for="genderOther">Other</label>
+                            <div class="form-control gender d-flex align-items-center justify-content-center">
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="genderMale" value="Male"
+                                  formControlName="gender" />
+                                <label class="form-check-label mb-0" for="genderMale">Male</label>
+                              </div>
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="genderFemale" value="Female"
+                                  formControlName="gender" />
+                                <label class="form-check-label mb-0" for="genderFemale">Female</label>
+                              </div>
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="genderOther" value="Other"
+                                  formControlName="gender" />
+                                <label class="form-check-label mb-0" for="genderOther">Other</label>
+                              </div>
                             </div>
                             <div class="text-danger" *ngIf="f['gender'].touched && f['gender'].invalid">
                               Gender is required.
@@ -108,7 +110,7 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Country<span class="text-danger">*</span></label>
                             <select class="form-control" *ngIf="countries && countries.length"
                               formControlName="country_id">
@@ -121,7 +123,7 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">State<span class="text-danger">*</span></label>
                             <select class="form-control" formControlName="state_id">
                               <option value="">Select State</option>
@@ -133,7 +135,7 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">City<span class="text-danger">*</span></label>
                             <select class="form-control" formControlName="city_id">
                               <option value="">Select City</option>
@@ -145,14 +147,14 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Address</label>
                             <textarea class="form-control" formControlName="address" rows="2"
                               placeholder="Address"></textarea>
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Profile Image<span class="text-danger">*</span></label>
                             <input type="file" id="image" class="form-control" (change)="onFileChange($event, 'image')"
                               accept=".png, .jpg, .jpeg" />
@@ -173,20 +175,20 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">ECP Centre Name<span class="text-danger">*</span></label>
                             <input class="form-control" formControlName="centre" placeholder="ECP Centre Name" />
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">ECP Centre Email<span class="text-danger">*</span></label>
                             <input type="email" class="form-control" formControlName="centre_email"
                               placeholder="ECP Centre Email" />
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">ECP Centre Contact Number<span
                                 class="text-danger">*</span></label>
                             <input type="tel" class="form-control" formControlName="centre_contact"
@@ -194,14 +196,14 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Centre Address</label>
                             <textarea class="form-control" formControlName="centre_address" placeholder="Centre Address"
                               rows="2"></textarea>
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">ECP Centre Map Link<span class="text-danger">*</span></label>
                             <input type="text" id="link" class="form-control" formControlName="link"
                               placeholder="ECP Centre Map Link" />
@@ -217,7 +219,7 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Centre Image<span class="text-danger">*</span></label>
                             <input type="file" id="centre_image" class="form-control"
                               (change)="onFileChange($event, 'centre_image')" accept=".png, .jpg, .jpeg" />
@@ -236,14 +238,14 @@
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Doctor/Practitioner Brief Profile</label>
                             <textarea class="form-control" formControlName="doctorProfile" rows="4"
                               placeholder="Doctor/Practitioner Brief Profile"></textarea>
                           </div>
 
 
-                          <div class="form-group col-md-4 mb-4">
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Other Information</label>
                             <textarea class="form-control" formControlName="otherInfo" rows="4"
                               placeholder="Other Information"></textarea>

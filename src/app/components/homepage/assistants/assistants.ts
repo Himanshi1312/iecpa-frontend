@@ -34,7 +34,7 @@ export class Assistants {
         items: 3
       },
       1000: {
-        items: 5
+        items: 4
       }
     }
   }

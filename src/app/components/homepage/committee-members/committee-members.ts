@@ -18,12 +18,16 @@ export class CommitteeMembers {
     loop: true,
     margin: 20,
     nav: true,
+    navText: [
+      '<i class="fa fa-chevron-left"></i>',
+      '<i class="fa fa-chevron-right"></i>'
+    ],
     dots: true,
     autoplay: false,
     autoplayTimeout: 3000,
     autoplayHoverPause: true,
-    autoHeight: false,   // ✅ adjusts height automatically
-    autoWidth: false,   // keep false for responsive width
+    autoHeight: false,
+    autoWidth: false,
     responsive: {
       0: { items: 1, autoWidth: false },
       600: { items: 2, autoWidth: false },

@@ -121,14 +121,16 @@
    */
 
 .wp-singular .elementor-element-f23f453 .nav-tabs .nav-link {
-  color: linear-gradient(90deg,
-      var(--e-global-color-accent) 0%,
-      var(--e-global-color-accentsecondary) 100%) !important;
+  color: var(--e-global-color-primary) !important;
+  border: 1px solid #ddd !important;
+  border-radius: 100px;
 }
 
 .wp-singular .elementor-element-f23f453 .nav-tabs .active {
-  color: var(--e-global-color-primary) !important;
-  border: 1px solid grey !important;
+  color: #fff !important;
+  border: 1px solid transparent !important;
+  border-radius: 100px;
+  background: var(--e-global-color-accentsecondary);
 }
 
 .elementor-widget-container .hover-dropdown:hover .dropdown-menu {
@@ -143,17 +145,16 @@
 .join-btn {
   display: inline-block;
   margin-top: 10px;
-  padding: 12px 24px;
+  padding: 12px 10px;
   background-color: #506CD7;
-  /* IECPA Blue */
   color: white;
-  text-decoration: none;
-  border-radius: 5px !important;
-  font-weight: bold;
   transition: background-color 0.3s ease;
   cursor: pointer;
   border: none;
   border-radius: 100px !important;
+  font-size: 14px;
+  line-height: normal;
+  font-weight: 600;
 }
 
 .join-btn:hover {
@@ -237,6 +238,7 @@
   overflow: hidden !important;
   transition: 0.3s ease-in-out;
   position: relative;
+  background: #fff;
 }
 
 .committe-members-sec .commite-member-box .elementor-13 .elementor-element .elementor-widget-container {
@@ -270,6 +272,15 @@
   z-index: 1;
   background-color: transparent !important;
 }
+
+
+.committe-members-sec .committee-box-img,
+.committe-members-sec .committee-box-img img {
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+}
+
 
 .commite-member-box .right-arrow i {
   padding: 10px;
@@ -326,7 +337,7 @@
   width: 100%;
   background-color: var(--e-global-color-accent);
   transition: all 0.4s ease-in-out;
-  z-index: -1;
+  z-index: 0;
 }
 
 .title-box::after {
@@ -421,8 +432,23 @@
   visibility: visible;
 }
 
-.practitionersItems .commite-member-box .committee-box-img .elementor-widget-container {
+.practitionersItems .commite-member-box .committee-box-img .elementor-widget-container,
+.practitionersItems .commite-member-box .committee-box-img .elementor-widget-container img {
   border-radius: 10px;
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.practitionersItems .commite-member-box .committee-box-img .elementor-widget-container img.disabled {
+  filter: grayscale(100%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.practitionersItems .commite-member-box {
+  background: #fff;
 }
 
 .f-button {
@@ -468,6 +494,7 @@
 
 .videoTestimonials .videoTestimonialItems .video-thumbnail-box img {
   height: 220px;
+  width: 100% !important;
   object-fit: cover;
 }
 
@@ -603,15 +630,24 @@
   border-radius: 10px !important;
 }
 
+input[type="file"][class="form-control"]::file-selector-button {
+  background: #e7e7f5;
+  border: none;
+  align-items: center;
+  padding: 4px 20px !important;
+  margin-left: -2px;
+  border-radius: 40px !important;
+  margin-top: -4px;
+  line-height: 31px !important;
+}
+
 .elementor-3269 .elementor-element.elementor-element-74ec625 .ekit-form form label {
   color: #444;
   font-size: 14px;
   padding-left: 6px;
 }
 
-input#centre_image::file-selector-button {
-  background: #f3f3ff;
-}
+
 
 input.form-control {
   font-size: 16px !important;
@@ -645,6 +681,75 @@ a {
   justify-content: space-between;
 }
 
-.toast-container{
+.toast-container {
   position: fixed !important;
+}
+
+
+.elementor-13 .elementor-element.elementor-element-ff49469 img {
+  max-width: 100%;
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+}
+
+.owl-theme .owl-dots .owl-dot.active span,
+.owl-theme .owl-dots .owl-dot:hover span {
+  background: var(--primary-color);
+}
+
+.home .owl-theme .owl-nav [class="owl-prev"],
+.home .owl-theme .owl-nav [class="owl-next"] {
+  position: absolute;
+  color: #FFF;
+  font-size: 14px;
+  margin: 5px;
+  padding: 4px 7px;
+  background: #D6D6D6;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 3px;
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  color: #333;
+  bottom: 200px;
+  margin: auto;
+  left: -70px;
+}
+
+.home .owl-theme .owl-nav [class="owl-next"] {
+  left: auto;
+  right: -70px;
+}
+
+.home .owl-dots {
+  margin-top: 30px;
+}
+
+.eventdate {
+  position: absolute;
+  background: #506cd7;
+  color: #fff;
+  padding: 4px 20px;
+  border-radius: 40px;
+  top: -24px;
+  z-index: 11;
+  font-size: 14px;
+  font-weight: 400;
+  left: 0;
+}
+
+.eventdate.venue {
+  right: 0;
+  left: auto;
+}
+
+.event-page .event-card:hover .elementor-icon-box-title a {
+  color: #0b1030;
 }
