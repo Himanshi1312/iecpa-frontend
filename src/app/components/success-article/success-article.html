@@ -4,16 +4,34 @@
         <div class="elementor-element elementor-element-84686d2 e-flex e-con-boxed e-con e-parent" data-id="84686d2"
             data-element_type="container">
             <div class="e-con-inner">
-                <div class="elementor-element elementor-element-db9b336 bg-section e-flex e-con-boxed e-con e-child"
+                <div class="elementor-element elementor-element-db9b336 bg-section page-header e-flex e-con-boxed e-con e-child"
                     data-id="db9b336" data-element_type="container" data-settings='{"background_background":"classic"}'>
-                    <div class="e-con-inner">
-                        <div class="elementor-element elementor-element-2f77eee at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                            data-id="2f77eee" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                            data-widget_type="heading.default">
-                            <div class="elementor-widget-container">
-                                <h1 class="elementor-heading-title elementor-size-default">
-                                    Image gallery
-                                </h1>
+                    <div class="e-con-inner py-0">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="elementor-element elementor-element-2f77eee at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                    data-id="2f77eee" data-element_type="widget"
+                                    data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+                                    <div class="elementor-widget-container">
+                                        <h1 class="elementor-heading-title elementor-size-default fs-1 mb-2">
+                                            Patient Success Stories
+                                        </h1>
+                                        <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                            data-id="ca7d37e" data-element_type="widget"
+                                            data-settings='{"ekit_we_effect_on":"none"}'
+                                            data-widget_type="heading.default">
+                                            <div class="elementor-widget-container">
+                                                <p
+                                                    class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                                    Real healing journeys shared by patients who experienced recovery,
+                                                    transformation, and wellness through Pranic Healing and Integrative
+                                                    Energy Therapies. These stories reflect hope, progress, and the
+                                                    power of holistic care.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -31,31 +49,31 @@
                         data-widget_type="elementskit-video-gallery.default">
                         <div class="elementor-widget-container">
                             <div class="ekit-wid-con">
-                                <div class="ekit-video-gallery-wrapper">
-                                    <div class="ekit-video-gallery ekit-grid ekit-column-3 ekit-column-tablet-2 ekit-column-mobile-1 ekit_play_on"
+                                <div class="ekit-video-gallery-wrapper row">
+                                    <div class="ekit-video-gallery ekit-grid ekit-column-3 ekit-column-tablet-2 ekit-column-mobile-1 ekit_play_on col-md-3"
                                         data-config='{"rtl":false,"arrows":false,"dots":false,"prevArrow":"","nextArrow":"","autoplay":false,"speed":1000,"infinite":false,"slidesPerView":4,"slidesPerGroup":"","pauseOnMouseEnter":false,"loop":false,"breakpointsInverse":true,"breakpoints":{"360":{"slidesPerView":1,"slidesPerGroup":1,"spaceBetween":10},"768":{"slidesPerView":2,"slidesPerGroup":1,"spaceBetween":10},"1024":{"slidesPerView":4,"slidesPerGroup":1,"spaceBetween":15}}}'
                                         *ngFor="let image of (imageGallery$ | async) ?? []">
-                                        <div class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                                            data-id="ff49469" data-element_type="widget"
-                                            data-settings='{"ekit_we_effect_on":"none"}'
-                                            data-widget_type="image.default">
-                                            <div class="elementor-widget-container">
-                                                <div class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
-                                                    data-id="d533c9f" data-element_type="widget"
+                                        <div class="gallery-box position-relative">
+                                            <a data-fancybox="gallery" [attr.data-src]="image.image"
+                                                [attr.data-caption]="" style="cursor: pointer;">
+                                                <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image overflow-hidden"
+                                                    data-id="ff49469" data-element_type="widget"
                                                     data-settings='{"ekit_we_effect_on":"none"}'
-                                                    data-widget_type="elementskit-video.default">
-                                                    <div class="elementor-widget-container" data-fancybox="gallery"
-                                                        [attr.data-src]="image.image" [attr.data-caption]="">
-                                                        <img [src]="image.image" alt="" width="440" height="545"
-                                                            loading="lazy" decoding="async" />
+                                                    data-widget_type="image.default">
+                                                    <div class="elementor-widget-container">
+                                                        <img [src]="image.image" alt="IECPA" width="440" height="545"
+                                                            loading="lazy" decoding="async"
+                                                            class="img-fluid w-100 h-100" />
                                                     </div>
-
                                                 </div>
-                                            </div>
+                                                <div class="overlayer"><i
+                                                        class="fa-solid fa-arrows-up-down-left-right text-white"></i>
+                                                </div>
+                                            </a>
                                         </div>
                                     </div>
                                     <div *ngIf="(imageGallery$ | async)?.length === 0" class="no-results">
-                                        No team members found.
+                                        No Paitent article found.
                                     </div>
                                 </div>
                             </div>

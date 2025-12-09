@@ -34,8 +34,10 @@
                                             class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
                                             <div class="search-bar">
                                                 <input #searchInput type="text" placeholder="What are you looking for?"
-                                                    (keydown.enter)="search(searchInput.value)" />
+                                                    (keyup)="search(searchInput.value)" />
+
                                                 <button (click)="search(searchInput.value)">Search</button>
+                                                <button (click)="search(''); searchInput.value=''">Reset</button>
                                             </div>
                                         </div>
                                     </div>
@@ -50,8 +52,8 @@
             data-element_type="container">
             <div class="e-con-inner py-5">
                 <div class="practitionersItems">
-                    <div class="container">
-                        <div class="row">
+                    <div class="container-fluid px-5">
+                        <div class="row g-4">
                             <div class="col-md-3" *ngFor="let member of (practitioners$ | async) ?? []">
                                 <div class="practitionersItemsBox">
                                     <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 p-0 gap-0"
@@ -69,7 +71,7 @@
                                         <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3"
                                             data-id="f1d7542" data-element_type="container"
                                             data-settings='{"background_background":"classic"}'>
-                                            <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
+                                            <div class="elementor-element elementor-element-66f3b3b elementor-widget"
                                                 data-id="66f3b3b" data-element_type="widget"
                                                 data-settings='{"ekit_we_effect_on":"none"}'
                                                 data-widget_type="icon-box.default">
@@ -82,13 +84,15 @@
                                                         class="elementor-icon-box-wrapper">
                                                         <div class="elementor-icon-box-content text-center">
                                                             <h3 class="elementor-icon-box-title">
-                                                                <a class="fs-6" [routerLink]="['/practitioner-detail']"
+                                                                <a class="fs-6 fw-semibold"
+                                                                    [routerLink]="['/practitioner-detail']"
                                                                     [queryParams]="{ id: member.id }">
                                                                     {{ member.name }}
                                                                 </a>
                                                             </h3>
-                                                            <p class="elementor-icon-box-description">
-                                                                {{ member.specialization }}
+                                                            <p class="elementor-icon-box-description mb-0">
+                                                                <!-- {{ member.specialization }} -->
+                                                                Cardiologist
                                                             </p>
                                                         </div>
                                                         <div class="right-arrow">

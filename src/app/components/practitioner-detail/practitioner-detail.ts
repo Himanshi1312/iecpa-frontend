@@ -28,6 +28,7 @@ export class PractitionerDetail {
       switchMap(id => this.memberServices.getPractitionerDetail(id).pipe(
         map((res: any) => {
           const practitioner = res.response;
+          console.log('Fetched practitioner detail:', practitioner);
           return {
             ...practitioner,
             image: `${this.baseUrl}/storage/${practitioner.image}`

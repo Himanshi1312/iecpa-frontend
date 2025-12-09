@@ -26,6 +26,7 @@ export class Blogs {
         this.memberServices.getBlogsData(page).pipe(
           tap((res: any) => {
             this.totalPages = res.response.last_page;
+            console.log('blogsData',res.response)
           }),
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({

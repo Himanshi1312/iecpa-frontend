@@ -51,28 +51,37 @@
                         <div class="elementor-widget-container">
                             <div class="ekit-wid-con">
                                 <div class="ekit-video-gallery-wrapper">
-                                    <div class="ekit-video-gallery ekit-grid ekit-column-3 ekit-column-tablet-2 ekit-column-mobile-1 ekit_play_on"
+                                    <div class="ekit-video-gallery ekit-grid ekit-column-3 ekit-column-tablet-2 ekit-column-mobile-1 ekit_play_on row"
                                         data-config='{"rtl":false,"arrows":false,"dots":false,"prevArrow":"","nextArrow":"","autoplay":false,"speed":1000,"infinite":false,"slidesPerView":4,"slidesPerGroup":"","pauseOnMouseEnter":false,"loop":false,"breakpointsInverse":true,"breakpoints":{"360":{"slidesPerView":1,"slidesPerGroup":1,"spaceBetween":10},"768":{"slidesPerView":2,"slidesPerGroup":1,"spaceBetween":10},"1024":{"slidesPerView":4,"slidesPerGroup":1,"spaceBetween":15}}}'
                                         *ngFor="let video of (videoGallery$ | async) ?? []">
-                                        <div class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                                            data-id="ff49469" data-element_type="widget"
-                                            data-settings='{"ekit_we_effect_on":"none"}'
-                                            data-widget_type="image.default">
-                                            <div class="elementor-widget-container">
-                                                <div class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
-                                                    data-id="d533c9f" data-element_type="widget"
-                                                    data-settings='{"ekit_we_effect_on":"none"}'
-                                                    data-widget_type="elementskit-video.default">
-                                                    <div class="elementor-widget-container">
-                                                        <iframe width="560" height="315"
-                                                            [src]="sanitizeUrl(video.image)"
-                                                            title="YouTube video player" frameborder="0"
-                                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                                            referrerpolicy="strict-origin-when-cross-origin"
-                                                            allowfullscreen></iframe>
+                                        <div class="col-md-3">
+                                            <a [href]="sanitizeUrl(video.image)" data-fancybox="video-gallery"
+                                                [attr.data-caption]="video.name"
+                                                class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
+                                                data-id="ff49469" data-element_type="widget"
+                                                data-settings='{"ekit_we_effect_on":"none"}'
+                                                data-widget_type="image.default">
+                                                <div class="elementor-widget-container">
+                                                    <div class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
+                                                        data-id="d533c9f" data-element_type="widget"
+                                                        data-settings='{"ekit_we_effect_on":"none"}'
+                                                        data-widget_type="elementskit-video.default">
+                                                        <div
+                                                            class="elementor-widget-container video-thumbnail-box rounded-4">
+                                                            <img [src]="getYoutubeThumbnail(video.image)"
+                                                                [alt]="video.title">
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                                <div class="watch-video-btn">
+                                                    <a [href]="sanitizeUrl(video.image)" data-fancybox="video-gallery"
+                                                        [attr.data-caption]="video.title"><i
+                                                            class="icon icon-play elementskit-submenu-indicator"></i>
+                                                        Watch the Video <i
+                                                            class="icon icon-right-arrow elementskit-submenu-indicator"></i>
+                                                    </a>
+                                                </div>
+                                            </a>
                                         </div>
                                     </div>
                                 </div>

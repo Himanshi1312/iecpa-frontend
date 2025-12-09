@@ -56,7 +56,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-12">
-                    <aside class="blog-sidebar">
+                    <!-- <aside class="blog-sidebar">
                         <div class="widget recent-posts">
                             <h5 class="widget-title">Recent Posts</h5>
                             <ul class="recent-post-list">
@@ -72,6 +72,32 @@
                                     </a>
                                 </li>
                             </ul>
+                        </div>
+                    </aside> -->
+
+                    <aside class="blog-sidebar">
+                        <div class="widget">
+                            <div class="widget widget_popular_post">
+                                <h3 class="widget-title">Recent News</h3>
+                                <article class="post" *ngFor="let item of (recentPosts$ | async | slice:0:5)">
+                                    <figure class="post-thumb">
+                                        <a [routerLink]="['/blog-detail']" [queryParams]="{ id: item.id }">
+                                            <img [src]="item.image" alt="" class="recent-thumb">
+                                        </a>
+                                    </figure>
+                                    <div class="content">
+                                        <h6> <a [routerLink]="['/blog-detail']" [queryParams]="{ id: item.id }">
+                                                {{ item.title }}
+                                            </a>
+                                        </h6>
+                                        <div class="post-info">
+                                            <i class="far fa-calendar-alt"></i>
+                                            <span class="date">{{
+                                                item.created_at | date }}</span>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
                         </div>
                     </aside>
                 </div>

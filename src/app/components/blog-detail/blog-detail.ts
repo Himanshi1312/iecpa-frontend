@@ -1,8 +1,8 @@
 import { Component } from "@angular/core";
 import { MemberServices } from "../../services/member-services/member-services";
 import { CommonModule } from "@angular/common";
-import { Observable, of } from "rxjs";
-import { catchError, map, switchMap } from "rxjs/operators";
+import { BehaviorSubject, Observable, of } from "rxjs";
+import { catchError, map, switchMap, tap } from "rxjs/operators";
 import { environment } from "../../../environments/environment.development";
 import { ActivatedRoute } from '@angular/router';
 import { RouterLink } from "@angular/router";
@@ -17,9 +17,11 @@ import { RouterLink } from "@angular/router";
 export class BlogDetail {
 
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+  recentState$ = new BehaviorSubject<{ page: number }>({ page: 1 });
 
   blogDetail$!: Observable<any>;
   recentPosts$!: Observable<any[]>;
+  totalPages: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -40,22 +42,39 @@ export class BlogDetail {
       )
     );
     // Load blog detail
-    this.recentPosts$ = this.route.queryParams.pipe(
-      map(params => +params['id']),
-      switchMap(id =>
-        this.memberServices.getBlogsData(id).pipe(
-          map((res: any) => ({
-            ...res.response,
-            image: `${this.baseUrl}/storage/${res.response.image}`
-          })),
-          catchError(err => of(null))
+
+
+    this.recentPosts$ = this.recentState$.pipe(
+      switchMap(({ page }) =>
+        this.memberServices.getBlogsData(page).pipe(
+          tap((res: any) => {
+            this.totalPages = res.response.last_page;
+            console.log("Recent Blogs Raw:", res.response);
+          }),
+          map((res: any) =>
+            (res.response.data || []).map((item: any) => ({
+              ...item,
+              image: `${this.baseUrl}/storage/${item.image}`
+            }))
+          ),
+          catchError(err => {
+            console.error("Error loading recent posts:", err);
+            return of([]);
+          })
         )
       )
     );
+
 
     this.recentPosts$.subscribe(res => {
       console.log("Recent Blogs Loaded:", res);
     });
 
+
   }
+  goToPage(page: number) {
+    const state = this.recentState$.getValue();
+    this.recentState$.next({ ...state, page });
+  }
+
 }

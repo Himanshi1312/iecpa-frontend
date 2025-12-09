@@ -39,13 +39,13 @@
                         <div class="ekit-wid-con">
                             <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child"
                                 data-id="1fadb02" data-element_type="container">
-                                <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-3"
+                                <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-4"
                                     data-id="ae1be24" data-element_type="container"
                                     data-settings='{"animation":"fadeInUp"}' *ngFor="let item of (data | async) ?? []">
                                     <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
                                         data-id="ff49469" data-element_type="widget"
                                         data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="image.default">
-                                        <div class="elementor-widget-container rounded-2 border border-2">
+                                        <div class="elementor-widget-container rounded-3 border border-2">
                                             <a routerLink="/blog-detail" [queryParams]="{ id: item.id }">
                                                 <img [src]="item.image" alt="{{item.title}}" width="440" height="545"
                                                     loading="lazy" decoding="async" />
@@ -95,10 +95,10 @@
             </div>
         </div>
     </div>
-    <div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent mt-5" data-id="cf3ac54"
+    <div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent" data-id="cf3ac54"
         data-element_type="container">
-        <div class="e-con-inner pb-0">
-            <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child" data-id="5a6b26a"
+        <div class="e-con-inner py-0">
+            <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child p-0" data-id="5a6b26a"
                 data-element_type="container">
                 <div class="elementor-element elementor-element-c417293 latest-news  elementor-widget elementor-widget-elementskit-blog-posts"
                     data-id="c417293" data-element_type="widget"
@@ -115,7 +115,7 @@
                                     <div class="elementor-button-wrapper page-btn">
                                         <a class="btn" routerLink="/blogs">
                                             <span class="elementor-button-content-wrapper">
-                                                <span class="elementor-button-text">View More</span>
+                                                <span class="elementor-button-text">Explore More</span>
                                             </span>
                                         </a>
                                     </div>

@@ -34,7 +34,7 @@
           <owl-carousel-o [options]="videoSlider">
             <ng-container *ngFor="let video of (data | async) ?? []">
               <ng-template carouselSlide>
-                <a [href]="sanitizeUrl(video.video_url)" data-fancybox="video" [attr.data-caption]="video.name"
+                <a [href]="sanitizeUrl(video.video_url)" data-fancybox="video-testimonials" [attr.data-caption]="video.name"
                   class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
                   data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                   data-widget_type="image.default">

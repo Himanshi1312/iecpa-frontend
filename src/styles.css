@@ -16,8 +16,8 @@
   align-items: center;
   background: #fff;
   border-radius: 50px;
-  padding: 10px;
-  width: 400px;
+  padding: 10px 20px;
+  width: 530px;
   max-width: 1000px;
   margin: 0 auto;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
@@ -348,6 +348,7 @@
 .committee-box-img {
   z-index: 1;
   background-color: transparent !important;
+  position: relative;
 }
 
 .commite-member-box .right-arrow i {
@@ -752,4 +753,41 @@ a {
 
 .event-page .event-card:hover .elementor-icon-box-title a {
   color: #0b1030;
+}
+
+.videos .videoTestimonialItems .video-thumbnail-box img {
+  max-width: 100%;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.gallery-box img {
+  border-radius: 26px;
+}
+
+.gallery-box .overlayer {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(35, 36, 36, .26);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  padding: 15px;
+  transform: scale(.5);
+  transition: all .4s ease-in-out;
+  border-radius: 26px;
+  font-size: 30px;
+}
+
+.gallery-box:hover .overlayer {
+  opacity: 1;
+  transform: scale(1);
 }

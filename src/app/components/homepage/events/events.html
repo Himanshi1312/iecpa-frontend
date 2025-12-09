@@ -30,14 +30,14 @@
         data-element_type="container">
         <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child" data-id="1fadb02"
           data-element_type="container">
-          <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-3 bg-white"
+          <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-4 bg-white"
             data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'
             *ngFor="let member of (data | async) ?? []">
             <div
               class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
               data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
               data-widget_type="image.default">
-              <div class="elementor-widget-container rounded-2 border border-2">
+              <div class="elementor-widget-container rounded-3 border border-2">
                 <img [src]="member.image" alt="" width="440" height="545" loading="lazy" decoding="async" />
               </div>
             </div>
@@ -73,7 +73,7 @@
             <div class="elementor-button-wrapper page-btn">
               <a class="btn" routerLink="/events">
                 <span class="elementor-button-content-wrapper">
-                  <span class="elementor-button-text">View More</span>
+                  <span class="elementor-button-text">View all Events</span>
                 </span>
               </a>
             </div>

@@ -1,0 +1,116 @@
+.widget {
+    position: relative;
+    margin-bottom: 50px
+}
+
+.widget_popular_post {
+    position: relative;
+    max-width: 350px;
+    margin-left: auto
+}
+
+.widget .widget-title {
+    position: relative;
+    font-size: 20px;
+    color: #3F3F3F;
+    margin-bottom: 20px;
+    font-weight: 600
+}
+
+.widget_popular_post .post-thumb {
+    position: relative;
+    margin-right: 15px;
+    margin-bottom: 0;
+    overflow: hidden
+}
+
+.widget_popular_post .post-thumb:before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    content: '';
+    width: 0;
+    height: 0;
+    background: rgb(16 34 53 / 59%);
+    border-radius: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+    transition: all 0.3s ease-in
+}
+
+.widget_popular_post .post-thumb:hover:before {
+    opacity: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    -webkit-animation: circle .75s;
+    animation: circle .75s
+}
+
+.widget_popular_post .post-thumb img {
+    border-radius: 5px;
+    float: left;
+    height: 60px;
+    width: 60px;
+    object-fit: cover
+}
+
+.widget_popular_post .post {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    border: 1px solid #e3e3e3;
+    padding-bottom: 17px;
+    padding: 14px;
+    border-radius: 5px
+}
+
+.widget_popular_post .post:last-child {
+    margin-bottom: 0
+}
+
+.widget_popular_post .content {
+    position: relative;
+    width: calc(100% - 75px)
+}
+
+.widget_popular_post .content h5 {
+    position: relative;
+    font-size: 16px;
+    margin-bottom: 3px;
+    font-weight: 600;
+    font-family: inherit
+}
+
+.widget_popular_post .content h5 a {
+    color: #3F3F3F;
+    transition: .5s
+}
+
+.widget_popular_post .content h5 a:hover {
+    color: var(--primary-color)
+}
+
+.widget_popular_post .content .post-info {
+    font-size: 14px;
+    color: #3F3F3F
+}
+
+.widget_popular_post .content .post-info i {
+    margin-right: 4px;
+    color: var(--e-global-color-accentsecondary);
+}
+
+.blog-sidebar .widget .form-appointment {
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(149 157 165 / .2);
+    border-radius: 10px;
+    padding: 40px 25px;
+    max-width: 350px
+}

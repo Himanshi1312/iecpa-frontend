@@ -1,97 +1,104 @@
-<main id="content" class="site-main">
-    <div class="page-content">
-      <div class="page-blog-archive">
-        <div class="container">
-          <div class="row">
-            <div class="col-md-12">
-              <div
-                *ngFor="let testimonial of (expertVideos$ | async) ?? []"
-                class="row"
-              >
-                <div class="col-lg-4 col-md-6">
-                  <div class="post-item">
-                    <div class="post-item-body">
-                      <div
-                        class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                        data-id="ff49469"
-                        data-element_type="widget"
-                        data-settings='{"ekit_we_effect_on":"none"}'
-                        data-widget_type="image.default"
-                      >
-                        <div class="elementor-widget-container">
-                          <div
-                            class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
-                            data-id="d533c9f"
-                            data-element_type="widget"
-                            data-settings='{"ekit_we_effect_on":"none"}'
-                            data-widget_type="elementskit-video.default"
-                          >
-                            <div class="elementor-widget-container">
-                              <iframe
-                                width="560"
-                                height="315"
-                                [src]="sanitizeUrl(testimonial.media_path)"
-                                title="YouTube video player"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen
-                              ></iframe>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="post-item-content">
-                        <h2>
-                          <a href="#">{{ testimonial.name }}</a>
-                        </h2>
-                        <span>{{ testimonial.created_at | date }}</span>
+<div
+  class="wp-singular page-template page-template-elementor_header_footer page page-id-3126 wp-custom-logo wp-theme-dispnsary tt-magic-cursor elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-3126">
+  <div data-elementor-type="wp-page" data-elementor-id="3126" class="elementor elementor-3126">
+    <div class="elementor-element elementor-element-84686d2 e-flex e-con-boxed e-con e-parent" data-id="84686d2"
+      data-element_type="container">
+      <div class="e-con-inner">
+        <div class="elementor-element elementor-element-db9b336 bg-section page-header e-flex e-con-boxed e-con e-child"
+          data-id="db9b336" data-element_type="container" data-settings='{"background_background":"classic"}'>
+          <div class="e-con-inner py-0">
+            <div class="row justify-content-center">
+              <div class="col-md-8">
+                <div
+                  class="elementor-element elementor-element-2f77eee at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                  data-id="2f77eee" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                  data-widget_type="heading.default">
+                  <div class="elementor-widget-container">
+                    <h1 class="elementor-heading-title elementor-size-default fs-1 mb-2">
+                      Expert Insights & Interviews
+                    </h1>
+                    <div
+                      class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                      data-id="ca7d37e" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                      data-widget_type="heading.default">
+                      <div class="elementor-widget-container">
+                        <p class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                          Explore certified IECPA Centers offering trusted ECP treatments with
+                          quality
+                          care,
+                          trained professionals, and standardized protocols for patient
+                          well-being.
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div
-                *ngIf="(expertVideos$ | async)?.length === 0"
-                class="no-results"
-              >
-                No team members found.
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
-      <ul class="pagination justify-content-center">
-        <li class="page-item" [class.disabled]="state.page === 1">
-          <a
-            class="page-link"
-            href="#"
-            (click)="goToPage(state.page - 1); $event.preventDefault()"
-            aria-label="Previous"
-          >
-            <span aria-hidden="true">&laquo;</span>
-          </a>
-        </li>
-        <li
-          class="page-item"
-          *ngFor="let page of [].constructor(totalPages); let i = index"
-          [class.active]="state.page === i + 1"
-        >
-          <a class="page-link" href="#" (click)="goToPage(i + 1); $event.preventDefault()">{{ i + 1 }}</a>
-        </li>
-        <li class="page-item" [class.disabled]="state.page === totalPages">
-          <a
-            class="page-link"
-            href="#"
-            (click)="goToPage(state.page + 1); $event.preventDefault()"
-            aria-label="Next"
-          >
-            <span aria-hidden="true">&raquo;</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </main>
-  
+    <main id="content" class="site-main">
+      <div class="page-content">
+        <div class="page-blog-archive">
+          <div class="container-xxl px-5">
+            <div class="row">
+              <div class="col-md-12">
+                <div *ngFor="let testimonial of (expertVideos$ | async) ?? []" class="row">
+                  <div class="col-lg-3">
+                    <a [href]="sanitizeUrl(testimonial.media_path)" data-fancybox="expert-interview"
+                      [attr.data-caption]="testimonial.name"
+                      class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
+                      data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                      data-widget_type="image.default">
+                      <div class="elementor-widget-container">
+                        <div
+                          class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
+                          data-id="d533c9f" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                          data-widget_type="elementskit-video.default">
+                          <div class="elementor-widget-container video-thumbnail-box rounded-4">
+                            <img [src]="getYoutubeThumbnail(testimonial.media_path)" [alt]="testimonial.title">
+                          </div>
+                        </div>
+                      </div>
+                      <div class="watch-video-btn">
+                        <a [href]="sanitizeUrl(testimonial.media_path)" data-fancybox="video-gallery"
+                          [attr.data-caption]="testimonial.title"><i
+                            class="icon icon-play elementskit-submenu-indicator"></i>
+                          Watch the Video <i class="icon icon-right-arrow elementskit-submenu-indicator"></i>
+                        </a>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                <div *ngIf="(expertVideos$ | async)?.length === 0" class="no-results">
+                  No Experts Interviews found.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="state.page === 1">
+            <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()"
+              aria-label="Previous">
+              <span aria-hidden="true">&laquo;</span>
+            </a>
+          </li>
+          <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index"
+            [class.active]="state.page === i + 1">
+            <a class="page-link" href="#" (click)="goToPage(i + 1); $event.preventDefault()">{{ i + 1 }}</a>
+          </li>
+          <li class="page-item" [class.disabled]="state.page === totalPages">
+            <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()" aria-label="Next">
+              <span aria-hidden="true">&raquo;</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </main>
+  </div>
+</div>

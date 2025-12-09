@@ -38,8 +38,9 @@
                                                 <div class="search-bar">
                                                     <input #searchInput type="text"
                                                         placeholder="What are you looking for?"
-                                                        (keydown.enter)="search(searchInput.value)" />
+                                                        (keyup)="search(searchInput.value)" />
                                                     <button (click)="search(searchInput.value)">Search</button>
+                                                    <button (click)="search(''); searchInput.value=''">Reset</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -53,7 +54,7 @@
         </div>
     </div>
     <div class="practitionersItems manufacturers py-5">
-        <div class="container-fluid px-5">
+        <div class="container-xxl px-5">
             <div class="row">
                 <div class="col-md-3 " *ngFor="let member of (manufacturers$ | async) ?? []"
                     [ngClass]="member.payments?.[0]?.status === '1' ? '' : 'disabled'">
@@ -62,8 +63,9 @@
                             data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                             data-widget_type="image.default">
                             <div class="elementor-widget-container">
-                                <img [ngClass]="member.payments?.[0]?.status === '1' ? '' : 'disabled'" [src]="member.image" alt="{{ member.name }}" width="440" height="545"
-                                    loading="lazy" decoding="async" />
+                                <img [ngClass]="member.payments?.[0]?.status === '1' ? '' : 'disabled'"
+                                    [src]="member.image" alt="{{ member.name }}" width="440" height="545" loading="lazy"
+                                    decoding="async" />
                             </div>
                         </div>
                         <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pb-4 mb-1"
@@ -82,7 +84,7 @@
                                         class="elementor-icon-box-wrapper">
                                         <div class="elementor-icon-box-content text-center mb-2">
                                             <h3 class="elementor-icon-box-title fw-semibold mb-0">
-                                                <a class="fs-6" [routerLink]="['/practitioner-detail']"
+                                                <a class="fs-6 fw-semibold" [routerLink]="['/practitioner-detail']"
                                                     [queryParams]="{ id: member.id }">
                                                     {{ member.name }}
                                                 </a>

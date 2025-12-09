@@ -33,8 +33,9 @@
                                             class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
                                             <div class="search-bar">
                                                 <input #searchInput type="text" placeholder="What are you looking for?"
-                                                    (keydown.enter)="search(searchInput.value)" />
+                                                    (keyup)="search(searchInput.value)" />
                                                 <button (click)="search(searchInput.value)">Search</button>
+                                                <button (click)="search('') ; searchInput.value == '' ">Reset</button>
                                             </div>
                                         </div>
                                     </div>
@@ -49,56 +50,61 @@
         <div class="elementor-element elementor-element-18875fa e-flex e-con-boxed e-con e-parent committe-members-sec"
             data-id="18875fa" data-element_type="container">
             <div class="e-con-inner py-5">
-                <div class="row">
-                    <div *ngFor="let member of (committeeMembers$ | async) ?? []"
-                        class="elementor-element elementor-element-7df6a39 e-con-full e-flex e-con e-child col-md-3"
-                        data-id="7df6a39" data-element_type="container">
-                        <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 gap-0"
-                            data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
-                            <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img"
-                                data-id="ff49469" data-element_type="widget"
-                                data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="image.default">
-                                <div class="elementor-widget-container position-relative rounded-4">
-                                    <img [src]="member.image" alt="{{ member.name }}" width="440" height="545"
-                                        loading="lazy" decoding="async" />
+                <div class="container-fluid px-5">
+                    <div class="row">
+                        <div *ngFor="let member of (committeeMembers$ | async) ?? []"
+                            class="elementor-element elementor-element-7df6a39 e-con-full e-flex e-con e-child col-md-3"
+                            data-id="7df6a39" data-element_type="container">
+                            <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 gap-0"
+                                data-id="ae1be24" data-element_type="container"
+                                data-settings='{"animation":"fadeInUp"}'>
+                                <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img"
+                                    data-id="ff49469" data-element_type="widget"
+                                    data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="image.default">
+                                    <div class="elementor-widget-container position-relative rounded-4">
+                                        <img [src]="member.image" alt="{{ member.name }}" width="440" height="545"
+                                            loading="lazy" decoding="async" />
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pb-0"
-                                data-id="f1d7542" data-element_type="container"
-                                data-settings='{"background_background":"classic"}'>
-                                <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
-                                    data-id="66f3b3b" data-element_type="widget"
-                                    data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
-                                    <div class="elementor-widget-container">
-                                        <a [routerLink]="['/committee-member-detail']" [queryParams]="{ id: member.id }"
-                                            class="elementor-icon-box-wrapper d-flex align-items-center">
-                                            <div class="elementor-icon-box-content text-start">
-                                                <h3 class="elementor-icon-box-title fs-5">
-                                                    <a class="fs-6" [routerLink]="['/committee-member-detail']"
-                                                        [queryParams]="{ id: member.id }">
-                                                        {{ member.name }}
-                                                    </a>
-                                                </h3>
-                                                <p class="elementor-icon-box-description">
-                                                    <!-- {{ member.specialization }} -->
+                                <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pb-0"
+                                    data-id="f1d7542" data-element_type="container"
+                                    data-settings='{"background_background":"classic"}'>
+                                    <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
+                                        data-id="66f3b3b" data-element_type="widget"
+                                        data-settings='{"ekit_we_effect_on":"none"}'
+                                        data-widget_type="icon-box.default">
+                                        <div class="elementor-widget-container">
+                                            <a [routerLink]="['/committee-member-detail']"
+                                                [queryParams]="{ id: member.id }"
+                                                class="elementor-icon-box-wrapper d-flex align-items-center">
+                                                <div class="elementor-icon-box-content text-start">
+                                                    <h3 class="elementor-icon-box-title fs-5">
+                                                        <a class="fs-6" [routerLink]="['/committee-member-detail']"
+                                                            [queryParams]="{ id: member.id }">
+                                                            {{ member.name }}
+                                                        </a>
+                                                    </h3>
+                                                    <p class="elementor-icon-box-description">
+                                                        <!-- {{ member.specialization }} -->
                                                         Cardiologist
-                                                </p>
-                                            </div>
-                                            <div class="right-arrow">
-                                                <i aria-hidden="true"
-                                                    class="icon icon-right-arrow elementskit-submenu-indicator"></i>
-                                            </div>
-                                        </a>
+                                                    </p>
+                                                </div>
+                                                <div class="right-arrow">
+                                                    <i aria-hidden="true"
+                                                        class="icon icon-right-arrow elementskit-submenu-indicator"></i>
+                                                </div>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div *ngIf="(committeeMembers$ | async)?.length === 0" class="no-results">
-                    No team members found.
+                    <div *ngIf="(committeeMembers$ | async)?.length === 0" class="no-results">
+                        No team members found.
+                    </div>
                 </div>
             </div>
         </div>

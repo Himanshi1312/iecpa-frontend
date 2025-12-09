@@ -12,7 +12,7 @@ import { Meta, Title } from "@angular/platform-browser";
 
 @Component({
   selector: "app-centers",
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: "./centers.html",
   styleUrl: "./centers.css",
 })
@@ -48,6 +48,7 @@ export class Centers {
         this.memberServices.getCentersData(page).pipe(
           tap((res: any) => {
             this.totalPages = res.response.last_page;
+            console.log("Center:", res.response.data[0].link);
           }),
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({

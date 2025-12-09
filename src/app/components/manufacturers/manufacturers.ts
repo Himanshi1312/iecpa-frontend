@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { MemberServices } from '../../services/member-services/member-services';
 import { environment } from '../../../environments/environment.development';
-import { catchError, map, shareReplay, tap } from 'rxjs/operators';
+import { catchError, map, shareReplay, tap, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Observable, of, BehaviorSubject, switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
 
@@ -18,16 +18,19 @@ export class Manufacturers {
   searchState$ = new BehaviorSubject<{ page: number; search: string }>({
     page: 1,
     search: ''
-  })
+  });
   manufacturers$: Observable<any[]> = of([]);
   totalPages = 1;
 
   constructor(private memberServices: MemberServices) {
     this.manufacturers$ = this.searchState$.pipe(
+      debounceTime(200),
+      distinctUntilChanged((prev, curr) => prev.search === curr.search),
+
       switchMap(({ page, search }) =>
         this.memberServices.getManufacturersData(page, search).pipe(
           tap((res: any) => {
-            console.log('Manufacturers API Response:', res);
+
             this.totalPages = res.response.last_page;
           }),
           map((res: any) =>
@@ -37,7 +40,7 @@ export class Manufacturers {
             }))
           ),
           catchError((error) => {
-            console.error('Error:', error);
+
             return of([]);
           })
         )
@@ -50,7 +53,6 @@ export class Manufacturers {
     const state = this.searchState$.getValue();
     this.searchState$.next({ ...state, page });
   }
-
 
 
   search(term: string) {

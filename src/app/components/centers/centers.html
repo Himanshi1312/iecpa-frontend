@@ -53,32 +53,28 @@
                                                         data-settings='{"ekit_we_effect_on":"none"}'
                                                         data-widget_type="icon-box.default">
                                                         <div class="elementor-widget-container">
-                                                            <a [routerLink]="item.payments?.length > 0 ? ['/practitioner-detail'] : null"
-                                                                [queryParams]="{ id: item.id }"
+                                                            <a [href]="item.link" target="_blank"
                                                                 [class.disabled]="!(item.payments?.length > 0)"
                                                                 [attr.aria-disabled]="!(item.payments?.length > 0)"
-                                                                (click)="item.payments?.length > 0 ? null : $event.preventDefault()"
                                                                 class="elementor-icon-box-wrapper">
                                                                 <div class="elementor-icon-box-content text-center">
                                                                     <h3 class="elementor-icon-box-title">
-                                                                        <a class="fs-6"
-                                                                            [routerLink]="['/practitioner-detail']"
-                                                                            [queryParams]="{ id: item.id }">
+                                                                        <a target="_blank" class="fs-6 fw-semibold" [href]="item.link">
                                                                             {{ item.name }}
                                                                         </a>
                                                                     </h3>
                                                                     <p class="elementor-icon-box-description">
-                                                                        {{ item.created_at | date }}
+                                                                       <a target="_blank" [href]="item.link">{{ item.address }}</a>
                                                                     </p>
                                                                 </div>
                                                                 <div class="right-arrow">
-                                                                    <a [routerLink]="item.payments?.length > 0 ? ['/practitioner-detail'] : null"
-                                                                        [queryParams]="{ id: item.id }"
+                                                                    <!-- <a
+
                                                                         [class.disabled]="!(item.payments?.length > 0)"
                                                                         [attr.aria-disabled]="!(item.payments?.length > 0)"
                                                                         (click)="item.payments?.length > 0 ? null : $event.preventDefault()">
                                                                         <span>View Profile</span>
-                                                                    </a>
+                                                                    </a> -->
 
                                                                 </div>
                                                             </a>

@@ -1,9 +1,51 @@
+<div
+    class="wp-singular page-template page-template-elementor_header_footer page page-id-3126 wp-custom-logo wp-theme-dispnsary tt-magic-cursor elementor-default elementor-template-full-width elementor-kit-8 elementor-page elementor-page-3126">
+    <div data-elementor-type="wp-page" data-elementor-id="3126" class="elementor elementor-3126">
+        <div class="elementor-element elementor-element-84686d2 e-flex e-con-boxed e-con e-parent" data-id="84686d2"
+            data-element_type="container">
+            <div class="e-con-inner">
+                <div class="elementor-element elementor-element-db9b336 bg-section page-header e-flex e-con-boxed e-con e-child"
+                    data-id="db9b336" data-element_type="container" data-settings='{"background_background":"classic"}'>
+                    <div class="e-con-inner py-0">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="elementor-element elementor-element-2f77eee at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                    data-id="2f77eee" data-element_type="widget"
+                                    data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+                                    <div class="elementor-widget-container">
+                                        <h1 class="elementor-heading-title elementor-size-default fs-1 mb-2">
+                                            Testimonials
+                                        </h1>
+                                        <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                            data-id="ca7d37e" data-element_type="widget"
+                                            data-settings='{"ekit_we_effect_on":"none"}'
+                                            data-widget_type="heading.default">
+                                            <div class="elementor-widget-container">
+                                                <p
+                                                    class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                                    Hear inspiring stories and feedback from our members, practitioners,
+                                                    and patients who have experienced growth, confidence, and
+                                                    transformation with IECPA.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <main id="content" class="site-main">
     <div class="page-content">
         <div class="page-blog-archive">
             <div class="container">
                 <div class="testimonials">
-                    
+
                     <div class="elementor-element elementor-element-39fb384 slider-testimonial elementor-widget elementor-widget-elementskit-testimonial"
                         data-id="39fb384" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                         data-widget_type="elementskit-testimonial.default">
@@ -11,50 +53,49 @@
                             <div class="ekit-wid-con">
                                 <div class="elementskit-testimonial-slider ekit_testimonial_style_5 arrow_inside"
                                     data-config='{"rtl":false,"arrows":true,"dots":false,"pauseOnHover":true,"autoplay":true,"speed":1000,"slidesPerGroup":1,"slidesPerView":3,"loop":true,"spaceBetween":30,"breakpoints":{"320":{"slidesPerView":1,"slidesPerGroup":1,"spaceBetween":10},"768":{"slidesPerView":2,"slidesPerGroup":1,"spaceBetween":30},"1024":{"slidesPerView":3,"slidesPerGroup":1,"spaceBetween":30}}}'>
-                                        <div class="row">
-                                            <div class="col-md-4" *ngFor="let item of (testimonials$ | async) ?? []">
-                                                <div
-                                                    class="elementskit-single-testimonial-slider elementskit-testimonial-slider-block-style elementskit-testimonial-slider-block-style-two p-3 rounded-4">
-                                                    <div class="elementskit-commentor-header">
-                                                        <ul class="elementskit-stars">
-                                                            <li *ngFor="let star of [1,2,3,4,5]">
-                                                                <a>
-                                                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                                                        viewBox="0 0 576 512">
-                                                                        <path
-                                                                            d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z">
-                                                                        </path>
-                                                                    </svg>
-                                                                </a>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                    <div class="elementskit-commentor-content">
-                                                        <p class="fs-6 mt-2 pb-3">{{ item.content || '' }}</p>
-                                                    </div>
-                                                    <div class="elementskit-commentor-bio">
-                                                        <div class="elementkit-commentor-details client_left">
-                                                            <div
-                                                                class="elementskit-commentor-image ekit-testimonial--avatar">
-                                                                <img loading="lazy" decoding="async" width="60"
-                                                                    height="60"
-                                                                    src="/assets/wp-content/uploads/2024/12/author-1.jpg"
-                                                                    alt="{{item.name}}">
-                                                            </div>
-                                                            <div class="elementskit-profile-info">
-                                                                <strong class="elementskit-author-name fs-6 mb-0">{{
-                                                                    item.name || '' }}</strong>
-                                                                <span
-                                                                    class="elementskit-author-des fs-6">Cardiologist</span>
-                                                            </div>
+                                    <div class="row">
+                                        <div class="col-md-4" *ngFor="let item of (testimonials$ | async) ?? []">
+                                            <div
+                                                class="elementskit-single-testimonial-slider elementskit-testimonial-slider-block-style elementskit-testimonial-slider-block-style-two p-3 rounded-4 border">
+                                                <div class="elementskit-commentor-header">
+                                                    <ul class="elementskit-stars">
+                                                        <li *ngFor="let star of [1,2,3,4,5]">
+                                                            <a>
+                                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                                    viewBox="0 0 576 512">
+                                                                    <path
+                                                                        d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z">
+                                                                    </path>
+                                                                </svg>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="elementskit-commentor-content">
+                                                    <p class="fs-6 mt-2 pb-3">{{ item.content || '' }}</p>
+                                                </div>
+                                                <div class="elementskit-commentor-bio">
+                                                    <div class="elementkit-commentor-details client_left">
+                                                        <div
+                                                            class="elementskit-commentor-image ekit-testimonial--avatar">
+                                                            <img loading="lazy" decoding="async" width="60" height="60"
+                                                                src="/assets/wp-content/uploads/2024/12/dummy-docmen.webp"
+                                                                alt="{{item.name}}">
+                                                        </div>
+                                                        <div class="elementskit-profile-info">
+                                                            <strong class="elementskit-author-name fs-6 mb-0">{{
+                                                                item.name || '' }}</strong>
+                                                            <span
+                                                                class="elementskit-author-des fs-6">Cardiologist</span>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <ng-container *ngIf="(testimonials$ | async)?.length === 0">
-                                                <div class="no-results">No members found.</div>
-                                            </ng-container>
                                         </div>
+                                        <ng-container *ngIf="(testimonials$ | async)?.length === 0">
+                                            <div class="no-results">No members found.</div>
+                                        </ng-container>
+                                    </div>
 
                                 </div>
                             </div>
