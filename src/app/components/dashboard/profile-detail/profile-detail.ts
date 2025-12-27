@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
+import { Component, OnInit, ChangeDetectorRef, HostBinding } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -25,6 +25,7 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./profile-detail.css"],
 })
 export class ProfileDetail implements OnInit {
+
   baseUrl = environment.BACKEND_API_BASE_URL;
   profileForm!: FormGroup;
   countries: any[] = [];
@@ -65,7 +66,6 @@ export class ProfileDetail implements OnInit {
 
     this.loadCountries().subscribe(() => {
       const id = localStorage.getItem("userId");
-      console.log("Loading profile data for user ID:", id);
       this.reloadProfileData(id);
     });
 
@@ -101,12 +101,10 @@ export class ProfileDetail implements OnInit {
   }
 
   reloadProfileData(id: string | null | number): void {
-    console.log("Fetching profile data for ID:", id);
     this.profileService.getProfileData(id).subscribe({
       next: (res: any) => {
-        console.log("Profile data response:", res);
         this.profileData = res.response;
-        console.log("Profile data loaded:", this.profileData);
+
         this.profileForm.patchValue(
           {
             name: this.profileData.name,
@@ -264,8 +262,7 @@ export class ProfileDetail implements OnInit {
       return;
     }
 
-    const maxSizeInMB = 2;
-    if (file.size > maxSizeInMB * 1024 * 1024) {
+    if (file.size > 2 * 1024 * 1024) {
       this.profileForm.get(controlName)?.setErrors({ maxSizeExceeded: true });
       return;
     }
@@ -293,6 +290,7 @@ export class ProfileDetail implements OnInit {
 
     const formData = new FormData();
     formData.append("user_type", this.profileData.user_type);
+
     Object.entries(this.profileForm.value).forEach(([key, value]) => {
       if (value instanceof File) {
         formData.append(key, value);
@@ -308,7 +306,7 @@ export class ProfileDetail implements OnInit {
     });
 
     const id = localStorage.getItem("userId");
-    console.log("Submitting profile update for user ID:", localStorage);
+
     this.profileService.updateProfileData(formData, id).subscribe({
       next: (response) => {
         if (response.success) {
@@ -324,7 +322,7 @@ export class ProfileDetail implements OnInit {
     });
   }
 }
+
 function getProfileData(id: string | number | null): any {
   throw new Error("Function not implemented.");
 }
-

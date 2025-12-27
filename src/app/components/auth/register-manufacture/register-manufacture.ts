@@ -1,12 +1,28 @@
 import { Component, OnInit } from "@angular/core";
-import { FormBuilder, FormGroup, Validators, FormControl, ReactiveFormsModule, FormsModule } from "@angular/forms";
+import { isPlatformBrowser } from '@angular/common';
+import { Inject, PLATFORM_ID } from '@angular/core';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+  FormControl,
+} from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { Auth } from "../../../services/auth-services/auth";
-import { Router } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { HomeServices } from "../../../services/home-services/home-services";
-import { ChangeDetectorRef } from "@angular/core";
-import { AbstractControl, ValidationErrors } from "@angular/forms";
 import { ToastrService } from "ngx-toastr";
+import { ChangeDetectorRef } from "@angular/core";
+import { AbstractControl } from "@angular/forms";
+import { ValidationErrors } from "@angular/forms";
+import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
+import { FormsModule } from "@angular/forms";
+import {
+  SearchCountryField,
+  CountryISO,
+  PhoneNumberFormat
+} from 'ngx-intl-tel-input';
 import { NgSelectModule } from "@ng-select/ng-select";
 
 @Component({
@@ -15,6 +31,7 @@ import { NgSelectModule } from "@ng-select/ng-select";
     CommonModule,
     ReactiveFormsModule,
     NgSelectModule,
+    NgxIntlTelInputModule,
     FormsModule,
   ],
   standalone: true,
@@ -26,6 +43,9 @@ export class RegisterManufacture implements OnInit {
   countries: any[] = [];
   states: any[] = [];
   cities: any[] = [];
+  SearchCountryField = SearchCountryField;
+  CountryISO = CountryISO;
+  PhoneNumberFormat = PhoneNumberFormat;
 
   constructor(
     private fb: FormBuilder,
@@ -33,8 +53,16 @@ export class RegisterManufacture implements OnInit {
     private router: Router,
     private homeService: HomeServices,
     private cdr: ChangeDetectorRef,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) { }
+
+  formatFieldName(field: string): string {
+    return field
+      .split('_')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+  }
 
   ngOnInit(): void {
     // Define the form group
@@ -43,8 +71,9 @@ export class RegisterManufacture implements OnInit {
       contact_person_name: ["", [Validators.required, Validators.maxLength(400)]],
       email: ["", [Validators.required, Validators.email, Validators.maxLength(400)]],
       password: ["", Validators.required],
-      mobile: ["", [Validators.required, Validators.pattern(/^[0-9+\- ]*$/)]],
-      whatsapp_no: ["", [Validators.pattern(/^[0-9+\- ]*$/)]],
+      mobile: [null],
+      country_code: [""],
+      whatsapp_no: ["", Validators.pattern(/^[0-9+\- ]*$/)],
       country_id: ["", Validators.required],
       state_id: ["", Validators.required],
       city_id: ["", Validators.required],
@@ -62,7 +91,18 @@ export class RegisterManufacture implements OnInit {
       otherInfo: [""],
     });
 
-    // Load countries, states, cities
+    this.contactForm.get("mobile")?.valueChanges.subscribe(value => {
+      if (value) {
+        this.contactForm.patchValue({
+          country_code: value.dialCode || "",
+          mobile_number: value.number || ""
+        }, { emitEvent: false });
+
+        console.log("Extracted Code:", value.dialCode);
+        console.log("Extracted Number:", value.number);
+      }
+    });
+
     this.loadCountries();
 
     this.contactForm.get("country_id")?.valueChanges.subscribe((countryId) => {
@@ -170,7 +210,19 @@ export class RegisterManufacture implements OnInit {
     }
 
     const formData = new FormData();
+
+    // ✅ FIXED: SEND ONLY CLEANED mobile.number (REMOVE SPACES)
+    const mobile = this.contactForm.get("mobile")?.value;
+    if (mobile && mobile.number) {
+      const cleanNumber = mobile.number.replace(/\s+/g, ""); // REMOVE ALL SPACES
+      formData.append("mobile", cleanNumber);
+    }
+    formData.append("country_code", mobile?.dialCode || "");
+
     Object.entries(this.contactForm.value).forEach(([key, value]) => {
+
+      if (key === "mobile") return; // skip mobile object, already handled
+
       if (["country_id", "state_id", "city_id"].includes(key)) {
         if (value && typeof value === "object" && "id" in value) {
           formData.append(key, String(value.id));
@@ -193,34 +245,38 @@ export class RegisterManufacture implements OnInit {
 
     formData.append("user_type", "manufacturer");
 
+    console.log("------ FormData Start ------");
+    formData.forEach((val, key) => {
+      console.log(key, val, "{{{{{{{{{{}}}}}}}}}}}}");
+    });
+
     this.authService.register(formData).subscribe({
       next: (response: any) => {
+        console.log("Register API response:", response);
+
         if (response?.status === "success") {
           this.toastr.success("Registration successful!", "Success");
           this.router.navigate(['/dashboard']);
+          if (isPlatformBrowser(this.platformId)) {
+            const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
+            setTimeout(() => {
+              modal.show();
+            }, 200);
+          }
         } else {
           const errors = response?.error?.error?.errors;
           if (errors) {
             Object.keys(errors).forEach((field) => {
-              this.toastr.error(errors[field][0], this.formatFieldName(field));
+              const cleanFieldName = this.formatFieldName(field);
+              this.toastr.error(errors[field][0], cleanFieldName);
             });
           } else {
             this.toastr.error("Unknown error occurred", "Error");
           }
         }
-      },
-      error: (err) => {
-        console.error("Registration failed:", err);
-        this.toastr.error("Registration failed. Please try again later.", "Error");
-      },
+      }
     });
   }
-
-  // Format field names for toastr messages
-  formatFieldName(field: string): string {
-    return field
-      .split('_')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
-  }
 }
+
+function openModal() {}

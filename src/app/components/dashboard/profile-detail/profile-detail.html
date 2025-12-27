@@ -1,166 +1,224 @@
-<main *ngIf="profileData as profile" class="main-content">
-  <h2>My Account</h2>
+<main *ngIf="profileData as profile">
 
-  <div class="profile-section">
-    <div class="profile-image">
-      <label for="profileImageInput" style="cursor: pointer">
-        <img [src]="
-            imagePreviewUrl ||
-            (profileData?.image
-              ? baseUrl + '/storage/' + profileData.image
-              : 'assets/default-profile.png')
-          " alt="Profile" title="Click to change image" />
-      </label>
-      <input id="profileImageInput" type="file" class="d-none" (change)="onFileChange($event, 'image')"
-        accept=".png, .jpg, .jpeg" />
-      <p>(Profile image should be less than 2MB.)</p>
-      <span>ID: {{ profileData?.uniqueId }}</span>
-      <div class="text-danger" *ngIf="f['image'].touched">
-        <div *ngIf="f['image'].hasError('required')">Image is required.</div>
-        <div *ngIf="f['image'].hasError('invalidType')">
-          Only PNG, JPG, or JPEG allowed.
+  <div class="row g-4">
+
+    <!-- LEFT: Profile Image Section -->
+    <!-- <div class="col-lg-3">
+      <div class="card shadow-sm p-3 text-center">
+        <label for="profileImageInput" style="cursor:pointer;">
+          <img
+            [src]="imagePreviewUrl || (profileData?.image ? baseUrl + '/storage/' + profileData.image : 'assets/default-profile.png')"
+            class="img-fluid rounded-circle mb-3" style="width:100px; height:100px; object-fit:cover;" alt="Profile"
+            title="Click to change image" />
+        </label>
+        <input id="profileImageInput" type="file" class="d-none" (change)="onFileChange($event, 'image')"
+          accept=".png,.jpg,.jpeg" />
+        <p class="text-muted small">(Profile image should be less than 2MB.)</p>
+        <h6 class="text-primary">ID: {{ profileData?.id }}</h6>
+        <div class="text-danger mt-2" *ngIf="f['image'].touched">
+          <div *ngIf="f['image'].hasError('required')">Image is required.</div>
+          <div *ngIf="f['image'].hasError('invalidType')">Only PNG, JPG, JPEG allowed.</div>
+          <div *ngIf="f['image'].hasError('maxSizeExceeded')">Max size is 2MB.</div>
         </div>
-        <div *ngIf="f['image'].hasError('maxSizeExceeded')">
-          Max size is 2MB.
-        </div>
+      </div>
+    </div> -->
+
+    <!-- RIGHT: Form Section -->
+    <div class="col-lg-12">
+      <div class="p-3 text-center card">
+        <form class="p-4 row g-4" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+          <div class="col-md-12">
+            <h2 class="mb-5 fw-bold text-start">My Account</h2>
+            <div class="row">
+              <div class="image col-3 position-relative text-center">
+
+                <!-- Clickable Image -->
+                <label for="profileImageInput" class="position-relative d-inline-block" style="cursor:pointer;">
+
+                  <img
+                    [src]="imagePreviewUrl || (profileData?.image ? baseUrl + '/storage/' + profileData.image : 'assets/default-profile.png')"
+                    class="img-fluid rounded-circle" style="width:120px; height:120px; object-fit:cover;" alt="Profile"
+                    title="Click to change image" />
+
+                  <!-- Overlay Edit Icon -->
+                  <div class="edit-overlay d-flex justify-content-center align-items-center">
+                    <i class="fas fa-edit text-white fs-5"></i>
+                  </div>
+
+                </label>
+
+                <!-- File Input -->
+                <input id="profileImageInput" type="file" class="d-none" (change)="onFileChange($event, 'image')"
+                  accept=".png,.jpg,.jpeg" />
+
+                <p class="text-muted small mt-2">(Profile image should be less than 2MB.)</p>
+                <h6 class="text-primary">ID: {{ profileData?.id }}</h6>
+
+                <!-- Validation -->
+                <div class="text-danger mt-2" *ngIf="f['image'].touched">
+                  <div *ngIf="f['image'].hasError('required')">Image is required.</div>
+                  <div *ngIf="f['image'].hasError('invalidType')">Only PNG, JPG, JPEG allowed.</div>
+                  <div *ngIf="f['image'].hasError('maxSizeExceeded')">Max size is 2MB.</div>
+                </div>
+
+              </div>
+
+              <div class="col-md-9">
+                <div class="row g-4">
+                  <!-- Full Name -->
+                  <div class="col-4 text-start">
+                    <label class="form-label small text-secondary">Full Name <span class="text-danger">*</span></label>
+                    <input class="form-control" formControlName="name" placeholder="Full Name" />
+                    <small class="text-danger" *ngIf="f['name'].touched && f['name'].invalid">Full Name is
+                      required.</small>
+                  </div>
+
+                  <!-- Contact Person (Manufacturer Only) -->
+                  <div class="col-4 text-start" *ngIf="profileData?.user_type === 'manufacturer'">
+                    <label class="form-label small text-secondary">Contact Person Name <span
+                        class="text-danger">*</span></label>
+                    <input class="form-control" formControlName="contact_person_name"
+                      placeholder="Contact Person Name" />
+                    <small class="text-danger"
+                      *ngIf="f['contact_person_name'].touched && f['contact_person_name'].invalid">
+                      Contact Person Name is required.
+                    </small>
+                  </div>
+
+
+
+                  <!-- Mobile -->
+                  <div class="col-md-4 text-start">
+                    <label class="form-label small text-secondary">Mobile Number <span
+                        class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" formControlName="mobile" placeholder="Mobile Number" />
+                    <small class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].invalid">
+                      Valid mobile number required.
+                    </small>
+                  </div>
+
+                  <!-- WhatsApp -->
+                  <div class="col-md-6 text-start">
+                    <label class="form-label small text-secondary">WhatsApp Number</label>
+                    <input type="tel" class="form-control" formControlName="whatsapp_no"
+                      placeholder="WhatsApp Number" />
+                  </div>
+                  <!-- Email -->
+                  <div class="col-md-6 text-start">
+                    <label class="form-label small text-secondary">Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" formControlName="email" placeholder="Email Address" />
+                    <small class="text-danger" *ngIf="f['email'].touched && f['email'].invalid">Valid Email is
+                      required.</small>
+                  </div>
+
+                  <!-- Gender -->
+                  <div class="col-6 text-start">
+                    <label class="form-label small text-secondary">Gender <span class="text-danger">*</span></label>
+                    <div class="d-flex gap-4 border rounded-2 justify-content-center"
+                      style="    padding: 6px 10px !important;">
+                      <div class="form-check mb-0">
+                        <input class="form-check-input" type="radio" id="genderMale" value="Male"
+                          formControlName="gender" />
+                        <label class="form-check-label" for="genderMale">Male</label>
+                      </div>
+
+                      <div class="form-check mb-0">
+                        <input class="form-check-input" type="radio" id="genderFemale" value="Female"
+                          formControlName="gender" />
+                        <label class="form-check-label" for="genderFemale">Female</label>
+                      </div>
+
+                      <div class="form-check mb-0">
+                        <input class="form-check-input" type="radio" id="genderOther" value="Other"
+                          formControlName="gender" />
+                        <label class="form-check-label" for="genderOther">Other</label>
+                      </div>
+                    </div>
+                    <small class="text-danger" *ngIf="f['gender'].touched && f['gender'].invalid">Gender is
+                      required.</small>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <hr class="mt-4 mb-0">
+
+
+          <!-- Country -->
+          <div class="col-md-4 text-start">
+            <label class="form-label small text-secondary">Country <span class="text-danger">*</span></label>
+            <select class="form-control" formControlName="country_id">
+              <option value="">Select Country</option>
+              <option *ngFor="let c of countries" [ngValue]="c">{{ c.name }}</option>
+            </select>
+            <small class="text-danger" *ngIf="f['country_id'].touched && f['country_id'].invalid">Country is
+              required.</small>
+          </div>
+
+          <!-- State -->
+          <div class="col-md-4 text-start">
+            <label class="form-label small text-secondary">State <span class="text-danger">*</span></label>
+            <select class="form-control" formControlName="state_id">
+              <option value="">Select State</option>
+              <option *ngFor="let s of states" [ngValue]="s">{{ s.name }}</option>
+            </select>
+            <small class="text-danger" *ngIf="f['state_id'].touched && f['state_id'].invalid">State is
+              required.</small>
+          </div>
+
+          <!-- City -->
+          <div class="col-md-4 text-start">
+            <label class="form-label small text-secondary">City <span class="text-danger">*</span></label>
+            <select class="form-control" formControlName="city_id">
+              <option value="">Select City</option>
+              <option *ngFor="let city of cities" [ngValue]="city">{{ city.name }}</option>
+            </select>
+            <small class="text-danger" *ngIf="f['city_id'].touched && f['city_id'].invalid">City is required.</small>
+          </div>
+
+          <!-- Address -->
+          <div class="col-6  text-start">
+            <label class="form-label small text-secondary">Address</label>
+            <textarea class=" h-100 form-control" formControlName="address" rows="2" placeholder="Address"></textarea>
+          </div>
+
+          <!-- Business Card (Manufacturer) -->
+          <div class="col-6  text-start" *ngIf="profileData?.user_type === 'manufacturer'">
+            <label class="form-label small text-secondary">Business Card / Advert Upload <span
+                class="text-danger">*</span></label>
+            <input type="file" class="form-control" (change)="onFileChange($event, 'business_card_advertisement')"
+              accept=".png,.jpg,.jpeg" />
+            <small class="text-danger" *ngIf="f['business_card_advertisement'].touched">
+              <div *ngIf="f['business_card_advertisement'].hasError('required')">Image is required.</div>
+              <div *ngIf="f['business_card_advertisement'].hasError('invalidType')">Only PNG, JPG, JPEG allowed.</div>
+              <div *ngIf="f['business_card_advertisement'].hasError('maxSizeExceeded')">Max size is 2MB.</div>
+            </small>
+          </div>
+
+          <!-- Business Card Preview -->
+          <div class="col-6  text-start" *ngIf="businessCardPreviewUrl">
+            <label class="form-label small text-secondary">Image Preview</label><br />
+            <img [src]="businessCardPreviewUrl" class="img-fluid border rounded p-2" style="max-height:200px;" />
+          </div>
+
+          <!-- Doctor Profile -->
+          <div class="col-6  text-start">
+            <label class="form-label small text-secondary">Doctor / Practitioner Brief Profile</label>
+            <textarea class=" h-100 form-control" formControlName="doctorProfile" rows="3"
+              placeholder="Brief Profile"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="col-6  text-start">
+            <div class="page-btn">
+              <button type="submit" class="btn btn-primary px-4 mt-4">Save Changes</button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
 
-    <form class="profile-form row" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
-      <div class="form-group col-md-12 mb-12">
-        <label>Full Name<span class="text-danger">*</span></label>
-        <input class="form-control" formControlName="name" placeholder="Full Name" />
-        <div class="text-danger" *ngIf="f['name'].touched && f['name'].invalid">
-          Full Name is required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12" *ngIf="profileData?.user_type === 'manufacturer'">
-        <label>Contact Person Name<span class="text-danger">*</span></label>
-        <input class="form-control" formControlName="contact_person_name" placeholder="Contact Person Name" />
-        <div class="text-danger" *ngIf="
-            f['contact_person_name'].touched && f['contact_person_name'].invalid
-          ">
-          Contact Person Name is required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12">
-        <label>Email Address<span class="text-danger">*</span></label>
-        <input type="email" class="form-control" formControlName="email" placeholder="Email Address" />
-        <div class="text-danger" *ngIf="f['email'].touched && f['email'].invalid">
-          Valid Email is required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12">
-        <label>Mobile Number<span class="text-danger">*</span></label>
-        <input type="tel" class="form-control" formControlName="mobile" placeholder="Mobile Number" />
-        <div class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].invalid">
-          Valid mobile number required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12">
-        <label>WhatsApp Number</label>
-        <input type="tel" class="form-control" formControlName="whatsapp_no" placeholder="WhatsApp Number" />
-        <div class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].invalid">
-          Valid mobile number required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12">
-        <label>Gender<span class="text-danger">*</span></label><br />
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" id="genderMale" value="Male" formControlName="gender" />
-          <label class="form-check-label" for="genderMale">Male</label>
-        </div>
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" id="genderFemale" value="Female" formControlName="gender" />
-          <label class="form-check-label" for="genderFemale">Female</label>
-        </div>
-        <div class="form-check form-check-inline">
-          <input class="form-check-input" type="radio" id="genderOther" value="Other" formControlName="gender" />
-          <label class="form-check-label" for="genderOther">Other</label>
-        </div>
-        <div class="text-danger" *ngIf="f['gender'].touched && f['gender'].invalid">
-          Gender is required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12">
-        <label>Country<span class="text-danger">*</span></label>
-        <select class="form-control" formControlName="country_id">
-          <option value="">Select Country</option>
-          <option *ngFor="let c of countries" [ngValue]="c">
-            {{ c.name }}
-          </option>
-        </select>
-        <div class="text-danger" *ngIf="f['country_id'].touched && f['country_id'].invalid">
-          Country is required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12">
-        <label>State<span class="text-danger">*</span></label>
-        <select class="form-control" formControlName="state_id">
-          <option value="">Select State</option>
-          <option *ngFor="let s of states" [ngValue]="s">{{ s.name }}</option>
-        </select>
-        <div class="text-danger" *ngIf="f['state_id'].touched && f['state_id'].invalid">
-          State is required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12">
-        <label>City<span class="text-danger">*</span></label>
-        <select class="form-control" formControlName="city_id">
-          <option value="">Select City</option>
-          <option *ngFor="let city of cities" [ngValue]="city">
-            {{ city.name }}
-          </option>
-        </select>
-        <div class="text-danger" *ngIf="f['city_id'].touched && f['city_id'].invalid">
-          City is required.
-        </div>
-      </div>
-
-      <div class="form-group col-md-12 mb-12">
-        <label>Address</label>
-        <textarea class="form-control" formControlName="address" rows="2" placeholder="Address"></textarea>
-      </div>
-
-
-
-      <div class="form-group col-md-12 mb-12" *ngIf="profileData?.user_type === 'manufacturer'">
-        <label>Business Card / Advert Upload<span class="text-danger">*</span></label>
-        <input type="file" class="form-control" (change)="onFileChange($event, 'business_card_advertisement')"
-          accept=".png, .jpg, .jpeg" />
-        <div class="text-danger" *ngIf="f['business_card_advertisement'].touched">
-          <div *ngIf="f['business_card_advertisement'].hasError('required')">
-            Image is required.
-          </div>
-          <div *ngIf="f['business_card_advertisement'].hasError('invalidType')">
-            Only PNG, JPG, or JPEG allowed.
-          </div>
-          <div *ngIf="f['business_card_advertisement'].hasError('maxSizeExceeded')">
-            Max size is 2MB.
-          </div>
-        </div>
-      </div>
-      <div class="form-group col-md-12 mb-12">
-        <label>Doctor/Practitioner Brief Profile</label>
-        <textarea class="form-control" formControlName="doctorProfile" rows="4" placeholder="Brief Profile"></textarea>
-      </div>
-      <div class="form-group col-md-12 mb-4" *ngIf="businessCardPreviewUrl">
-        <label>Image Preview:</label><br />
-        <img [src]="businessCardPreviewUrl" alt="Preview"
-          style="max-height: 200px; border: 1px solid #ccc; padding: 5px;" />
-      </div>
-
-      <div class="form-group col-md-12">
-        <button type="submit" class="save-btn">Save Changes</button>
-      </div>
-    </form>
   </div>
 </main>

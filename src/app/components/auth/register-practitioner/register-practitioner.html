@@ -69,14 +69,19 @@
 
 
                           <div class="form-group col-md-3 mb-4">
-                            <label style="display: flex;">Mobile Number<span class="text-danger">*</span></label>
-                            <input type="tel" class="form-control" formControlName="mobile"
-                              placeholder="Mobile Number" />
-                            <div class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].invalid">
+                            <label style="display: flex;">Mobile Number<span class="text-danger small">*</span></label>
+
+                            <ngx-intl-tel-input [cssClass]="'form-control custom'"
+                              [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                              [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="mobile">
+                            </ngx-intl-tel-input>
+
+                            <div class="text-danger small" *ngIf="f['mobile'].touched && f['mobile'].invalid">
                               Valid mobile number required.
                             </div>
                           </div>
-
 
                           <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">WhatsApp Number</label>

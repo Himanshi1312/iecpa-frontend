@@ -1,97 +1,105 @@
-<div *ngIf="loading" class="loading-indicator" style="padding:20px; font-weight:bold;">
+<div *ngIf="loading" class="loading-indicator py-4 fw-bold text-center">
     Loading profile data...
 </div>
 
-<main *ngIf="!loading && profileData as profile" class="main-content p-5">
-    <h2 class="mb-5">My Center</h2>
+<main *ngIf="!loading && profileData as profile" class="main-content">
 
-    <div class="profile-section">
-        <form class="profile-form row" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <div class="card mb-5 border">
+        <div class="d-flex justify-content-between align-items-center m-4 mb-0">
+            <h2 class="fw-semibold">My Center</h2>
+        </div>
 
-            <div class="form-group col-md-4 mb-4">
-                <label style="display: flex;">
-                    ECP Centre Name<span class="text-danger">*</span>
-                </label>
-                <input class="form-control" formControlName="centre" placeholder="ECP Centre Name" />
-                <div class="text-danger" *ngIf="f['centre'].touched && f['centre'].invalid">
-                    Centre name is required.
+        <div class="card-body p-4">
+
+            <form class="row g-4" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+                <!-- Centre Name -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">ECP Centre Name <span class="text-danger">*</span></label>
+                    <input class="form-control" formControlName="centre" placeholder="Enter centre name" />
+                    <small class="text-danger" *ngIf="f['centre'].touched && f['centre'].invalid">
+                        Centre name is required.
+                    </small>
                 </div>
-            </div>
 
-            <div class="form-group col-md-4 mb-4">
-                <label style="display: flex;">
-                    ECP Centre Email<span class="text-danger">*</span>
-                </label>
-                <input type="email" class="form-control" formControlName="centre_email"
-                    placeholder="ECP Centre Email" />
-                <div class="text-danger" *ngIf="f['centre_email'].touched && f['centre_email'].invalid">
-                    Valid email is required.
+                <!-- Centre Email -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">ECP Centre Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" formControlName="centre_email" placeholder="Enter email" />
+                    <small class="text-danger" *ngIf="f['centre_email'].touched && f['centre_email'].invalid">
+                        Valid email is required.
+                    </small>
                 </div>
-            </div>
 
-            <div class="form-group col-md-4 mb-4">
-                <label style="display: flex;">
-                    ECP Centre Contact Number<span class="text-danger">*</span>
-                </label>
-                <input type="tel" class="form-control" formControlName="centre_contact"
-                    placeholder="ECP Centre Contact Number" />
-                <div class="text-danger" *ngIf="f['centre_contact'].touched && f['centre_contact'].invalid">
-                    Valid contact number is required.
+                <!-- Centre Contact -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">ECP Centre Contact Number <span
+                            class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" formControlName="centre_contact"
+                        placeholder="Enter contact number" />
+                    <small class="text-danger" *ngIf="f['centre_contact'].touched && f['centre_contact'].invalid">
+                        Valid contact number is required.
+                    </small>
                 </div>
-            </div>
 
-            <div class="form-group col-md-4 mb-4">
-                <label style="display: flex;">
-                    Centre Address
-                </label>
-                <textarea class="form-control" formControlName="centre_address" placeholder="Centre Address"
-                    rows="2"></textarea>
-            </div>
-
-            <div class="form-group col-md-4 mb-4">
-                <label style="display: flex;">
-                    ECP Centre Map Link<span class="text-danger">*</span>
-                </label>
-                <input type="text" id="link" class="form-control" formControlName="link"
-                    placeholder="ECP Centre Map Link" />
-                <div class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('required')">
-                    Link is required.
+                <!-- Centre Address -->
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">Centre Address</label>
+                    <textarea class="form-control" formControlName="centre_address" placeholder="Enter address"
+                        rows="2"></textarea>
                 </div>
-                <div class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('pattern')">
-                    Please enter a valid URL (starting with http:// or https://).
-                </div>
-            </div>
 
-            <div class="form-group col-md-4 mb-4">
-                <label style="display: flex;">
-                    Centre Image<span class="text-danger">*</span>
-                </label>
-                <input type="file" id="centre_image" class="form-control"
-                    (change)="onFileChange($event, 'centre_image')" accept=".png, .jpg, .jpeg" />
-                <div class="text-danger" *ngIf="f['centre_image'].touched && f['centre_image'].hasError('required')">
-                    Image is required.
+                <!-- Map Link -->
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">ECP Centre Map Link <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" formControlName="link" placeholder="https://example.com" />
+                    <small class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('required')">
+                        Link is required.
+                    </small>
+                    <small class="text-danger" *ngIf="f['link'].touched && f['link'].hasError('pattern')">
+                        Please enter a valid URL (http:// or https://).
+                    </small>
                 </div>
-                <div class="text-danger" *ngIf="f['centre_image'].touched && f['centre_image'].hasError('invalidType')">
-                    Only PNG, JPG, or JPEG files are allowed.
+
+                <!-- Centre Image -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Centre Image <span class="text-danger">*</span></label>
+                    <input type="file" class="form-control" (change)="onFileChange($event, 'centre_image')"
+                        accept=".png, .jpg, .jpeg" />
+
+                    <small class="text-danger"
+                        *ngIf="f['centre_image'].touched && f['centre_image'].hasError('required')">
+                        Image is required.
+                    </small>
+                    <small class="text-danger" *ngIf="f['centre_image'].hasError('invalidType')">
+                        Only PNG, JPG, or JPEG files are allowed.
+                    </small>
+                    <small class="text-danger" *ngIf="f['centre_image'].hasError('maxSizeExceeded')">
+                        Maximum allowed image size is 2MB.
+                    </small>
                 </div>
-                <div class="text-danger"
-                    *ngIf="f['centre_image'].touched && f['centre_image'].hasError('maxSizeExceeded')">
-                    Maximum allowed image size is 2MB.
+
+                <!-- Preview -->
+                <div class="col-md-3" *ngIf="imagePreviewUrl">
+                    <label class="form-label fw-semibold">Image Preview</label>
+                    <div class="border p-2 rounded bg-light">
+                        <img [src]="imagePreviewUrl" alt="Preview" class="img-fluid rounded"
+                            style="max-height: 200px; object-fit: contain;" />
+                    </div>
                 </div>
-            </div>
 
-            <div class="form-group col-md-12 mb-4" *ngIf="imagePreviewUrl">
-                <label>Image Preview:</label><br />
-                <img [src]="imagePreviewUrl" alt="Preview"
-                    style="max-height: 200px; border: 1px solid #ccc; padding: 5px;" />
-            </div>
+                <!-- Submit -->
+                <div class="col-12 mt-3">
+                    <div class="page-btn">
+                        <button type="submit" class="btn ">
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
 
-            <div class="form-group col-md-12">
-                <button type="submit" class="save-btn">
-                    Save Changes
-                </button>
-            </div>
+            </form>
 
-        </form>
+        </div>
     </div>
+
 </main>

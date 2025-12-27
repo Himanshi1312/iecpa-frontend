@@ -20,6 +20,7 @@ import { CommonModule } from "@angular/common";
 })
 export class LoginComponent implements OnInit {
   formData!: FormGroup;
+  showPassword = false;
 
   constructor(
     private authService: Auth,
@@ -33,6 +34,11 @@ export class LoginComponent implements OnInit {
       userName: new FormControl("admin", [Validators.required]),
       password: new FormControl("admin", [Validators.required]),
     });
+  }
+
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
   }
 
   onClickSubmit(): void {

@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { catchError, map, shareReplay, switchMap, tap } from "rxjs/operators";
-import { Observable, of } from "rxjs";
+import { Observable, of, pipe } from "rxjs";
 import { environment } from "../../../../environments/environment.development";
 import { CommitteeMembers } from "../committee-members/committee-members";
 import { Assistants } from "../assistants/assistants";
@@ -56,6 +56,7 @@ import { MemberServices } from "../../../services/member-services/member-service
   styleUrls: ["./home.css"],
 })
 export class Home {
+  isLoading: boolean = true;
   homeData$: Observable<any>;
   committee$: Observable<any[]>;
   videos$: Observable<any[]>;
@@ -117,8 +118,25 @@ export class Home {
         // //this.router.navigate(["/about-us"]);
         // this.toastr.success("Standalone toast loaded!", "Success");
       }),
+      // map((res: any) => {
+      //   const data = res?.response;
+      //   console.log("topheaderDatahomepage", data);
+
+      //   if (data?.image) {
+      //     data.image = `${this.baseUrl}/images/logo/${data.image}`;
+      //   }
+
+      //   return data;
+      // }),
+      // catchError((error) => {
+      //   console.error('Error fetching data:', error);
+      //   return of(null);
+      // }),
       shareReplay(1)
     );
+
+
+
 
     this.route.data.subscribe(({ metaData }) => {
       const data = metaData.response;
@@ -303,7 +321,9 @@ export class Home {
       .subscribe(() => {
         this.checkToken();
       });
+
   }
+
 
   checkToken() {
     if (typeof window === 'undefined') return;

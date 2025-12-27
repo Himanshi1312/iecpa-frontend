@@ -56,14 +56,23 @@
                               Valid Password is required.
                             </div>
                           </div>
-                          <div class="form-group col-md-2 mb-4">
+
+                          <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Mobile Number<span class="text-danger small">*</span></label>
-                            <input type="tel" class="form-control" formControlName="mobile"
-                              placeholder="Mobile Number" />
+
+                            <ngx-intl-tel-input [cssClass]="'form-control custom'"
+                              [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                              [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="mobile">
+                            </ngx-intl-tel-input>
+
                             <div class="text-danger small" *ngIf="f['mobile'].touched && f['mobile'].invalid">
                               Valid mobile number required.
                             </div>
                           </div>
+
+
                           <div class="form-group col-md-2 mb-4">
                             <label style="display: flex;">WhatsApp Number</label>
                             <input type="tel" class="form-control" formControlName="whatsapp_no"
@@ -132,10 +141,12 @@
                             <label style="display: flex;">Profile Image<span class="text-danger small">*</span></label>
                             <input type="file" id="image" class="form-control" (change)="onFileChange($event, 'image')"
                               accept=".png, .jpg, .jpeg" />
-                            <div class="text-danger small" *ngIf="f['image'].touched && f['image'].hasError('required')">
+                            <div class="text-danger small"
+                              *ngIf="f['image'].touched && f['image'].hasError('required')">
                               Image is required.
                             </div>
-                            <div class="text-danger small" *ngIf="f['image'].touched && f['image'].hasError('invalidType')">
+                            <div class="text-danger small"
+                              *ngIf="f['image'].touched && f['image'].hasError('invalidType')">
                               Only PNG, JPG, or JPEG files are allowed.
                             </div>
                             <div class="text-danger small"
@@ -147,11 +158,13 @@
                             <strong>ECP Centre Details</strong>
                           </div>
                           <div class="form-group col-md-3 mb-4">
-                            <label style="display: flex;">ECP Centre Name<span class="text-danger small">*</span></label>
+                            <label style="display: flex;">ECP Centre Name<span
+                                class="text-danger small">*</span></label>
                             <input class="form-control" formControlName="centre" placeholder="ECP Centre Name" />
                           </div>
                           <div class="form-group col-md-3 mb-4">
-                            <label style="display: flex;">ECP Centre Email<span class="text-danger small">*</span></label>
+                            <label style="display: flex;">ECP Centre Email<span
+                                class="text-danger small">*</span></label>
                             <input type="email" class="form-control" formControlName="centre_email"
                               placeholder="ECP Centre Email" />
                           </div>
@@ -167,13 +180,15 @@
                               rows="2"></textarea>
                           </div>
                           <div class="form-group col-md-3 mb-4">
-                            <label style="display: flex;">ECP Centre Map Link<span class="text-danger small">*</span></label>
+                            <label style="display: flex;">ECP Centre Map Link<span
+                                class="text-danger small">*</span></label>
                             <input type="text" id="link" class="form-control" formControlName="link"
                               placeholder="ECP Centre Map Link" />
                             <div class="text-danger small" *ngIf="f['link'].touched && f['link'].hasError('required')">
                               Link is required.
                             </div>
-                            <div class="text-danger small" *ngIf="f['link'].touched && f['link'].hasError('invalidUrl')">
+                            <div class="text-danger small"
+                              *ngIf="f['link'].touched && f['link'].hasError('invalidUrl')">
                               Please enter a valid URL (starting with http:// or https://).
                             </div>
                             <div class="text-danger small" *ngIf="f['link'].touched && f['link'].hasError('pattern')">

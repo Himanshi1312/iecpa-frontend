@@ -5,18 +5,30 @@
     color: #fff;
     padding-top: 20px;
   }
-  
+
   .sidebar ul {
     list-style: none;
   }
-  
+
   .sidebar ul li {
     padding: 15px 20px;
     cursor: pointer;
   }
-  
+
   .sidebar ul li.active,
   .sidebar ul li:hover {
     background-color: #506CD7;
   }
-  
+
+
+.nav-link.active {
+    background: var(--e-global-color-accent) !important;
+    color: #fff !important;
+}
+
+
+.sidebarsticky {
+  position: sticky !important;
+  top: 100px;
+  z-index: 9;
+}

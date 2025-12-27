@@ -1,0 +1,16 @@
+.card {
+  border-radius: 12px;
+}
+
+.form-label {
+  font-size: 14px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-radius: 6px;
+}
+
+.loading-indicator {
+  font-size: 18px;
+}

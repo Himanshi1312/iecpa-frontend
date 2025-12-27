@@ -1,4 +1,4 @@
-import { NavigationEnd, RouterLink } from '@angular/router';
+import { NavigationEnd, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, HostListener, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { Auth } from '../../../services/auth-services/auth';
