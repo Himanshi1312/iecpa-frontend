@@ -1,40 +1,54 @@
 <div data-elementor-type="wp-page" data-elementor-id="3269" class="elementor elementor-3269">
-   <div class="elementor-element elementor-element-be19cc2 e-flex e-con-boxed e-con e-parent" data-id="be19cc2"
-      data-element_type="container">
-      <div class="e-con-inner">
+   <div class="elementor-element elementor-element-be19cc2 e-flex e-con-boxed e-con e-parent"
+      style="background: #f3f3ff;" data-id="be19cc2" data-element_type="container">
+      <div class="e-con-inner py-5">
          <div class="elementor-element elementor-element-5869846 e-con-full e-flex e-con e-child" data-id="5869846"
             data-element_type="container">
-            <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child" data-id="b413b14"
-               data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-               <div class="elementor-element elementor-element-c853f02 e-con-full e-flex e-con e-child m-auto"
-                  data-id="c853f02" data-element_type="container">
-                  <form [formGroup]="formData" (ngSubmit)="onClickSubmit()" class="form-signin" novalidate>
-                     <h2 class="form-signin-heading form-group col-md-12 mb-4">Sign in</h2>
-                     <div class="form-group col-md-12 mb-4">
-                        <input type="text" id="username" class="form-control" formControlName="userName"
-                           placeholder="Username" maxlength="100" required autofocus />
-                        <div class="text-danger"
-                           *ngIf="formData.get('userName')?.invalid && formData.get('userName')?.touched">
-                           Username is required and must be less than 100 characters.
+            <div class="row justify-content-md-center">
+               <div class="col-md-5">
+                  <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child p-4 rounded-4"
+                     data-id="b413b14" data-element_type="container"
+                     data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+                     <form [formGroup]="formData" (ngSubmit)="onClickSubmit()" class="form-signin w-100" novalidate>
+                        <h2 class="form-signin-heading form-group col-md-12 mb-4">Sign in</h2>
+                        <div class="form-group col-md-12 mb-4">
+                           <input type="text" id="username" class="form-control" formControlName="userName"
+                              placeholder="Username" maxlength="100" required autofocus />
+                           <div class="text-danger"
+                              *ngIf="formData.get('userName')?.invalid && formData.get('userName')?.touched">
+                              Username is required and must be less than 100 characters.
+                           </div>
                         </div>
-                     </div>
-                     <div class="form-group col-md-12 mb-4">
-                        <input type="password" id="inputPassword" class="form-control" formControlName="password"
-                           placeholder="Password" maxlength="100" required />
-                        <div class="text-danger"
-                           *ngIf="formData.get('password')?.invalid && formData.get('password')?.touched">
-                           Password is required and must be less than 100 characters.
+                        <div class="form-group col-md-12 mb-4 position-relative">
+                           <input [type]="showPassword ? 'text' : 'password'" id="inputPassword"
+                              class="form-control pe-5" formControlName="password" placeholder="Password"
+                              maxlength="100" required />
+
+                           <!-- Toggle icon -->
+                           <span class="password-toggle" (click)="togglePassword()"
+                              title="{{ showPassword ? 'Hide password' : 'Show password' }}">
+                              <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                           </span>
+
+                           <div class="text-danger"
+                              *ngIf="formData.get('password')?.invalid && formData.get('password')?.touched">
+                              Password is required and must be less than 100 characters.
+                           </div>
                         </div>
-                     </div>
-                     <div class="form-group col-md-12 mb-4">
-                        <button class="btn btn-lg btn-primary btn-block" type="submit" [disabled]="formData.invalid">
-                           Sign in
-                        </button>
-                     </div>
-                     <div class="form-group col-md-12 mb-4">
-                        <a class="nav-link" routerLink="/forgot-password">Forgot Password</a>
-                     </div>
-                  </form>
+
+                        <div class="form-group col-md-12 text-end mb-4">
+                           <a class="nav-link" routerLink="/forgot-password">Forgot Password?</a>
+                        </div>
+                        <div class="form-group col-md-12">
+                           <div class="page-btn">
+                              <button class="btn btn-lg btn-primary btn-block" type="submit"
+                                 [disabled]="formData.invalid">
+                                 Sign in
+                              </button>
+                           </div>
+                        </div>
+                     </form>
+                  </div>
                </div>
             </div>
          </div>

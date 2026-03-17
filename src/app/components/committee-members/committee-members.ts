@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
 import { environment } from "../../../environments/environment.development";
-import { catchError, map, shareReplay, tap } from "rxjs/operators";
+import { catchError, debounceTime, distinctUntilChanged, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { ActivatedRoute } from "@angular/router";
@@ -49,10 +49,18 @@ export class CommitteeMembers {
     });
 
     this.committeeMembers$ = this.searchState$.pipe(
+      debounceTime(200),
+
+      distinctUntilChanged((prev, curr) => {
+        if (curr.search === "") return false;
+
+        return prev.search === curr.search && prev.page === curr.page;
+      }),
+
       switchMap(({ page, search }) =>
         this.memberServices.getCommitteeMembersData(page, search).pipe(
           tap((res: any) => {
-            console.log("API Response:", res);
+            // console.log("API Response:", res);
             this.totalPages = res.response.last_page;
           }),
           map((res: any) =>
@@ -77,6 +85,8 @@ export class CommitteeMembers {
   }
 
   search(term: string) {
+    console.log("Search input:", term);
     this.searchState$.next({ page: 1, search: term });
   }
+
 }

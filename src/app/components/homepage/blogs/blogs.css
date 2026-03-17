@@ -1,0 +1,8 @@
+.team-member-item:hover .team-body::after {
+    display: none;
+}
+
+
+.team-member-item:hover .team-body .elementor-icon-box-title a{
+    color: var( --e-global-color-primary );
+}

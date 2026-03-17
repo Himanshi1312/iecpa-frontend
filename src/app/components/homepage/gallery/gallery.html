@@ -1,65 +1,72 @@
-<div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent" data-id="fefcfe5"
-  data-element_type="container">
-  <div class="e-con-inner">
-    <div class="elementor-element elementor-element-3921e95 e-con-full e-flex e-con e-child" data-id="3921e95"
-      data-element_type="container">
-      <div
-        class="elementor-element elementor-element-b0884cd section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
-        data-id="b0884cd" data-element_type="widget"
-        data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
-        <div class="elementor-widget-container">
-          <h3 class="elementor-heading-title elementor-size-default">
-            Team Members
-          </h3>
-        </div>
-      </div>
-      <div
-        class="elementor-element elementor-element-d865daa at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-        data-id="d865daa" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-        data-widget_type="heading.default">
-        <div class="elementor-widget-container">
-          <h2 class="elementor-heading-title elementor-size-default">
-            Gallery
-          </h2>
-        </div>
-      </div>
-    </div>
-    <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child" data-id="1fadb02"
-      data-element_type="container">
-      <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child" data-id="1fadb02"
+<section class="gallery py-5">
+  <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent container-xxl px-5"
+    data-id="fefcfe5" data-element_type="container">
+    <div class="e-con-inner py-0 gap-4">
+      <div class="elementor-element elementor-element-3921e95 e-con-full e-flex e-con e-child p-0" data-id="3921e95"
         data-element_type="container">
-        <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child"
-          data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'
-          *ngFor="let gallery of (data | async) ?? []">
-          <div
-            class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-            data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-            data-widget_type="image.default">
-            <div class="elementor-widget-container" data-fancybox="gallery" [attr.data-src]="gallery.image"
-              [attr.data-caption]="">
-              <img [src]="gallery.image" alt="" width="440" height="545" loading="lazy" decoding="async" />
-            </div>
+        <div
+          class="elementor-element elementor-element-b0884cd section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
+          data-id="b0884cd" data-element_type="widget"
+          data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+          <div class="elementor-widget-container">
+            <h3 class="elementor-heading-title elementor-size-default p-0">
+              <img width="24" height="24" src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt="head-icon"
+                class="me-3">
+              Team Members
+            </h3>
           </div>
         </div>
-        <div *ngIf="(data | async)?.length === 0" class="no-results">
-          No images found.
+        <div
+          class="elementor-element elementor-element-d865daa at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+          data-id="d865daa" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+          data-widget_type="heading.default">
+          <div class="elementor-widget-container">
+            <h2 class="elementor-heading-title elementor-size-default">
+              Gallery
+            </h2>
+          </div>
         </div>
       </div>
-      <div *ngIf="(data | async)?.length !== 0"
-        class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
-        data-id="d9583aa" data-element_type="widget"
-        data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
-        data-widget_type="button.default">
-        <div class="elementor-widget-container">
-          <div class="elementor-button-wrapper">
-            <a class="elementor-button elementor-button-link elementor-size-sm" routerLink="/image-gallery">
-              <span class="elementor-button-content-wrapper">
-                <span class="elementor-button-text">View More</span>
-              </span>
-            </a>
+      <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child p-0" data-id="1fadb02"
+        data-element_type="container">
+        <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child p-0" data-id="1fadb02"
+          data-element_type="container">
+          <div
+            class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child gallery-box overflow-hidden"
+            data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'
+            *ngFor="let gallery of (data | async) ?? []">
+            <div
+              class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image overflow-hidden"
+              data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+              data-widget_type="image.default">
+              <div class="elementor-widget-container" data-fancybox="gallery" [attr.data-src]="gallery.image"
+                [attr.data-caption]="">
+                <img [src]="gallery.image" alt="IECPA" width="440" height="545" loading="lazy" decoding="async"
+                  class="img-fluid w-100 h-100" />
+              </div>
+            </div>
+            <div class="overlayer"><i class="fa-solid fa-arrows-up-down-left-right text-white"></i></div>
+          </div>
+          <div *ngIf="(data | async)?.length === 0" class="no-results">
+            No images found.
+          </div>
+        </div>
+        <div *ngIf="(data | async)?.length !== 0"
+          class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
+          data-id="d9583aa" data-element_type="widget"
+          data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
+          data-widget_type="button.default">
+          <div class="elementor-widget-container">
+            <div class="elementor-button-wrapper page-btn">
+              <a class="btn" routerLink="/image-gallery">
+                <span class="elementor-button-content-wrapper">
+                  <span class="elementor-button-text">View All Gallery</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>

@@ -1,8 +1,8 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { HomeServices } from "../../../services/home-services/home-services";
-import { map, shareReplay, tap } from "rxjs/operators";
-import { Observable } from "rxjs";
+import { catchError, map, shareReplay, switchMap, tap } from "rxjs/operators";
+import { Observable, of, pipe } from "rxjs";
 import { environment } from "../../../../environments/environment.development";
 import { CommitteeMembers } from "../committee-members/committee-members";
 import { Assistants } from "../assistants/assistants";
@@ -24,6 +24,11 @@ import { Testimonial } from "../testimonial/testimonial";
 import { NgSelectModule } from "@ng-select/ng-select";
 import { ActivatedRoute } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
+import { Auth } from '../../../services/auth-services/auth';
+import { ChangeDetectorRef } from "@angular/core";
+import { AboutUs } from "../../about-us/about-us";
+import { HttpClient } from "@angular/common/http";
+import { MemberServices } from "../../../services/member-services/member-services";
 
 @Component({
   selector: "app-home",
@@ -51,6 +56,7 @@ import { Meta, Title } from '@angular/platform-browser';
   styleUrls: ["./home.css"],
 })
 export class Home {
+  isLoading: boolean = true;
   homeData$: Observable<any>;
   committee$: Observable<any[]>;
   videos$: Observable<any[]>;
@@ -64,6 +70,7 @@ export class Home {
   publications$: Observable<any[]>;
   posts$: Observable<any[]>;
   centers$: Observable<any[]>;
+  MemberPlans$: Observable<any[]>;
 
   contact = {
     name: "",
@@ -88,8 +95,10 @@ export class Home {
     this.options.push(newOption);
     return newOption;
   };
-
+  data: any = null;
+  authToken: string | null = null;
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+  http: any;
 
   constructor(
     private homeServices: HomeServices,
@@ -97,7 +106,11 @@ export class Home {
     private toastr: ToastrService,
     private route: ActivatedRoute,
     private meta: Meta,
-    private titleService: Title
+    private titleService: Title,
+    private authService: Auth,
+    private cdr: ChangeDetectorRef,
+    private httpClient: HttpClient,
+    private memberServices: MemberServices
   ) {
     this.homeData$ = this.homeServices.getHomeData().pipe(
       tap((data) => {
@@ -105,8 +118,25 @@ export class Home {
         // //this.router.navigate(["/about-us"]);
         // this.toastr.success("Standalone toast loaded!", "Success");
       }),
+      // map((res: any) => {
+      //   const data = res?.response;
+      //   console.log("topheaderDatahomepage", data);
+
+      //   if (data?.image) {
+      //     data.image = `${this.baseUrl}/images/logo/${data.image}`;
+      //   }
+
+      //   return data;
+      // }),
+      // catchError((error) => {
+      //   console.error('Error fetching data:', error);
+      //   return of(null);
+      // }),
       shareReplay(1)
     );
+
+
+
 
     this.route.data.subscribe(({ metaData }) => {
       const data = metaData.response;
@@ -237,6 +267,26 @@ export class Home {
       ),
       tap((data) => console.log("centers:", data))
     );
+    this.MemberPlans$ = this.memberServices.getMembershipPlans().pipe(
+      tap((res: any) => {
+        console.log("Membership Plans API Response:", res);
+      }),
+      map((res: any) => {
+        const item = res.data || null;
+
+        if (!item) return [];
+
+        return [{
+          ...item,
+          image: item.image ? `${this.baseUrl}/storage/${item.image}` : null
+        }];
+      }),
+      catchError((error) => {
+        console.error("Error:", error);
+        return of([]);
+      }),
+      shareReplay(1)
+    );
   }
 
   trackById(index: number, item: any): any {
@@ -263,5 +313,39 @@ export class Home {
         "Validation Error"
       );
     }
+  }
+  ngOnInit() {
+    this.checkToken();
+    // this.MemberPlans$.subscribe();
+    this.router.events
+      .subscribe(() => {
+        this.checkToken();
+      });
+
+  }
+
+
+  checkToken() {
+    if (typeof window === 'undefined') return;
+
+    setTimeout(() => {
+      this.authToken = localStorage.getItem('accessToken') ?? "";
+      this.cdr.markForCheck();
+    });
+  }
+  logout() {
+    this.authService.logout().subscribe({
+      next: () => {
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('isUserLoggedIn');
+        this.authToken = null;
+        this.cdr.detectChanges();
+        this.router.navigate(['/login']);
+      },
+      error: () => {
+        this.authToken = null;
+        this.router.navigate(['/']);
+      }
+    });
   }
 }

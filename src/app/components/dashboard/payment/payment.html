@@ -1,84 +1,115 @@
-<div class="container mt-5" *ngIf="bankDetail$ | async as bankDetail;">
+<div class="container" *ngIf="bankDetail$ | async as bankDetail">
 
-  <h2 class="mb-4">Choose Your Payment Method</h2>
-  <h3>Plan Fee: {{amount}}</h3>
+  <div class="text-start mb-4">
+    <h2 class="fw-bold">Choose Your Payment Method</h2>
+    <h5 class="text-muted">Plan Fee: <span class="text-primary fw-semibold">{{ amount }}</span></h5>
+  </div>
 
-<ng-container *ngIf="!isMembershipValid; else membershipInvalid">
-  <div class="card mb-4 shadow-sm">
-    <div class="card-header bg-primary text-white">
-      <h5 class="mb-0">1. Pay via PayPal</h5>
+  <!-- Tabs Navigation -->
+  <ul class="nav nav-tabs mb-4" id="paymentTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active fw-semibold" id="online-tab" data-bs-toggle="tab" data-bs-target="#online"
+        type="button" role="tab">
+        💳 Online Payment
+      </button>
+    </li>
+
+    <li class="nav-item" role="presentation">
+      <button class="nav-link fw-semibold" id="offline-tab" data-bs-toggle="tab" data-bs-target="#offline" type="button"
+        role="tab">
+        🏦 Offline Payment
+      </button>
+    </li>
+  </ul>
+
+  <!-- Tabs Content -->
+  <div class="tab-content" id="paymentTabsContent">
+
+    <!-- ONLINE TAB -->
+    <div class="tab-pane fade show active" id="online" role="tabpanel">
+
+      <ng-container *ngIf="!isMembershipValid; else membershipBlock">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card shadow-sm rounded-4 border-0 mb-4">
+              <div class="card-header text-white rounded-top-4">
+                <h5 class="mb-0">Pay via PayPal</h5>
+              </div>
+              <div class="card-body p-4">
+
+                <div class="payment-container text-center">
+                  <div *ngIf="isViewReady">
+                    <p>Click below to proceed to secure online payment.</p>
+                    <div #paypalContainer id="paypal-button-container"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Membership Valid -->
+      <ng-template #membershipBlock>
+        <div class="card shadow rounded-4 border-0 mb-4">
+          <div class="card-header bg-success text-white rounded-top-4">
+            <h5 class="mb-0">Membership Details</h5>
+          </div>
+          <div class="card-body p-4">
+
+            <div class="alert alert-light border">
+              <p class="fw-semibold">
+                {{ membershipStatus ? 'Status: ' + membershipStatus : 'Status: Not Available' }}
+              </p>
+
+              <p>
+                {{ validityPeriod ? 'Validity: ' + validityPeriod.from + ' → ' + validityPeriod.to : 'Validity: Not Available' }}
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </ng-template>
+
     </div>
-    <div class="card-body">
-      <p class="mb-3">Click the button below to proceed to the secure PayPal payment gateway.</p>
-      <div class="payment-container">
-        <div *ngIf="isViewReady">
-          <div #paypalContainer id="paypal-button-container"></div>
+    <div class="tab-pane fade" id="offline" role="tabpanel">
+
+      <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-header bg-dark text-white rounded-top-4">
+          <h5 class="mb-0">Manual Bank Transfer</h5>
+        </div>
+
+        <div class="card-body p-4">
+
+          <p class="mb-3">Transfer payment to the bank details below:</p>
+
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item py-2"><strong>Bank Name:</strong> {{ bankDetail.bank_name }}</li>
+            <li class="list-group-item py-2"><strong>Branch:</strong> {{ bankDetail.bank_branch }}</li>
+            <li class="list-group-item py-2"><strong>Account Holder:</strong> {{ bankDetail.beneficiary_name }}</li>
+            <li class="list-group-item py-2"><strong>Account No:</strong> {{ bankDetail.account_no }}</li>
+            <li class="list-group-item py-2"><strong>Type:</strong> {{ bankDetail.account_type }}</li>
+            <li class="list-group-item py-2"><strong>IFSC:</strong> {{ bankDetail.ifsc_code }}</li>
+            <li class="list-group-item py-2" *ngIf="bankDetail.gst_no"><strong>GST No:</strong> {{ bankDetail.gst_no }}
+            </li>
+            <li class="list-group-item py-2" *ngIf="bankDetail.pan_no"><strong>PAN No:</strong> {{ bankDetail.pan_no }}
+            </li>
+            <li class="list-group-item py-2"><strong>Address:</strong> {{ bankDetail.address }}</li>
+            <li class="list-group-item py-2"><strong>Contact:</strong> {{ bankDetail.telephone_no }}</li>
+          </ul>
+
+          <div class="text-center mt-4 page-btn">
+            <button class="btn">
+              Upload Payment Receipt
+            </button>
+          </div>
+
         </div>
       </div>
-    </div>
-  </div>
-</ng-container>
-<ng-template #membershipInvalid>
-<div class="card mb-4 shadow-sm">
-  <div class="card-header bg-primary text-white">
-    <h5 class="mb-0">Membership Details</h5>
-  </div>
-  <div class="card-body">
-    <p class="mb-3">Here are your membership details:</p>
-    <div class="payment-container">
-      <div *ngIf="isViewReady">
-        <div>
-          {{ membershipStatus ? 'Membership Status: ' + membershipStatus : 'Membership Status: Not Available' }}
-        </div>
-        <div>
-          {{ validityPeriod ? 'Validity Period: ' + validityPeriod.from + ' to ' + validityPeriod.to : 'Validity Period: Not Available' }}
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-</ng-template>
 
-  <div class="card shadow-sm">
-    <div class="card-header bg-secondary text-white">
-      <h5 class="mb-0">2. Offline / Manual Bank Payment</h5>
     </div>
-    <div class="card-body">
 
-      <p class="mb-3">Transfer the payment to the following bank account:</p>
-
-      <ul class="list-group list-group-flush mb-4">
-        <li class="list-group-item">
-          <strong>Bank Name:</strong> {{ bankDetail.bank_name }}
-        </li>
-        <li class="list-group-item">
-          <strong>Bank Name:</strong> {{ bankDetail.bank_branch }}
-        </li>
-        <li class="list-group-item">
-          <strong>Account Holder:</strong> {{ bankDetail.beneficiary_name }}
-        </li>
-        <li class="list-group-item">
-          <strong>Account Number:</strong> {{ bankDetail.account_no }}
-        </li>
-        <li class="list-group-item">
-          <strong>Account Type:</strong> {{ bankDetail.account_type }}
-        </li>
-        <li class="list-group-item">
-          <strong>IFSC Code:</strong> {{ bankDetail.ifsc_code }}
-        </li>
-        <li class="list-group-item" *ngIf="bankDetail.gst_no">
-          <strong>GST No:</strong> {{ bankDetail.gst_no }}
-        </li>
-        <li class="list-group-item" *ngIf="bankDetail.pan_no">
-          <strong>PAN No:</strong> {{ bankDetail.pan_no }}
-        </li>
-        <li class="list-group-item">
-          <strong>Registered Address:</strong> {{ bankDetail.address }}
-        </li>
-        <li class="list-group-item">
-          <strong>Contact:</strong> {{ bankDetail.telephone_no }}
-        </li>
-      </ul>
-    </div>
   </div>
+
 </div>

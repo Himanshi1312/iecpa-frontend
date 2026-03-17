@@ -21,34 +21,49 @@ export class Auth {
     }
   }
 
-  register(formData: any): Observable<boolean> {
+  register(formData: any): Observable<any> {
     return this.http
       .post<any>(`${this.baseUrl}/api/store-member`, formData)
       .pipe(
         map((response) => {
-          console.log("Response from register API: ", response);
-          const isLoggedIn = !!response.token;
-          localStorage.setItem("isUserLoggedIn", isLoggedIn ? "true" : "false");
-          localStorage.setItem("accessToken", response.token);
-          localStorage.setItem("userId", response.id);
-          this.isUserLoggedInSubject.next(isLoggedIn);
-          return isLoggedIn;
+          console.log("REGISTER RESPONSE:", response);
+
+          const token = response?.token ?? "";
+          const userId = response?.response?.id ?? null;
+
+          if (token) {
+            localStorage.setItem("accessToken", token);
+            localStorage.setItem("isUserLoggedIn", "true");
+          }
+
+          if (userId) {
+            localStorage.setItem("userId", String(userId));
+          } else {
+            console.error("No userId found in response!");
+          }
+          this.isUserLoggedInSubject.next(!!token);
+          return response;
         }),
-        tap((val) => console.log("Is User Authentication successful: " + val)),
-        delay(1000)
+        catchError((error) => {
+          console.error("Register API failed:", error);
+          return of({ success: false, error });
+        })
       );
   }
+
+
 
   login(userName: string, password: string): Observable<boolean> {
     return this.http
       .post<any>(`${this.baseUrl}/api/login`, {
         email: userName,
         password: password,
-        role: "healer",
       })
       .pipe(
         map((response) => {
-          const isLoggedIn = !!response.token;
+          // const isLoggedIn = !!response;
+          const isLoggedIn = response;
+          console.log("LOGIN RESPONSE111111111:", response);
           localStorage.setItem("isUserLoggedIn", isLoggedIn ? "true" : "false");
           localStorage.setItem("accessToken", response.token);
           localStorage.setItem("userId", response.id);
@@ -73,6 +88,7 @@ export class Auth {
       tap(() => {
         localStorage.removeItem("accessToken");
         localStorage.removeItem("isUserLoggedIn");
+        localStorage.removeItem("userId");
         this.isUserLoggedInSubject.next(false);
       }),
       map(() => true),

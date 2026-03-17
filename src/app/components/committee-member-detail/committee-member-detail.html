@@ -1,23 +1,41 @@
-<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835" *ngIf="committeeMemberDetail$ | async as committeeMember;">>
+<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
+    *ngIf="committeeMemberDetail$ | async as committeeMember;">
     <div class="elementor-element elementor-element-4a8f54b e-flex e-con-boxed e-con e-parent" data-id="4a8f54b"
         data-element_type="container">
         <div class="e-con-inner">
-            <div class="elementor-element elementor-element-66c134b bg-section e-flex e-con-boxed e-con e-child"
+            <div class="elementor-element elementor-element-66c134b bg-section page-header e-flex e-con-boxed e-con e-child"
                 data-id="66c134b" data-element_type="container"
                 data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-                <div class="e-con-inner">
-                    <div class="elementor-element elementor-element-e791399 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                        data-id="e791399" data-element_type="widget"
-                        data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                        data-widget_type="heading.default">
-                        <div class="elementor-widget-container">
-                            <h1 class="elementor-heading-title elementor-size-default">{{committeeMember.name}}</h1>
+                <div class="e-con-inner py-0">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="elementor-element elementor-element-e791399 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                data-id="e791399" data-element_type="widget"
+                                data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                                data-widget_type="heading.default">
+                                <div class="elementor-widget-container">
+                                    <h1 class="elementor-heading-title elementor-size-default fs-1 mb-1">
+                                        {{committeeMember.name}}
+                                    </h1>
+                                    <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                        data-id="ca7d37e" data-element_type="widget"
+                                        data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+                                        <div class="elementor-widget-container">
+                                            <p
+                                                class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                                <!-- {{committeeMember.specialization}} -->
+                                                Cardiologist
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="elementor-element elementor-element-4ffb559  elementor-widget elementor-widget-elementskit-breadcrumb"
+                                data-id="4ffb559" data-element_type="widget"
+                                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                                data-widget_type="elementskit-breadcrumb.default">
+                            </div>
                         </div>
-                    </div>
-                    <div class="elementor-element elementor-element-4ffb559  elementor-widget elementor-widget-elementskit-breadcrumb"
-                        data-id="4ffb559" data-element_type="widget"
-                        data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                        data-widget_type="elementskit-breadcrumb.default">
                     </div>
                 </div>
             </div>
@@ -25,101 +43,72 @@
     </div>
     <div class="elementor-element elementor-element-7185b2e e-flex e-con-boxed e-con e-parent" data-id="7185b2e"
         data-element_type="container">
-        <div class="e-con-inner">
-            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child"
+        <div class="e-con-inner py-5 row">
+            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child col-md-12"
                 data-id="a1e7451" data-element_type="container">
-                <div class="elementor-element elementor-element-a4f5a1c e-con-full sticky-column e-flex  e-con e-child"
-                    data-id="a4f5a1c" data-element_type="container"
+                <div class="row" data-id="a4f5a1c" data-element_type="container"
                     data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;}">
-                    <div class="elementor-element elementor-element-fc70a2a e-con-full e-flex e-con e-child"
+                    <div class="elementor-element elementor-element-fc70a2a e-con-full e-flex e-con e-child col-md-3 pe-0"
                         data-id="fc70a2a" data-element_type="container">
                         <div class="elementor-element elementor-element-8970d6f image-anime doctor-sidebar-image at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
                             data-id="8970d6f" data-element_type="widget"
                             data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
                             data-widget_type="image.default">
-                            <div class="elementor-widget-container">
+                            <div
+                                class="elementor-widget-container elementor-widget-container rounded-5 rounded-end-0 rounded-bottom-0">
                                 <img fetchpriority="high" decoding="async" width="440" height="545"
-                                    [src]="committeeMember.image"
-                                    class="attachment-full size-full wp-image-1695" alt="">
+                                    [src]="committeeMember.image" class="attachment-full size-full wp-image-1695"
+                                    alt="">
                             </div>
                         </div>
                     </div>
-                    <div class="elementor-element elementor-element-747a9e2 e-con-full e-flex e-con e-child"
-                        data-id="747a9e2" data-element_type="container"
-                        data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-                        <div class="elementor-element elementor-element-42f691b team-sidebar-body elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
-                            data-id="42f691b" data-element_type="widget"
-                            data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                            data-widget_type="icon-list.default">
-                            <div class="elementor-widget-container">
-                                <ul class="elementor-icon-list-items">
-                                    <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Name:</span><span> {{committeeMember.name}}</span>
-                                        </span>
-                                    </li>
-                                    <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Position:
-                                        </span> {{committeeMember.specialization}}</span>
-                                    </li>
-                                    <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Phone:</span> {{committeeMember.mobile}}</span>
-                                    </li>
-                                    <li class="elementor-icon-list-item">
-                                        <span
-                                            class="elementor-icon-list-text"><span>E-mail:</span>{{committeeMember.email}}</span>
-                                    </li>
-                                    <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Experience:</span> 16
-                                            years</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="elementor-element elementor-element-d41f3cb e-con-full e-flex e-con e-child"
-                        data-id="d41f3cb" data-element_type="container"
-                        data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-                        <div class="elementor-element elementor-element-7f20297 at-heading-animation at-animation-heading-none elementor-widget elementor-widget-heading"
-                            data-id="7f20297" data-element_type="widget"
-                            data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                            data-widget_type="heading.default">
-                            <div class="elementor-widget-container">
-                                <h2 class="elementor-heading-title elementor-size-default">Follow Us:</h2>
-                            </div>
-                        </div>
-                        <div class="elementor-element elementor-element-1be55d6 doctor-sidebar-footer elementor-widget elementor-widget-elementskit-social-media"
-                            data-id="1be55d6" data-element_type="widget"
-                            data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                            data-widget_type="elementskit-social-media.default">
-                            <div class="elementor-widget-container">
-                                <div class="ekit-wid-con">
-                                    <ul class="ekit_social_media">
-                                        <li class="elementor-repeater-item-107df86">
-                                            <a href="#" aria-label="Facebook" class="twitter">
-
-                                                <i aria-hidden="true" class="fab fa-x-twitter"></i>
-                                            </a>
+                    <div class="col-md-9 ps-0">
+                        <div class="elementor-element elementor-element-747a9e2 e-con-full e-flex e-con e-child h-100 rounded-5 elementor-element elementor-element-747a9e2 e-con-full e-flex e-con e-child h-100 rounded-5 rounded-bottom-0 rounded-start-0"
+                            data-id="747a9e2" data-element_type="container"
+                            data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+                            <div class="elementor-element elementor-element-42f691b team-sidebar-body elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
+                                data-id="42f691b" data-element_type="widget"
+                                data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+                                data-widget_type="icon-list.default">
+                                <div class="elementor-widget-container">
+                                    <ul class="elementor-icon-list-items">
+                                        <li class="elementor-icon-list-item">
+                                            <span class="elementor-icon-list-text"><span>Name:</span><span>
+                                                    {{committeeMember.name}}</span>
+                                            </span>
                                         </li>
-                                        <li class="elementor-repeater-item-47aef19">
-                                            <a href="#" aria-label="linkedin" class="in">
-
-                                                <i aria-hidden="true" class="fab fa-linkedin-in"></i>
-                                            </a>
+                                        <li class="elementor-icon-list-item">
+                                            <span class="elementor-icon-list-text">
+                                                <span>Position:</span> {{committeeMember.user_type | lowercase | titlecase }} ( {{committeeMember.is_commitee == 1 ? 'Committee member' : ''}} )</span>
                                         </li>
-                                        <li class="elementor-repeater-item-4d4df05">
-                                            <a href="#" aria-label="Pinterest" class="pinterest">
-
-                                                <i aria-hidden="true" class="icon icon-pinterest"></i>
-                                            </a>
+                                        <li class="elementor-icon-list-item">
+                                            <span class="elementor-icon-list-text"><span>Phone:</span>
+                                                {{committeeMember.mobile}}</span>
+                                        </li>
+                                        <li class="elementor-icon-list-item">
+                                            <span
+                                                class="elementor-icon-list-text"><span>E-mail:</span>{{committeeMember.email}}</span>
+                                        </li>
+                                        <li class="elementor-icon-list-item">
+                                            <span class="elementor-icon-list-text"><span>Gender:</span> {{committeeMember.gender}}</span>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <div class="col-md-12">
+                        <div class="elementor-element elementor-element-d41f3cb e-con-full e-flex e-con e-child justify-content-center "
+                            data-id="d41f3cb" data-element_type="container"
+                            data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+
+                        </div>
+                    </div>
+
                 </div>
             </div>
-            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child"
+            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child col-md-12"
                 data-id="eea782d" data-element_type="container">
                 <div class="elementor-element elementor-element-8a26a32 e-con-full e-flex e-con e-child"
                     data-id="8a26a32" data-element_type="container">
@@ -128,7 +117,8 @@
                         data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
                         data-widget_type="heading.default">
                         <div class="elementor-widget-container">
-                            <h2 class="elementor-heading-title elementor-size-default">Personal biography</h2>
+                            <h2 class="elementor-heading-title elementor-size-default fs-2 fw-bold">Personal biography
+                            </h2>
                         </div>
                     </div>
                     <div class="elementor-element elementor-element-0875b17  elementor-widget elementor-widget-text-editor"
@@ -136,15 +126,7 @@
                         data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
                         data-widget_type="text-editor.default">
                         <div class="elementor-widget-container">
-                            <p>Dr. Esther Howard is a highly experienced Psychologist with over 12 years of
-                                expertise in diagnosing and treating a wide range of eye conditions. She specializes
-                                in advanced procedures like cataract surgery, LASIK, and the management of glaucoma
-                                and retinal disorders. With a deep commitment to patient care, Dr. Carter ensures
-                                personalized treatment plans tailored to each individual&#8217;s needs. Her focus on
-                                cutting-edge techniques and compassionate care has made her a trusted name in the
-                                field of ophthalmology. Whether conducting routine eye exams or performing intricate
-                                surgeries, Dr. Carter strives to enhance vision and improve the quality of life for
-                                her patients.</p>
+                            <p>{{committeeMember.brief_profile}}</p>
                         </div>
                     </div>
                 </div>

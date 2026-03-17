@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
 import { environment } from "../../../environments/environment.development";
-import { catchError, map, shareReplay, tap, switchMap } from "rxjs/operators";
+import { catchError, map, shareReplay, tap, switchMap, debounceTime, distinctUntilChanged } from "rxjs/operators";
 import { Observable, of, BehaviorSubject } from "rxjs";
 import { RouterLink } from "@angular/router";
 
@@ -27,10 +27,12 @@ export class AssistantsListing {
 
   constructor(private memberServices: MemberServices) {
     this.assistants$ = this.searchState$.pipe(
+      debounceTime(200),
+      distinctUntilChanged((prev, curr) => prev.search === curr.search),
       switchMap(({ page, search }) =>
         this.memberServices.getAssistentsData(page, search).pipe(
           tap((res: any) => {
-            console.log("API Response:", res);
+            // console.log("API Response:", res);
             this.totalPages = res.response.last_page;
           }),
           map((res: any) =>
@@ -55,6 +57,6 @@ export class AssistantsListing {
   }
 
   search(term: string) {
-    this.searchState$.next({ page: 1, search: term }); // Reset to page 1 on new search
+    this.searchState$.next({ page: 1, search: term });
   }
 }

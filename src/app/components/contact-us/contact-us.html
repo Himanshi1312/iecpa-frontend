@@ -1,134 +1,182 @@
-<div data-elementor-type="wp-page" data-elementor-id="3269" class="elementor elementor-3269">
-    <div class="elementor-element elementor-element-be19cc2 e-flex e-con-boxed e-con e-parent" data-id="be19cc2"
+<section class="get-in-touch contact-us" style="background: linear-gradient(180deg,rgba(255, 255, 255, 1) 0%, rgba(239, 239, 239, 1) 100%);">
+  <div class="container-fluid px-5">
+    <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent" data-id="fefcfe5"
       data-element_type="container">
-      <div class="e-con-inner">
-        <div class="elementor-element elementor-element-5869846 e-con-full e-flex e-con e-child" data-id="5869846"
+      <div class="e-con-inner pt-0">
+        <div class="elementor-element elementor-element-3921e95 e-con-full e-flex e-con e-child" data-id="3921e95"
           data-element_type="container">
-          <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child" data-id="b413b14"
-            data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-            <div class="elementor-element elementor-element-c853f02 e-con-full e-flex e-con e-child" data-id="c853f02"
-              data-element_type="container">
-              <div
-                class="elementor-element elementor-element-15c6757 section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
-                data-id="15c6757" data-element_type="widget"
-                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                data-widget_type="heading.default">
-                <div class="elementor-widget-container">
-                  <h3 class="elementor-heading-title elementor-size-default">Contact Us</h3>
-                </div>
-              </div>
-              <div
-                class="elementor-element elementor-element-c320da3 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                data-id="c320da3" data-element_type="widget"
-                data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
-                <div class="elementor-widget-container">
-                  <h2 class="elementor-heading-title elementor-size-default">Reach out for questions
-                  </h2>
-                </div>
-              </div>
-              <div class="elementor-element elementor-element-9e95b89  elementor-widget elementor-widget-text-editor"
-                data-id="9e95b89" data-element_type="widget"
-                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:100,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                data-widget_type="text-editor.default">
-                <div class="elementor-widget-container">
-                  <p>We take the time to understand your individual needs and goals, creating
-                    customized treatment plans to help you achieve optimal oral health.</p>
-                </div>
-              </div>
-              <div
-                class="elementor-element elementor-element-74ec625  elementor-widget elementor-widget-elementskit-contact-form7"
-                data-id="74ec625" data-element_type="widget"
-                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:200,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                data-widget_type="elementskit-contact-form7.default">
-                <div class="elementor-widget-container">
-                  <div class="ekit-wid-con">
-                    <div class="ekit-form">
-                      <div class="wpcf7 no-js" id="wpcf7-f3274-p3269-o1" lang="en-US" dir="ltr" data-wpcf7-id="3274">
-                        <div class="screen-reader-response">
-                          <p role="status" aria-live="polite" aria-atomic="true"></p>
-                          <ul></ul>
-                        </div>
-                        <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)" novalidate>
-                          <div class="row">
-                            <!-- Name Field -->
-                            <div class="form-group col-md-12 mb-4">
-                              <input
-                                type="text"
-                                name="name"
-                                [(ngModel)]="contact.name"
-                                class="form-control"
-                                placeholder="Enter Your Name"
-                                required
-                                maxlength="400"
-                                #name="ngModel"
-                              />
-                              <div class="text-danger" *ngIf="name.invalid && name.touched">
-                                Name is required and must be less than 400 characters.
-                              </div>
-                            </div>
-                        
-                            <!-- Email Field -->
-                            <div class="form-group col-md-6 mb-4">
-                              <input
-                                type="email"
-                                name="email"
-                                [(ngModel)]="contact.email"
-                                class="form-control"
-                                placeholder="Enter Your Email"
-                                required
-                                maxlength="400"
-                                email
-                                #email="ngModel"
-                              />
-                              <div class="text-danger" *ngIf="email.invalid && email.touched">
-                                Enter a valid email address.
-                              </div>
-                            </div>
-                        
-                            <!-- Phone Field -->
-                            <div class="form-group col-md-6 mb-4">
-                              <input
-                                type="text"
-                                name="phone"
-                                [(ngModel)]="contact.mobile"
-                                class="form-control"
-                                placeholder="Enter Your Number"
-                                required
-                                maxlength="20"
-                                pattern="^[0-9+\- ]*$"
-                                #phone="ngModel"
-                              />
-                              <div class="text-danger" *ngIf="phone.invalid && phone.touched">
-                                Phone is required and must be a valid number.
-                              </div>
-                            </div>
-                        
-                            <!-- Message Field -->
-                            <div class="form-group col-md-12 mb-4">
-                              <textarea
-                                name="msg"
-                                [(ngModel)]="contact.message"
-                                class="form-control"
-                                rows="5"
-                                maxlength="2000"
-                                placeholder="Write Message.."
-                                required
-                                #msg="ngModel"
-                              ></textarea>
-                              <div class="text-danger" *ngIf="msg.invalid && msg.touched">
-                                Message is required (max 2000 characters).
-                              </div>
-                            </div>
-                        
-                            <!-- Submit Button -->
-                            <div class="col-md-12 form-btn">
-                              <button type="submit" class="btn btn-primary" [disabled]="contactForm.invalid">
-                                Submit Now
-                              </button>
-                            </div>
-                          </div>
-                        </form>                          
+          <div
+            class="elementor-element elementor-element-b0884cd section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
+            data-id="b0884cd" data-element_type="widget"
+            data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+            <div class="elementor-widget-container">
+              <h3 class="elementor-heading-title elementor-size-default"><img width="24" height="24"
+                  src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt="" class="me-3">Need some help?</h3>
+            </div>
+          </div>
+          <div
+            class="elementor-element elementor-element-d865daa at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+            data-id="d865daa" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+            data-widget_type="heading.default">
+            <div class="elementor-widget-container">
+              <h2 class="elementor-heading-title elementor-size-default">
+                Send us your query, we’ll Reply soon
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-8">
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade show active" id="vijayawada">
+            <div class="row gy-3">
+              <div class="col-12 mb-4">
+                <div class="contact-info">
+                  <ul>
+                    <li>
+                      <div class="row justify-content-md-end justify-content-start">
+                        <div class="col-3"> <i aria-hidden="true"
+                            class="icon icon-user elementskit-submenu-indicator"></i> </div>
+                        <div class="col-9 ms-md-5"> <span> Call Now</span> <a href="tel:+27(0)315630419">+27 (0) 31 563
+                            0419</a> </div>
                       </div>
+                    </li>
+                    <li>
+                      <div class="row justify-content-md-end justify-content-start">
+                        <div class="col-3"> <i class="icon icon-email elementskit-submenu-indicator"></i> </div>
+                        <div class="col-9 ms-md-5"> <span> Email</span> <a href="mailto:rachamfetalmedicine@gmail.com">
+                            admin@internationalecpassociation.com
+                          </a> </div>
+                      </div>
+                    </li>
+                    <li>
+                      <div class="row justify-content-md-end justify-content-start">
+                        <div class="col-3"> <i class="icon icon-map elementskit-submenu-indicator"></i> </div>
+                        <div class="col-9 ms-md-5"> <span> Address Here</span> <a
+                            href="https://maps.app.goo.gl/zynVUCbCSp67twNH9">
+                            15 Gleneagles Drive Broadway,<br> Durban North
+                          </a>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="clinic-img"> <img src="/assets/wp-content/uploads/2025/01/iecpaImage.webp"
+                    alt="IECPA Image">
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="map">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3462.704146259928!2d31.038233712315566!3d-29.78619519287158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ef707826d297097%3A0xd0bcdc5d4f71a47!2sSouth%20African%20External%20Counterpulsation%20Dr%20Mohanlall%20%26%20Partners!5e0!3m2!1sen!2sin!4v1762769706769!5m2!1sen!2sin"
+                    width="600" height="450" style="border:0;" allowfullscreen="" title="map"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-form">
+          <h4 class="mb-3">Book An Appointment</h4>
+          <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)" novalidate>
+            <div class="row">
+              <div class="form-group col-md-12 mb-4">
+                <input type="text" name="name" [(ngModel)]="contact.name" class="form-control"
+                  placeholder="Enter Your Name" required maxlength="400" #name="ngModel" />
+                <div class="text-danger" *ngIf="name.invalid && name.touched">
+                  Name is required and must be less than 400 characters.
+                </div>
+              </div>
+              <div class="form-group col-md-12 mb-4">
+                <input type="email" name="email" [(ngModel)]="contact.email" class="form-control"
+                  placeholder="Enter Your Email" required maxlength="400" email #email="ngModel" />
+                <div class="text-danger" *ngIf="email.invalid && email.touched">
+                  Enter a valid email address.
+                </div>
+              </div>
+              <div class="form-group col-md-12 mb-4">
+                <input type="text" name="phone" [(ngModel)]="contact.mobile" class="form-control"
+                  placeholder="Enter Your Number" required maxlength="20" pattern="^[0-9+\- ]*$" #phone="ngModel" />
+                <div class="text-danger" *ngIf="phone.invalid && phone.touched">
+                  Phone is required and must be a valid number.
+                </div>
+              </div>
+              <div class="form-group col-md-12 mb-4">
+                <textarea name="msg" [(ngModel)]="contact.message" class="form-control" rows="5" maxlength="2000"
+                  placeholder="Write Message.." required #msg="ngModel"></textarea>
+                <div class="text-danger" *ngIf="msg.invalid && msg.touched">
+                  Message is required (max 2000 characters).
+                </div>
+              </div>
+              <div class="col-md-12 form-btn page-btn">
+                <button type="submit" class="btn w-100" [disabled]="contactForm.invalid">
+                  Submit Now
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- <div data-elementor-type="wp-page" data-elementor-id="3269" class="elementor elementor-3269">
+  <div class="elementor-element elementor-element-be19cc2 e-flex e-con-boxed e-con e-parent" data-id="be19cc2"
+    data-element_type="container">
+    <div class="e-con-inner">
+      <div class="elementor-element elementor-element-5869846 e-con-full e-flex e-con e-child" data-id="5869846"
+        data-element_type="container">
+        <div class="elementor-element elementor-element-b413b14 e-con-full e-flex e-con e-child" data-id="b413b14"
+          data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+          <div class="elementor-element elementor-element-c853f02 e-con-full e-flex e-con e-child" data-id="c853f02"
+            data-element_type="container">
+            <div
+              class="elementor-element elementor-element-15c6757 section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
+              data-id="15c6757" data-element_type="widget"
+              data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+              data-widget_type="heading.default">
+              <div class="elementor-widget-container">
+                <h3 class="elementor-heading-title elementor-size-default">Contact Us</h3>
+              </div>
+            </div>
+            <div
+              class="elementor-element elementor-element-c320da3 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+              data-id="c320da3" data-element_type="widget"
+              data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
+              <div class="elementor-widget-container">
+                <h2 class="elementor-heading-title elementor-size-default">Reach out for questions
+                </h2>
+              </div>
+            </div>
+            <div class="elementor-element elementor-element-9e95b89  elementor-widget elementor-widget-text-editor"
+              data-id="9e95b89" data-element_type="widget"
+              data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:100,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+              data-widget_type="text-editor.default">
+              <div class="elementor-widget-container">
+                <p>We take the time to understand your individual needs and goals, creating
+                  customized treatment plans to help you achieve optimal oral health.</p>
+              </div>
+            </div>
+            <div
+              class="elementor-element elementor-element-74ec625  elementor-widget elementor-widget-elementskit-contact-form7"
+              data-id="74ec625" data-element_type="widget"
+              data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:200,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
+              data-widget_type="elementskit-contact-form7.default">
+              <div class="elementor-widget-container">
+                <div class="ekit-wid-con">
+                  <div class="ekit-form">
+                    <div class="wpcf7 no-js" id="wpcf7-f3274-p3269-o1" lang="en-US" dir="ltr" data-wpcf7-id="3274">
+                      <div class="screen-reader-response">
+                        <p role="status" aria-live="polite" aria-atomic="true"></p>
+                        <ul></ul>
+                      </div>
+
                     </div>
                   </div>
                 </div>
@@ -139,3 +187,4 @@
       </div>
     </div>
   </div>
+</div> -->

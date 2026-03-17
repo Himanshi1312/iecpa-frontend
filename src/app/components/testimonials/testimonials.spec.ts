@@ -21,3 +21,4 @@ describe('Testimonials', () => {
     expect(component).toBeTruthy();
   });
 });
+console.log("testimonials", Testimonials);

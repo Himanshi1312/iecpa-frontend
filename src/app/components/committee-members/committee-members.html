@@ -4,95 +4,39 @@
         <div class="elementor-element elementor-element-77aa087 e-flex e-con-boxed e-con e-parent" data-id="77aa087"
             data-element_type="container">
             <div class="e-con-inner">
-                <div class="elementor-element elementor-element-f23f453 bg-section e-flex e-con-boxed e-con e-child"
+                <div class="elementor-element elementor-element-f23f453 bg-section page-header e-flex e-con-boxed e-con e-child"
                     data-id="f23f453" data-element_type="container" data-settings='{"background_background":"classic"}'>
-                    <div class="e-con-inner">
-                        <div class="elementor-element elementor-element-1065bd2 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                            data-id="1065bd2" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                            data-widget_type="heading.default">
-                            <div class="elementor-widget-container">
-                                <h1 class="elementor-heading-title elementor-size-default">
-                                    Our Team
-                                </h1>
-                                <div
-                                    class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
-                                    <div class="search-bar">
-                                        <input #searchInput type="text" placeholder="What are you looking for?"
-                                            (keydown.enter)="search(searchInput.value)" />
-                                        <button (click)="search(searchInput.value)">Search</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="elementor-element elementor-element-18875fa e-flex e-con-boxed e-con e-parent" data-id="18875fa"
-            data-element_type="container">
-            <div class="e-con-inner">
-                <div *ngFor="let member of (committeeMembers$ | async) ?? []"
-                    class="elementor-element elementor-element-7df6a39 e-con-full e-flex e-con e-child"
-                    data-id="7df6a39" data-element_type="container">
-                    <div class="elementor-element elementor-element-c8e8915 e-con-full team-member-item e-flex e-con e-child"
-                        data-id="c8e8915" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
-                        <div class="elementor-element elementor-element-addcfc3 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                            data-id="addcfc3" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                            data-widget_type="image.default">
-                            <a [routerLink]="['/committee-member-detail']" [queryParams]="{ id: member.id }">
-                            <div class="elementor-widget-container">
-                                <img fetchpriority="high" decoding="async" width="440" height="545" [src]="member.image"
-                                    class="attachment-full size-full wp-image-1695" alt="" />
-                            </div>
-                        </a>
-                        </div>
-                        <div class="elementor-element elementor-element-2342888 e-con-full team-body e-flex e-con e-child"
-                            data-id="2342888" data-element_type="container"
-                            data-settings='{"background_background":"classic"}'>
-                            <div class="elementor-element elementor-element-20f81f5 elementor-shape-rounded elementor-grid-0 e-grid-align-center elementor-widget elementor-widget-social-icons"
-                                data-id="20f81f5" data-element_type="widget"
-                                data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="social-icons.default">
-                                <div class="elementor-widget-container">
-                                    <div class="elementor-social-icons-wrapper elementor-grid">
-                                        <span class="elementor-grid-item">
-                                            <a class="elementor-icon elementor-social-icon elementor-social-icon-instagram elementor-repeater-item-986cd4e"
-                                                href="#" target="_blank">
-                                                <span class="elementor-screen-only">Instagram</span>
-                                                <i class="fab fa-instagram"></i>
-                                            </a>
-                                        </span>
-                                        <span class="elementor-grid-item">
-                                            <a class="elementor-icon elementor-social-icon elementor-social-icon-icon-facebook elementor-repeater-item-06d131e"
-                                                href="#" target="_blank">
-                                                <span class="elementor-screen-only">Icon-facebook</span>
-                                                <i class="icon icon-facebook"></i>
-                                            </a>
-                                        </span>
-                                        <span class="elementor-grid-item">
-                                            <a class="elementor-icon elementor-social-icon elementor-social-icon-icon-dribbble-2 elementor-repeater-item-ffe588c"
-                                                href="#" target="_blank">
-                                                <span class="elementor-screen-only">Icon-dribbble-2</span>
-                                                <i class="icon icon-dribbble-2"></i>
-                                            </a>
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="elementor-element elementor-element-a35c6f4 elementor-widget elementor-widget-icon-box"
-                                data-id="a35c6f4" data-element_type="widget"
-                                data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
-                                <div class="elementor-widget-container">
-                                    <div class="elementor-icon-box-wrapper">
-                                        <div class="elementor-icon-box-content">
-                                            <h3 class="elementor-icon-box-title">
-                                                <a [routerLink]="['/committee-member-detail']" [queryParams]="{ id: member.id }">
-                                                    {{member.name}}
-                                                </a>
-                                            </h3>
-
-                                            <p class="elementor-icon-box-description">
-                                                {{member.specialization}}
-                                            </p>
+                    <div class="e-con-inner py-0">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="elementor-element elementor-element-1065bd2 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                    data-id="1065bd2" data-element_type="widget"
+                                    data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+                                    <div class="elementor-widget-container">
+                                        <h1 class="elementor-heading-title elementor-size-default mb-2">
+                                            Our IECPA Committee Members
+                                        </h1>
+                                        <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                                            data-id="ca7d37e" data-element_type="widget"
+                                            data-settings='{"ekit_we_effect_on":"none"}'
+                                            data-widget_type="heading.default">
+                                            <div class="elementor-widget-container">
+                                                <p
+                                                    class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                                    Meet the IECPA Committee Members who lead, guide, and strengthen the
+                                                    mission
+                                                    of advancing global ECP standards, education, and community support.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
+                                            <div class="search-bar">
+                                                <input #searchInput type="text" placeholder="What are you looking for?"
+                                                    (keyup)="search(searchInput.value)" />
+                                                <button (click)="search(searchInput.value)">Search</button>
+                                                <button (click)="search('') ; searchInput.value == '' ">Reset</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -100,18 +44,77 @@
                         </div>
                     </div>
                 </div>
-                <div *ngIf="(committeeMembers$ | async)?.length === 0" class="no-results">
-                    No team members found.
-                  </div>
+            </div>
+        </div>
+
+        <div class="elementor-element elementor-element-18875fa e-flex e-con-boxed e-con e-parent committe-members-sec"
+            data-id="18875fa" data-element_type="container">
+            <div class="e-con-inner py-5">
+                <div class="container-fluid px-5">
+                    <div class="row">
+                        <div *ngFor="let member of (committeeMembers$ | async) ?? []"
+                            class="elementor-element elementor-element-7df6a39 e-con-full e-flex e-con e-child col-md-3"
+                            data-id="7df6a39" data-element_type="container">
+                            <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 gap-0"
+                                data-id="ae1be24" data-element_type="container"
+                                data-settings='{"animation":"fadeInUp"}'>
+                                <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img"
+                                    data-id="ff49469" data-element_type="widget"
+                                    data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="image.default">
+                                    <div class="elementor-widget-container position-relative rounded-4">
+                                        <img [src]="member.image" alt="{{ member.name }}" width="440" height="545"
+                                            loading="lazy" decoding="async" />
+                                    </div>
+                                </div>
+
+                                <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pb-0"
+                                    data-id="f1d7542" data-element_type="container"
+                                    data-settings='{"background_background":"classic"}'>
+                                    <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
+                                        data-id="66f3b3b" data-element_type="widget"
+                                        data-settings='{"ekit_we_effect_on":"none"}'
+                                        data-widget_type="icon-box.default">
+                                        <div class="elementor-widget-container">
+                                            <a [routerLink]="['/committee-member-detail']"
+                                                [queryParams]="{ id: member.id }"
+                                                class="elementor-icon-box-wrapper d-flex align-items-center">
+                                                <div class="elementor-icon-box-content text-start">
+                                                    <h3 class="elementor-icon-box-title fs-5">
+                                                        <a class="fs-6" [routerLink]="['/committee-member-detail']"
+                                                            [queryParams]="{ id: member.id }">
+                                                            {{ member.name }}
+                                                        </a>
+                                                    </h3>
+                                                    <p class="elementor-icon-box-description">
+                                                        <!-- {{ member.specialization }} -->
+                                                        Cardiologist
+                                                    </p>
+                                                </div>
+                                                <div class="right-arrow">
+                                                    <i aria-hidden="true"
+                                                        class="icon icon-right-arrow elementskit-submenu-indicator"></i>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="(committeeMembers$ | async)?.length === 0" class="no-results">
+                        No team members found.
+                    </div>
+                </div>
             </div>
         </div>
         <!-- Unwrap currentPage$ using *ngIf -->
         <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
             <ul class="pagination justify-content-center">
-
                 <!-- Previous button -->
                 <li class="page-item" [class.disabled]="state.page === 1">
-                    <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()" aria-label="Previous">
+                    <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()"
+                        aria-label="Previous">
                         <span aria-hidden="true">&laquo;</span>
                     </a>
                 </li>
@@ -124,14 +127,13 @@
 
                 <!-- Next button -->
                 <li class="page-item" [class.disabled]="state.page === totalPages">
-                    <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()" aria-label="Next">
+                    <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()"
+                        aria-label="Next">
                         <span aria-hidden="true">&raquo;</span>
                     </a>
                 </li>
 
             </ul>
         </nav>
-
-
     </div>
 </div>

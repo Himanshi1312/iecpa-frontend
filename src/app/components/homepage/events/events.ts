@@ -11,4 +11,11 @@ import { RouterLink } from "@angular/router";
 })
 export class Events {
   @Input() data!: Observable<any[]>;
+  ngOnInit() {
+    if (this.data) {
+      this.data.subscribe((members) => {
+        console.log("event Data:", members);
+      });
+    }
+  }
 }

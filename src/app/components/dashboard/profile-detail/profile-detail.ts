@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
+import { Component, OnInit, ChangeDetectorRef, HostBinding } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -25,6 +25,7 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./profile-detail.css"],
 })
 export class ProfileDetail implements OnInit {
+
   baseUrl = environment.BACKEND_API_BASE_URL;
   profileForm!: FormGroup;
   countries: any[] = [];
@@ -41,7 +42,7 @@ export class ProfileDetail implements OnInit {
     private cdr: ChangeDetectorRef,
     private homeService: HomeServices,
     private toastr: ToastrService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.profileForm = this.fb.group({
@@ -121,8 +122,8 @@ export class ProfileDetail implements OnInit {
         this.businessCardPreviewUrl = this.profileData
           .business_card_advertisement
           ? this.baseUrl +
-            "/storage/" +
-            this.profileData.business_card_advertisement
+          "/storage/" +
+          this.profileData.business_card_advertisement
           : null;
 
         const selectedCountry = this.countries.find(
@@ -261,8 +262,7 @@ export class ProfileDetail implements OnInit {
       return;
     }
 
-    const maxSizeInMB = 2;
-    if (file.size > maxSizeInMB * 1024 * 1024) {
+    if (file.size > 2 * 1024 * 1024) {
       this.profileForm.get(controlName)?.setErrors({ maxSizeExceeded: true });
       return;
     }
@@ -290,6 +290,7 @@ export class ProfileDetail implements OnInit {
 
     const formData = new FormData();
     formData.append("user_type", this.profileData.user_type);
+
     Object.entries(this.profileForm.value).forEach(([key, value]) => {
       if (value instanceof File) {
         formData.append(key, value);
@@ -305,6 +306,7 @@ export class ProfileDetail implements OnInit {
     });
 
     const id = localStorage.getItem("userId");
+
     this.profileService.updateProfileData(formData, id).subscribe({
       next: (response) => {
         if (response.success) {
@@ -319,4 +321,8 @@ export class ProfileDetail implements OnInit {
       },
     });
   }
+}
+
+function getProfileData(id: string | number | null): any {
+  throw new Error("Function not implemented.");
 }

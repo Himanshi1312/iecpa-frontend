@@ -48,4 +48,14 @@ export class MediaCoverage {
   sanitizeUrl(url: string): SafeResourceUrl {
     return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
+  getYoutubeVideoId(url: string): string | null {
+    const regExp = /^.*(youtu.be\/|v\/|embed\/|watch\?v=)([^#&?]*).*/;
+    const match = url.match(regExp);
+    return match && match[2].length === 11 ? match[2] : null;
+  }
+
+  getYoutubeThumbnail(url: string): string {
+    const id = this.getYoutubeVideoId(url);
+    return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+  }
 }

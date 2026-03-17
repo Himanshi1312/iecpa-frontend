@@ -2,10 +2,20 @@
     <div class="page-header bg-section"
         style="background-image: url('/assets/wp-content/uploads/2025/01/page-header-bg.png')">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-12">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-md-8">
                     <div class="page-header-box">
-                        <h1 class="entry-title">Our blogs</h1>
+                        <h1 class="entry-title">Our IECPA Centers</h1>
+                        <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                            data-id="ca7d37e" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                            data-widget_type="heading.default">
+                            <div class="elementor-widget-container">
+                                <p class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                    Explore certified IECPA Centers offering trusted ECP treatments with quality care,
+                                    trained professionals, and standardized protocols for patient well-being.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -17,26 +27,61 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-12">
-                        <div *ngFor="let center of (centers$ | async) ?? []" class="row">
-                            <div class="col-lg-4 col-md-6">
-                                <div class="post-item  ">
-                                    <div class="post-featured-image">
-                                        <a [routerLink]="['/center-detail']" [queryParams]="{ id: center.id }">
-                                            <figure class="image-anime"><img fetchpriority="high" width="800"
-                                                    height="450" [src]="center.image"
-                                                    class="attachment-large size-large wp-post-image" alt=""
-                                                    decoding="async"></figure>
-                                        </a>
-                                    </div>
-                                    <div class="post-item-body">
-                                        <div class="post-item-meta">
-                                            <ul>
-                                                <li>{{center.created_at | date}}</li>
-                                            </ul>
-                                        </div>
-                                        <div class="post-item-content">
-                                            <h2> <a [routerLink]="['/center-detail']" [queryParams]="{ id: center.id }">{{center.name}}</a>
-                                            </h2>
+                        <div class="centers">
+                            <div class="practitionersItems assistantsItems">
+                                <div class="container">
+                                    <div class="row g-4">
+                                        <div class="col-md-3" *ngFor="let item of (centers$ | async) ?? []">
+                                            <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item commite-member-box w-100 p-0 position-relative"
+                                                data-id="ae1be24" data-element_type="container"
+                                                data-settings='{"animation":"fadeInUp"}'>
+                                                <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img mb-0"
+                                                    data-id="ff49469" data-element_type="widget"
+                                                    data-settings='{"ekit_we_effect_on":"none"}'
+                                                    data-widget_type="image.default">
+                                                    <div class="elementor-widget-container">
+                                                        <img [src]="item.image" alt="{{ item.name }}" width="440"
+                                                            height="545" loading="lazy" decoding="async" />
+                                                    </div>
+                                                </div>
+
+                                                <div class="elementor-element elementor-element-f1d7542 e-con-full team-body title-box p-3 pt-4"
+                                                    data-id="f1d7542" data-element_type="container"
+                                                    data-settings='{"background_background":"classic"}'>
+                                                    <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
+                                                        data-id="66f3b3b" data-element_type="widget"
+                                                        data-settings='{"ekit_we_effect_on":"none"}'
+                                                        data-widget_type="icon-box.default">
+                                                        <div class="elementor-widget-container">
+                                                            <a [href]="item.link" target="_blank"
+                                                                [class.disabled]="!(item.payments?.length > 0)"
+                                                                [attr.aria-disabled]="!(item.payments?.length > 0)"
+                                                                class="elementor-icon-box-wrapper">
+                                                                <div class="elementor-icon-box-content text-center">
+                                                                    <h3 class="elementor-icon-box-title">
+                                                                        <a target="_blank" class="fs-6 fw-semibold" [href]="item.link">
+                                                                            {{ item.name }}
+                                                                        </a>
+                                                                    </h3>
+                                                                    <p class="elementor-icon-box-description">
+                                                                       <a target="_blank" [href]="item.link">{{ item.address }}</a>
+                                                                    </p>
+                                                                </div>
+                                                                <div class="right-arrow">
+                                                                    <!-- <a
+
+                                                                        [class.disabled]="!(item.payments?.length > 0)"
+                                                                        [attr.aria-disabled]="!(item.payments?.length > 0)"
+                                                                        (click)="item.payments?.length > 0 ? null : $event.preventDefault()">
+                                                                        <span>View Profile</span>
+                                                                    </a> -->
+
+                                                                </div>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -54,7 +99,8 @@
         <ul class="pagination justify-content-center">
 
             <li class="page-item" [class.disabled]="state.page === 1">
-                <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()" aria-label="Previous">
+                <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()"
+                    aria-label="Previous">
                     <span aria-hidden="true">&laquo;</span>
                 </a>
             </li>
@@ -65,7 +111,8 @@
             </li>
 
             <li class="page-item" [class.disabled]="state.page === totalPages">
-                <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()" aria-label="Next">
+                <a class="page-link" href="#" (click)="goToPage(state.page + 1); $event.preventDefault()"
+                    aria-label="Next">
                     <span aria-hidden="true">&raquo;</span>
                 </a>
             </li>

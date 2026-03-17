@@ -11,20 +11,18 @@ import { Router, RouterLink } from '@angular/router';
    styleUrl: './login.css'
 })
 export class Login implements OnInit {
-    userName: string = "";
-    password: string = "";
-    formData!: FormGroup;
+   userName: string = "";
+   password: string = "";
+   formData!: FormGroup;
 
-    constructor(private authService : Auth, private router : Router) { }
-
-    ngOnInit() {
+   constructor(private authService: Auth, private router: Router) { }
+   ngOnInit() {
       this.formData = new FormGroup({
          userName: new FormControl("admin"),
          password: new FormControl("admin"),
       });
-    }
-
-    onClickSubmit(data: any) {
+   }
+   onClickSubmit(data: any) {
       this.userName = data.userName;
       this.password = data.password;
 
@@ -32,8 +30,8 @@ export class Login implements OnInit {
       console.log("Login page: " + this.password);
 
       this.authService.login(this.userName, this.password)
-         .subscribe( data => { 
-            if(data) this.router.navigate(['/']); 
-      });
-    }
+         .subscribe(data => {
+            if (data) this.router.navigate(['/']);
+         });
+   }
 }

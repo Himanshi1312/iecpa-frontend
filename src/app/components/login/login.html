@@ -6,8 +6,6 @@
             <div class="col-12" style="text-align: center;">
               <form [formGroup]="formData" (ngSubmit)="onClickSubmit(formData.value)" class="form-signin">
                 <h2 class="form-signin-heading mb-4">Please sign in</h2>
-  
-                <!-- Username Field -->
                 <label for="username" class="sr-only">Username</label>
                 <input
                   type="text"
@@ -18,8 +16,6 @@
                   required
                   autofocus
                 />
-  
-                <!-- Password Field -->
                 <label for="inputPassword" class="sr-only">Password</label>
                 <input
                   type="password"
@@ -29,13 +25,9 @@
                   placeholder="Password"
                   required
                 />
-  
-                <!-- Submit Button -->
                 <button class="btn btn-lg btn-primary btn-block w-100 mb-3" type="submit">
                   Sign in
                 </button>
-  
-                <!-- Forgot Password Link -->
                 <span>
                   <a class="nav-link p-0 text-primary" routerLink="/forgot-password">Forgot Password?</a>
                 </span>
@@ -46,4 +38,3 @@
       </div>
     </div>
   </div>
-  

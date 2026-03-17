@@ -1,21 +1,28 @@
-import { RouterOutlet } from '@angular/router';
+import { RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Auth } from '../../../services/auth-services/auth';
-import { ChangeDetectorRef } from "@angular/core";
+import { ChangeDetectorRef, HostListener } from "@angular/core";
 import { Router } from '@angular/router';
 import { NavigationEnd, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { filter } from 'rxjs';
+import { Inject, PLATFORM_ID } from '@angular/core';
+
 
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterLink],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css'
 })
-export class Sidebar implements OnInit{
+export class Sidebar implements OnInit {
   authToken: string | null = null;
-  constructor(private authService: Auth, private router: Router, private cdr: ChangeDetectorRef) { }
+  constructor(
+    private authService: Auth,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) { }
 
   ngOnInit() {
     this.checkToken();
@@ -38,7 +45,7 @@ export class Sidebar implements OnInit{
         localStorage.removeItem('accessToken');
         localStorage.removeItem('isUserLoggedIn');
         this.authToken = null;
-        this.cdr.detectChanges(); 
+        this.cdr.detectChanges();
         this.router.navigate(['/login']);
       },
       error: () => {
@@ -46,5 +53,16 @@ export class Sidebar implements OnInit{
         this.router.navigate(['/']);
       }
     });
+  }
+
+  // Optional sticky header functionality (if required)
+  sidebarsticky = false;
+
+  // Uncomment if sticky behavior is required
+  @HostListener('window:scroll')
+  onWindowScroll() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.sidebarsticky = window.scrollY > 120;
+    }
   }
 }

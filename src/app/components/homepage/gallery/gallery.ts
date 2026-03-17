@@ -11,4 +11,8 @@ import { RouterLink } from "@angular/router";
 })
 export class Gallery {
   @Input() data!: Observable<any[]>;
+  constructor() {}
+  consoleLog(item: any) {
+    console.log('Gallery Item:', item);
+  }
 }

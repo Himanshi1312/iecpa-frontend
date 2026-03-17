@@ -1,0 +1,18 @@
+.commite-member-box::after {
+    display: none;
+}
+
+.team-member-item:hover .team-body .elementor-icon-box-title a {
+    color: #0e1635;
+}
+
+.team-member-item:hover .team-body .elementor-icon-box-description {
+    color: var(--e-global-color-text);
+}
+
+.right-arrow {
+    top: -38px ;
+    opacity: 1;
+    visibility: visible;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.2);
+}

@@ -1,38 +1,64 @@
 import { Component, OnInit } from "@angular/core";
+import { Inject, PLATFORM_ID } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
   Validators,
   ReactiveFormsModule,
   FormControl,
+  FormsModule,
 } from "@angular/forms";
-import { CommonModule } from "@angular/common";
+import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { Auth } from "../../../services/auth-services/auth";
 import { Router, RouterLink } from "@angular/router";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { ChangeDetectorRef } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 import { ValidationErrors } from "@angular/forms";
+import { ToastrService } from "ngx-toastr";
+import { NgSelectModule } from "@ng-select/ng-select";
+import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
+import {
+  SearchCountryField,
+  CountryISO,
+  PhoneNumberFormat
+} from 'ngx-intl-tel-input';
+
 
 @Component({
   standalone: true,
   selector: 'app-register-practitioner',
   templateUrl: './register-practitioner.html',
-  imports: [CommonModule, ReactiveFormsModule]
+  imports: [CommonModule, ReactiveFormsModule,
+    NgxIntlTelInputModule,
+    NgSelectModule,
+    FormsModule,
+  ]
 })
 export class RegisterPractitionerComponent implements OnInit {
   contactForm!: FormGroup;
   countries: any[] = [];
   states: any[] = [];
   cities: any[] = [];
+  SearchCountryField = SearchCountryField;
+  CountryISO = CountryISO;
+  PhoneNumberFormat = PhoneNumberFormat;
 
   constructor(
     private fb: FormBuilder,
     private authService: Auth,
     private router: Router,
     private homeService: HomeServices,
-    private cdr: ChangeDetectorRef
-  ) {}
+    private cdr: ChangeDetectorRef,
+    private toastr: ToastrService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) { }
+  formatFieldName(field: string): string {
+    return field
+      .split('_')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+  }
 
   ngOnInit(): void {
     this.contactForm = this.fb.group({
@@ -42,7 +68,8 @@ export class RegisterPractitionerComponent implements OnInit {
         [Validators.required, Validators.email, Validators.maxLength(400)],
       ],
       password: ["", Validators.required],
-      mobile: ["", [Validators.required, Validators.pattern(/^[0-9+\- ]*$/)]],
+      mobile: [null, Validators.required],
+      country_code: [""],
       whatsapp_no: ["", [Validators.pattern(/^[0-9+\- ]*$/)]],
       country_id: ["", Validators.required],
       state_id: ["", Validators.required],
@@ -69,7 +96,7 @@ export class RegisterPractitionerComponent implements OnInit {
         [Validators.required, Validators.pattern(/^[0-9+\- ]*$/)],
       ],
       centre_address: ["", Validators.required],
-      centre_image: [null],
+   centre_image: [null, [Validators.required, this.imageValidator]],
       doctorProfile: ["", Validators.required],
       otherInfo: [""],
     });
@@ -185,8 +212,15 @@ export class RegisterPractitionerComponent implements OnInit {
     }
 
     const formData = new FormData();
+    const mobile = this.contactForm.get("mobile")?.value;
+    if (mobile && mobile.number) {
+      const cleanNumber = mobile.number.replace(/\s+/g, ""); // REMOVE ALL SPACES
+      formData.append("mobile", cleanNumber);
+    }
+    formData.append("country_code", mobile?.dialCode || "");
 
     Object.entries(this.contactForm.value).forEach(([key, value]) => {
+      if (key === "mobile") return; // skip mobile object, already handled
       if (["country_id", "state_id", "city_id"].includes(key)) {
         if (value && typeof value === "object" && "id" in value) {
           formData.append(key, String(value.id));
@@ -207,16 +241,35 @@ export class RegisterPractitionerComponent implements OnInit {
       }
     });
 
-    formData.append("user_type", "assistant");
+    formData.append("user_type", "practitioner");
 
     this.authService.register(formData).subscribe({
-      next: (response) => {
-        console.log("Form submitted successfully:", response);
-        this.router.navigate(["/dashboard"]);
-      },
-      error: (error) => {
-        console.error("Form submission failed:", error);
-      },
+      next: (response: any) => {
+        console.log("Register API response:", response);
+
+        if (response?.status === "success") {
+          this.toastr.success("Registration successful!", "Success");
+          this.router.navigate(['/dashboard']);
+          if (isPlatformBrowser(this.platformId)) {
+            const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
+            setTimeout(() => {
+              modal.show();
+            }, 200);
+          }
+        } else {
+          const errors = response?.error?.error?.errors;
+          console.log("practitionersErrors", errors);
+          if (errors) {
+            Object.keys(errors).forEach((field) => {
+              const cleanFieldName = this.formatFieldName(field); // <-- FIX APPLIED
+              this.toastr.error(errors[field][0], cleanFieldName);
+            });
+          } else {
+            this.toastr.error("Unknown error occurred", "Error");
+          }
+        }
+      }
     });
+
   }
 }

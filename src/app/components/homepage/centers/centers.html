@@ -1,106 +1,167 @@
-<div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent" data-id="cf3ac54"
-    data-element_type="container">
-    <div class="e-con-inner">
-        <div class="elementor-element elementor-element-ec0322e e-con-full e-flex e-con e-child" data-id="ec0322e"
-            data-element_type="container">
-            <div class="elementor-element elementor-element-d36ecd8 section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
-                data-id="d36ecd8" data-element_type="widget"
-                data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
-                <div class="elementor-widget-container">
-                    <h3 class="elementor-heading-title elementor-size-default">
-                        Latest Centers
-                    </h3>
+<section class="centers py-5" style="background: #F1F1F1;">
+    <div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent" data-id="cf3ac54"
+        data-element_type="container">
+        <div class="e-con-inner pt-0 pb-5">
+            <div class="elementor-element elementor-element-ec0322e e-con-full e-flex e-con e-child" data-id="ec0322e"
+                data-element_type="container">
+                <div class="elementor-element elementor-element-d36ecd8 section-title at-heading-animation at-animation-heading-none  elementor-widget elementor-widget-heading"
+                    data-id="d36ecd8" data-element_type="widget"
+                    data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}'
+                    data-widget_type="heading.default">
+                    <div class="elementor-widget-container">
+                        <h3 class="elementor-heading-title elementor-size-default">
+                            Latest Centers
+                        </h3>
+                    </div>
                 </div>
-            </div>
-            <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                data-id="ca7d37e" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                data-widget_type="heading.default">
-                <div class="elementor-widget-container">
-                    <h2 class="elementor-heading-title elementor-size-default">
-                        Centers
-                    </h2>
-                </div>
-            </div>
-            <div class="elementor-element elementor-element-eb1373e  elementor-widget elementor-widget-text-editor"
-                data-id="eb1373e" data-element_type="widget"
-                data-settings='{"_animation":"fadeInUp","_animation_delay":100,"ekit_we_effect_on":"none"}'
-                data-widget_type="text-editor.default">
-                <div class="elementor-widget-container">
-                    <p>
-                        Get the latest information on health topics, wellness tips, and
-                        advancements in patient care.
-                    </p>
+                <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
+                    data-id="ca7d37e" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                    data-widget_type="heading.default">
+                    <div class="elementor-widget-container">
+                        <h2 class="elementor-heading-title elementor-size-default">
+                            Global Network of ECP ECP Assistants
+                        </h2>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child" data-id="5a6b26a"
-            data-element_type="container">
-            <div class="elementor-element elementor-element-c417293 latest-news  elementor-widget elementor-widget-elementskit-blog-posts"
-                data-id="c417293" data-element_type="widget"
-                data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}'
-                data-widget_type="elementskit-blog-posts.default">
-                <div class="elementor-widget-container">
-                    <div class="ekit-wid-con">
-                        <div id="post-items--c417293" class="row post-items ekit-blog-posts-content wihout-masonry"
-                            data-enable="no" *ngFor="let item of (data | async) ?? []">
+    </div>
+    <div class="practitionersItems assistantsItems">
+        <div class="container">
+            <owl-carousel-o [options]="centerSlider">
+                <ng-container *ngFor="let item of (data | async) ?? []">
+                    <ng-template carouselSlide>
+                        <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 p-0"
+                            data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
+                            <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img"
+                                data-id="ff49469" data-element_type="widget"
+                                data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="image.default">
+                                <div class="elementor-widget-container">
+                                    <img [src]="item.image" alt="{{ item.name }}" width="440" height="545"
+                                        loading="lazy" decoding="async" />
+                                </div>
+                            </div>
 
-                            <div class="col-lg-4 col-md-6">
-                                <div class="elementskit-post-image-card">
-                                    <div class="elementskit-entry-header">
-                                        <a routerLink="/blog-detail" [queryParams]="{ id: item.id }"
-                                            class="elementskit-entry-thumb">
-                                            <img decoding="async" [src]="item.image"
-                                                alt="Research Breakthrough in Heart Disease Treatment" />
-                                        </a><!-- .elementskit-entry-thumb END -->
+                            <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pt-4"
+                                data-id="f1d7542" data-element_type="container"
+                                data-settings='{"background_background":"classic"}'>
+                                <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
+                                    data-id="66f3b3b" data-element_type="widget"
+                                    data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
+                                    <div class="elementor-widget-container">
+                                        <a [routerLink]="item.payments?.length > 0 ? ['/practitioner-detail'] : null"
+                                            [queryParams]="{ id: item.id }"
+                                            [class.disabled]="!(item.payments?.length > 0)"
+                                            [attr.aria-disabled]="!(item.payments?.length > 0)"
+                                            (click)="item.payments?.length > 0 ? null : $event.preventDefault()"
+                                            class="elementor-icon-box-wrapper">
+                                            <div class="elementor-icon-box-content text-center">
+                                                <h3 class="elementor-icon-box-title">
+                                                    <a class="fs-6" [routerLink]="['/practitioner-detail']"
+                                                        [queryParams]="{ id: item.id }">
+                                                        {{ item.name }}
+                                                    </a>
+                                                </h3>
+                                                <p class="elementor-icon-box-description">
+                                                    {{ item.address }}
+                                                </p>
+                                            </div>
+
+                                        </a>
                                     </div>
-                                    <!-- .elementskit-entry-header END -->
-
-                                    <div class="elementskit-post-body">
-                                        <div class="post-meta-list">
-                                            <span class="meta-author">
-                                                <a href="author/awaiken/index.htm" class="author-name">awaiken</a>
-                                            </span>
-                                            <span class="meta-date">
-                                                <span class="meta-date-text">
-                                                    {{item.created_at | date}}
-                                                </span>
-                                            </span>
-                                        </div>
-
-                                        <h2 class="entry-title">
-                                            <a href="research-breakthrough-in-heart-disease-treatment/index.htm">
-                                                {{item.title}}
-                                            </a>
-                                        </h2>
-                                        <div class="btn-wraper">
-                                            <a routerLink="/blog-detail" [queryParams]="{ id: item.id }"
-                                                class="elementskit-btn whitespace--normal">
-                                                Read more
-                                                <i aria-hidden="true" class="icon icon-right-arrow"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <!-- .elementskit-post-body END -->
                                 </div>
                             </div>
                         </div>
-                        <div *ngIf="(data | async)?.length === 0" class="no-results text-center">
-                            No center found.
-                        </div>
-                    </div>
-                    <div *ngIf="(data | async)?.length !== 0"
-                        class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
-                        data-id="d9583aa" data-element_type="widget"
-                        data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
-                        data-widget_type="button.default">
-                        <div class="elementor-widget-container">
-                            <div class="elementor-button-wrapper">
-                                <a class="elementor-button elementor-button-link elementor-size-sm"
-                                    routerLink="/centers">
-                                    <span class="elementor-button-content-wrapper">
-                                        <span class="elementor-button-text">View More</span>
-                                    </span>
-                                </a>
+                    </ng-template>
+                </ng-container>
+                <ng-container *ngIf="(data | async)?.length === 0" class="no-results">
+                    No Centers found.
+                </ng-container>
+            </owl-carousel-o>
+        </div>
+    </div>
+    <!-- <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child" data-id="5a6b26a"
+        data-element_type="container">
+        <div class="elementor-element elementor-element-c417293 latest-news  elementor-widget elementor-widget-elementskit-blog-posts"
+            data-id="c417293" data-element_type="widget"
+            data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}'
+            data-widget_type="elementskit-blog-posts.default">
+            <div class="elementor-widget-container">
+                <div class="ekit-wid-con">
+                    <owl-carousel-o [options]="centerSlider">
+                        <ng-container *ngFor="let item of (data | async) ?? []">
+                            <ng-template carouselSlide>
+                                <div class="elementor-element elementor-element-post e-con-full post-item e-flex e-con e-child w-100 p-0"
+                                    data-element_type="container">
+                                    <div class="elementor-element elementor-element-post-img elementor-widget elementor-widget-image post-box-img"
+                                        data-element_type="widget">
+                                        <div class="elementor-widget-container">
+                                            <a routerLink="/blog-detail" [queryParams]="{ id: item.id }">
+                                                <img [src]="item.image" alt="{{ item.title }}" loading="lazy"
+                                                    decoding="async" />
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="elementor-element elementor-element-post-body e-con-full post-body e-flex e-con e-child p-3 pt-4"
+                                        data-element_type="container">
+                                        <div class="elementor-element elementor-element-post-content elementor-widget elementor-widget-icon-box"
+                                            data-element_type="widget">
+                                            <div class="elementor-widget-container">
+                                                <div class="elementor-icon-box-wrapper text-center">
+                                                    <h3 class="elementor-icon-box-title">
+                                                        <a class="fs-6" routerLink="/blog-detail"
+                                                            [queryParams]="{ id: item.id }">
+                                                            {{ item.title }}
+                                                        </a>
+                                                    </h3>
+                                                    <p class="elementor-icon-box-description">
+                                                        {{ item.created_at | date }}
+                                                    </p>
+                                                    <div class="right-arrow mt-2">
+                                                        <a class="d-inline-flex align-items-center gap-1"
+                                                            routerLink="/blog-detail" [queryParams]="{ id: item.id }">
+                                                            Read More
+                                                            <i class="icon icon-right-arrow"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </ng-container>
+                        <ng-container *ngIf="(data | async)?.length === 0">
+                            <div class="no-results text-center">No posts found.</div>
+                        </ng-container>
+                    </owl-carousel-o>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent" data-id="cf3ac54"
+        data-element_type="container">
+        <div class="e-con-inner pb-0">
+            <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child" data-id="5a6b26a"
+                data-element_type="container">
+                <div class="elementor-element elementor-element-c417293 latest-news  elementor-widget elementor-widget-elementskit-blog-posts"
+                    data-id="c417293" data-element_type="widget"
+                    data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}'
+                    data-widget_type="elementskit-blog-posts.default">
+                    <div class="elementor-widget-container">
+                        <div *ngIf="(data | async)?.length !== 0"
+                            class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
+                            data-id="d9583aa" data-element_type="widget"
+                            data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
+                            data-widget_type="button.default">
+                            <div class="elementor-widget-container">
+                                <div class="elementor-button-wrapper text-center page-btn">
+                                    <a class="btn" routerLink="/centers">
+                                        <span class="elementor-button-content-wrapper">
+                                            <span class="elementor-button-text">View all Centers</span>
+                                        </span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -108,4 +169,4 @@
             </div>
         </div>
     </div>
-</div>
+</section>

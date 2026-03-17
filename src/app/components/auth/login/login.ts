@@ -20,13 +20,14 @@ import { CommonModule } from "@angular/common";
 })
 export class LoginComponent implements OnInit {
   formData!: FormGroup;
+  showPassword = false;
 
   constructor(
     private authService: Auth,
     private router: Router,
     private cdr: ChangeDetectorRef,
     private toastr: ToastrService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.formData = new FormGroup({
@@ -35,44 +36,53 @@ export class LoginComponent implements OnInit {
     });
   }
 
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
   onClickSubmit(): void {
     if (this.formData.valid) {
       const { userName, password } = this.formData.value;
-
       this.authService.login(userName, password).subscribe({
         next: (response) => {
+          console.log("Login successful:", response);
           this.toastr.success("Login successful!", "Success");
           this.cdr.detectChanges();
           this.router.navigate(["/dashboard"]);
+          this.reloadProfileData();
         },
         error: (error) => {
-          const errors = error.error.errors;
+          console.log("Login error:", error);
 
-          if (errors && typeof errors === "object") {
-            for (const field in errors) {
-              if (Array.isArray(errors[field])) {
-                errors[field].forEach((msg: string) => {
+          const apiErrors = error?.error?.errors;
+
+          // Case A: Laravel/.NET model validation errors
+          if (apiErrors && typeof apiErrors === "object") {
+            for (const field in apiErrors) {
+              if (Array.isArray(apiErrors[field])) {
+                apiErrors[field].forEach((msg: string) => {
                   this.toastr.error(msg, "Error");
                 });
               }
             }
+            return;
           }
-          // if (errors && typeof errors === 'object') {
-          //    const allMessages: string[] = [];
 
-          //    for (const field in errors) {
-          //      if (Array.isArray(errors[field])) {
-          //        allMessages.push(...errors[field]);
-          //      }
-          //    }
-
-          //    if (allMessages.length) {
-          //      this.toastr.error(allMessages.join('<br/>'), "Error", { enableHtml: true });
-          //    }
-          //  }
-          else {
-            this.toastr.error("Invalid Credentials", "Error");
+          // Case B: error.error contains a simple string message
+          if (typeof error?.error === "string") {
+            this.toastr.error(error.error, "Error");
+            return;
           }
+
+          // Case C: error.message available
+          if (error?.message) {
+            this.toastr.error(error.message, "Error");
+            return;
+          }
+
+          // Default fallback
+          this.toastr.error("Invalid Credentials", "Error");
         },
       });
     } else {
@@ -82,4 +92,8 @@ export class LoginComponent implements OnInit {
       );
     }
   }
+  reloadProfileData() {
+    throw new Error("Method not implemented.");
+  }
+
 }
