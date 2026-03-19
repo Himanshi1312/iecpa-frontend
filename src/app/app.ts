@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HomeServices } from './services/home-services/home-services';
-import { environment } from '../environments/environment.development';
+import { environment } from '../environments/environment';
 import { Router, NavigationEnd } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { filter } from 'rxjs';
@@ -18,7 +19,12 @@ export class App implements OnInit {
   faviconUrl: string | null = null;
 
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-  constructor(private homeService: HomeServices, private router: Router, private viewportScroller: ViewportScroller) { }
+  constructor(
+    private homeService: HomeServices,
+    private router: Router,
+    private viewportScroller: ViewportScroller,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   ngOnInit(): void {
     this.router.events.pipe(
@@ -26,6 +32,12 @@ export class App implements OnInit {
     ).subscribe(() => {
       this.viewportScroller.scrollToPosition([0, 0]);
     });
+
+    if (!isPlatformBrowser(this.platformId)) {
+      // Server-side: skip browser-only DOM updates and API calls used for UI-only features
+      return;
+    }
+
     this.homeService.getSettings().subscribe((data: any) => {
       console.log('Settings fetched on app init:', data);
       let faviconUrl = data?.response?.image;
@@ -44,6 +56,10 @@ export class App implements OnInit {
   }
 
   updateFavicon(url: string) {
+    if (typeof document === 'undefined' || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     let link: HTMLLinkElement =
       document.querySelector("link[rel*='icon']") || document.createElement('link');
 
