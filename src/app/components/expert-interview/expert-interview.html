@@ -42,11 +42,11 @@
     <main id="content" class="site-main">
       <div class="page-content">
         <div class="page-blog-archive">
-          <div class="container-xxl px-5">
-            <div class="row">
-              <div class="col-md-12">
-                <div *ngFor="let testimonial of (expertVideos$ | async) ?? []" class="row">
-                  <div class="col-lg-3">
+          <div class="container px-4 my-3">
+  
+              <div class="row row-cols-2 row-cols-md-4 row-cols-lg-4 g-3">
+                <div *ngFor="let testimonial of (expertVideos$ | async) ?? []" class="col">
+                  
                     <a [href]="sanitizeUrl(testimonial.media_path)" data-fancybox="expert-interview"
                       [attr.data-caption]="testimonial.name"
                       class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
@@ -70,13 +70,13 @@
                         </a>
                       </div>
                     </a>
-                  </div>
+                
                 </div>
                 <div *ngIf="(expertVideos$ | async)?.length === 0" class="no-results">
                   No Experts Interviews found.
                 </div>
               </div>
-            </div>
+          
           </div>
         </div>
       </div>
