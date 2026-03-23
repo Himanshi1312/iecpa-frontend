@@ -2,37 +2,40 @@
 
 # dependencies
 /node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-/.angular/
 
 # production
-/build
+/dist
 
-# misc
+# angular cache and cli artifacts
+/.angular
+
+# IDE and editor files
+/.idea
+.vscode/
+
+# OS files
 .DS_Store
-*.pem
+Thumbs.db
 
-# debug
+# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
-.env*.development
+# environment files
+.env
+.env.*
 
-# vercel
-.vercel
-
-# typescript
+# TypeScript
 *.tsbuildinfo
-next-env.d.ts
-/yarn.lock
-/package-lock.json
+
+# lockfiles generally should stay committed; if you do not want that, remove these
+# /yarn.lock
+# /package-lock.json
+
+# coverage reports
+/coverage
+
+# karma
+/test-results
+
