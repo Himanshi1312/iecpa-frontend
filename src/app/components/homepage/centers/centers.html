@@ -19,7 +19,7 @@
                     data-widget_type="heading.default">
                     <div class="elementor-widget-container">
                         <h2 class="elementor-heading-title elementor-size-default">
-                            Global Network of ECP ECP Assistants
+                            Global Network of ECP Center
                         </h2>
                     </div>
                 </div>
@@ -49,7 +49,7 @@
                                     data-id="66f3b3b" data-element_type="widget"
                                     data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
                                     <div class="elementor-widget-container">
-                                        <a [routerLink]="item.payments?.length > 0 ? ['/practitioner-detail'] : null"
+                                        <a [routerLink]="item.payments?.length > 0 ? ['/center-detail'] : null"
                                             [queryParams]="{ id: item.id }"
                                             [class.disabled]="!(item.payments?.length > 0)"
                                             [attr.aria-disabled]="!(item.payments?.length > 0)"
@@ -57,14 +57,18 @@
                                             class="elementor-icon-box-wrapper">
                                             <div class="elementor-icon-box-content text-center">
                                                 <h3 class="elementor-icon-box-title">
-                                                    <a class="fs-6" [routerLink]="['/practitioner-detail']"
+                                                    <a class="fs-6" [routerLink]="['/center-detail']"
                                                         [queryParams]="{ id: item.id }">
                                                         {{ item.name }}
                                                     </a>
                                                 </h3>
-                                                <p class="elementor-icon-box-description">
+                                                 <a class="fs-6" [routerLink]="['/center-detail']"
+                                                    [queryParams]="{ id: item.id }" >
+                                                    <p class="elementor-icon-box-description">
                                                     {{ item.address }}
                                                 </p>
+                                                 </a>
+                                               
                                             </div>
 
                                         </a>

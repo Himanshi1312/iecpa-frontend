@@ -68,9 +68,12 @@
                                                       Cardiologist
                                                 </p>
                                             </div>
-                                            <div class="right-arrow">
+                                            <a class="fs-6" [routerLink]="['/manufacture-detail']"
+                                                        [queryParams]="{ id: member.id }">
+                                                    <div class="right-arrow">
                                                 <span>View Profile</span>
                                             </div>
+                                         </a>
                                         </a>
                                     </div>
                                 </div>

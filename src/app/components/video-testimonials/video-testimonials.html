@@ -40,9 +40,9 @@
 <main id="content" class="site-main">
   <div class="page-content">
     <div class="page-blog-archive">
-      <div class="container-fluid px-5">
-        <div *ngFor="let testimonial of (videoTestimonials$ | async) ?? []" class="row">
-          <div class="col-md-3">
+      <div class="container px-4 my-3">
+      <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3">
+        <div *ngFor="let testimonial of (videoTestimonials$ | async) ?? []" class="col">
             <div class="videoTestimonialItems">
               <a [href]="sanitizeUrl(testimonial.video_url)" data-fancybox="video"
                 [attr.data-caption]="testimonial.name"
@@ -59,15 +59,14 @@
                     </div>
                   </div>
                 </div>
-                <div class="watch-video-btn">
-                  <a [href]="sanitizeUrl(testimonial.video_url)" data-fancybox="video"
-                    [attr.data-caption]="testimonial.name"><i class="icon icon-play elementskit-submenu-indicator"></i>
-                    Watch the Video <i class="icon icon-right-arrow elementskit-submenu-indicator"></i>
-                  </a>
-                </div>
+                <div class="watch-video-btn text-center mt-2">
+               <i class="icon icon-play elementskit-submenu-indicator"></i>
+             Watch the Video 
+                <i class="icon icon-right-arrow elementskit-submenu-indicator"></i>
+                    </div>
               </a>
             </div>
-          </div>
+          
           <!-- <div class="col-lg-4 col-md-6">
                 <div class="post-item">
                   <div class="post-item-body">
@@ -110,7 +109,9 @@
                   </div>
                 </div>
               </div> -->
+              </div>
         </div>
+
         <div *ngIf="(videoTestimonials$ | async)?.length === 0" class="no-results">
           No team members found.
         </div>

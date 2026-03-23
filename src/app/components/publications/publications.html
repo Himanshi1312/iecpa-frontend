@@ -31,10 +31,10 @@
   <div class="page-content">
     <div class="page-blog-archive">
       <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            <div *ngFor="let item of (publications$ | async) ?? []" class="row">
-              <div class="col-lg-2">
+        
+          <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+            <div *ngFor="let item of (publications$ | async) ?? []" class="col">
+              
                 <div class="elementskit-post-image-card text-center p-2 border rounded-3 position-relative">
                         <div class="elementskit-entry-header">
                             <a [href]="item.path" target="_blank"
@@ -57,13 +57,13 @@
                             </h2>
                         </div>
                     </div>
-              </div>
+              
             </div>
             <div *ngIf="(publications$ | async)?.length === 0" class="no-results">
               No team members found.
             </div>
           </div>
-        </div>
+       
       </div>
     </div>
   </div>

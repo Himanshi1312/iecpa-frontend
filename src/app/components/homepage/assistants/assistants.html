@@ -71,12 +71,9 @@
                         </p>
                       </div>
                       <div class="right-arrow">
-                        <a [routerLink]="member.payments?.length > 0 ? ['/practitioner-detail'] : null"
-                          [queryParams]="{ id: member.id }" [class.disabled]="!(member.payments?.length > 0)"
-                          [attr.aria-disabled]="!(member.payments?.length > 0)"
-                          (click)="member.payments?.length > 0 ? null : $event.preventDefault()"> <span>View
+                          <!-- fix issue (view button redirection) -->
+                            <a [routerLink]="['/assistant-detail']" [queryParams]="{ id: member.id }"> <span>View
                             Profile</span></a>
-
                       </div>
                     </a>
                   </div>
@@ -172,7 +169,7 @@
           data-widget_type="button.default">
           <div class="elementor-widget-container">
             <div class="elementor-button-wrapper page-btn">
-              <a class="btn" routerLink="/practitioners">
+              <a class="btn" routerLink="/assistants">
                 <span class="elementor-button-content-wrapper">
                   <span class="elementor-button-text">View all Assistants</span>
                 </span>
