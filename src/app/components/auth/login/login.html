@@ -13,16 +13,23 @@
                         <h2 class="form-signin-heading form-group col-md-12 mb-4">Sign in</h2>
                         <div class="form-group col-md-12 mb-4">
                            <input type="text" id="username" class="form-control" formControlName="userName"
-                              placeholder="Email" maxlength="100" required autofocus />
+                              placeholder="Email" maxlength="50" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" required autofocus />
+                              <!-- show error if email filed is empty -->
                            <div class="text-danger"
-                              *ngIf="formData.get('userName')?.invalid && formData.get('userName')?.touched">
+                              *ngIf="formData.get('userName')?.errors?.['required'] && formData.get('userName')?.touched">
                               Email is required 
                            </div>
+                         <!-- show error if email pattern is incorrect -->
+                           <div class="text-danger"
+                              *ngIf="formData.get('userName')?.errors?.['pattern']">
+                              Invalid email format
+                           </div>
+
                         </div>
                         <div class="form-group col-md-12 mb-4 position-relative">
                            <input [type]="showPassword ? 'text' : 'password'" id="inputPassword"
                               class="form-control pe-5" formControlName="password" placeholder="Password"
-                                  minlength="6" required />
+                                  minlength="6" maxlength="20" required />
 
                            <!-- Toggle icon -->
                            <span class="password-toggle" (click)="togglePassword()"
@@ -41,12 +48,13 @@
                            <a class="nav-link d-inline" routerLink="/forgot-password">Forgot Password?</a>
                         </div>
                         <div class="form-group text-end mb-4">
-                           <a class="nav-link d-inline" routerLink="/register">Don't have an account? Sign up</a>
+                            <a class="dropdown-item nav-link d-inline" href="#" data-bs-toggle="modal" data-bs-target="#joinnow">
+                        Don't have an account? Sign up
+                      </a>
                         </div>
                         <div class="form-group col-md-12">
                            <div class="page-btn">
-                              <button class="btn btn-lg btn-primary btn-block" type="submit"
-                                 [disabled]="formData.invalid">
+                              <button class="btn btn-lg btn-primary btn-block" type="submit">
                                  Sign in
                               </button>
                            </div>
