@@ -65,6 +65,7 @@
                                             data-widget_type="image.default">
                                             <div class="elementor-widget-container">
                                                 <img [src]="member.image" alt="{{ member.name }}" width="440"
+                                                    [ngClass]="!canViewProfile(member) ? 'blur-profile' : ''"
                                                     height="545" loading="lazy" decoding="async" />
                                             </div>
                                         </div>
@@ -76,29 +77,29 @@
                                                 data-settings='{"ekit_we_effect_on":"none"}'
                                                 data-widget_type="icon-box.default">
                                                 <div class="elementor-widget-container">
-                                                    <a [routerLink]="member.payments?.length > 0 ? ['/practitioner-detail'] : null"
+                                                    <a [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
                                                         [queryParams]="{ id: member.id }"
-                                                        [class.disabled]="!(member.payments?.length > 0)"
-                                                        [attr.aria-disabled]="!(member.payments?.length > 0)"
-                                                        (click)="member.payments?.length > 0 ? null : $event.preventDefault()"
+                                                        [class.disabled]="!canViewProfile(member)"
+                                                        [attr.aria-disabled]="!canViewProfile(member)"
+                                                        (click)="canViewProfile(member) ? null : $event.preventDefault()"
                                                         class="elementor-icon-box-wrapper">
                                                         <div class="elementor-icon-box-content text-center">
                                                             <h3 class="elementor-icon-box-title">
                                                                 <a class="fs-6 fw-semibold"
-                                                                    [routerLink]="['/practitioner-detail']"
+                                                                    [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
                                                                     [queryParams]="{ id: member.id }">
                                                                     {{ member.name }}
                                                                 </a>
                                                             </h3>
                                                             <p class="elementor-icon-box-description mb-0">
-                                                                <!-- {{ member.specialization }} -->
                                                                 Cardiologist
                                                             </p>
                                                         </div>
-                                                        <div class="right-arrow">
-                                                            <a [routerLink]="['/practitioner-detail']"
-                                                                [queryParams]="{ id: member.id }"> <span>View
-                                                                    Profile</span></a>
+                                                        <div class="right-arrow" *ngIf="canViewProfile(member)">
+                                                            <a [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
+                                                                [queryParams]="{ id: member.id }">
+                                                                <span>View Profile</span>
+                                                            </a>
                                                         </div>
                                                     </a>
                                                 </div>
@@ -107,8 +108,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div *ngIf="(practitioners$ | async)?.length === 0" class="no-results">
-                                No team members found.
+                            <div *ngIf="(practitioners$ | async)?.length === 0"
+                                class="no-results text-center text-danger fw-bold">
+                                No Team Members Found.
                             </div>
                         </div>
                     </div>

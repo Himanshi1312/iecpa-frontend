@@ -41,23 +41,24 @@
                                 <div class="container">
                                     <div class="row g-4">
                                         <div class="col-md-3" *ngFor="let item of (centers$ | async) ?? []">
-                                           
+
                                             <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item commite-member-box w-100 p-0 position-relative"
                                                 data-id="ae1be24" data-element_type="container"
                                                 data-settings='{"animation":"fadeInUp"}'>
-                                                 <a [routerLink]="['/center-detail']" [queryParams]="{id: item.id}">
-                                                <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img mb-0"
-                                                    data-id="ff49469" data-element_type="widget"
-                                                    data-settings='{"ekit_we_effect_on":"none"}'
-                                                    data-widget_type="image.default">
-                                                  
-                                                    <div class="elementor-widget-container">
-                                                        <img [src]="item.image" alt="{{ item.name }}" width="440"
-                                                            height="545" loading="lazy" decoding="async" />
+                                                <a [routerLink]="canViewProfile(item) ? ['/center-detail'] : null"
+                                                    [queryParams]="{id: item.id}">
+                                                    <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img mb-0"
+                                                        data-id="ff49469" data-element_type="widget"
+                                                        data-settings='{"ekit_we_effect_on":"none"}'
+                                                        data-widget_type="image.default">
+                                                        <div class="elementor-widget-container">
+                                                            <img [src]="item.image" alt="{{ item.name }}"
+                                                                [ngClass]="!canViewProfile(item) ? 'blur-profile' : ''"
+                                                                width="440" height="545" loading="lazy"
+                                                                decoding="async" />
+                                                        </div>
                                                     </div>
-                
-                                                </div>
-                                                 </a>
+                                                </a>
 
                                                 <div class="elementor-element elementor-element-f1d7542 e-con-full team-body title-box p-3 pt-4"
                                                     data-id="f1d7542" data-element_type="container"
@@ -67,18 +68,23 @@
                                                         data-settings='{"ekit_we_effect_on":"none"}'
                                                         data-widget_type="icon-box.default">
                                                         <div class="elementor-widget-container">
-                                                            <a [href]="item.link" target="_blank"
-                                                                [class.disabled]="!(item.payments?.length > 0)"
-                                                                [attr.aria-disabled]="!(item.payments?.length > 0)"
+                                                            <a [routerLink]="canViewProfile(item) ? ['/center-detail'] : null"
+                                                                [queryParams]="{id: item.id}" target="_blank"
+                                                                [class.disabled]="!canViewProfile(item)"
+                                                                [attr.aria-disabled]="!canViewProfile(item)"
+                                                                (click)="canViewProfile(item) ? null : $event.preventDefault()"
                                                                 class="elementor-icon-box-wrapper">
                                                                 <div class="elementor-icon-box-content text-center">
                                                                     <h3 class="elementor-icon-box-title">
-                                                                        <a class="fs-6 fw-semibold" [routerLink]="['/center-detail']" [queryParams]="{id: item.id}">
+                                                                        <a class="fs-6 fw-semibold"
+                                                                            [routerLink]="canViewProfile(item) ? ['/center-detail'] : null"
+                                                                            [queryParams]="{id: item.id}">
                                                                             {{ item.name }}
                                                                         </a>
                                                                     </h3>
                                                                     <p class="elementor-icon-box-description">
-                                                                       <a target="_blank" [href]="item.link">{{ item.address }}</a>
+                                                                        <a target="_blank" [href]="item.link">{{
+                                                                            item.address }}</a>
                                                                     </p>
                                                                 </div>
                                                             </a>
@@ -91,8 +97,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div *ngIf="(centers$ | async)?.length === 0" class="no-results">
-                            No Center found.
+                        <div *ngIf="(centers$ | async)?.length === 0"
+                            class="no-results text-center text-danger fw-bold">
+                            No Centers Found.
                         </div>
                     </div>
                 </div>

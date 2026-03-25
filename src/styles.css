@@ -915,3 +915,8 @@ ngx-intl-tel-input input[disabled] {
 .password-toggle:hover {
   color: #0d6efd;
 }
+
+.blur-profile {
+  filter: blur(6px);
+  pointer-events: none;
+}

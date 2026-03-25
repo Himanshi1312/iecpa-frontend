@@ -38,4 +38,8 @@ export class Manufacturers {
       }
     }
   }
+
+  canViewProfile(member: any): boolean {
+    return !!member?.payments?.length && member?.status == 1;
+  }
 }

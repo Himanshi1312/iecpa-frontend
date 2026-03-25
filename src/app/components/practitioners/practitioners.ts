@@ -67,8 +67,12 @@ export class Practitioners {
   }
 
   search(term: string) {
-     console.log("Search input:", term);
+    console.log("Search input:", term);
     this.searchState$.next({ page: 1, search: term });
+  }
+
+  canViewProfile(member: any): boolean {
+    return !!member?.payments?.length && member?.status == 1;
   }
 
 }

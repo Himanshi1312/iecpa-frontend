@@ -50,10 +50,10 @@
                   data-id="66f3b3b" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                   data-widget_type="icon-box.default">
                   <div class="elementor-widget-container">
-                    <a [routerLink]="member.payments?.length > 0 ? ['/practitioner-detail'] : null"
-                      [queryParams]="{ id: member.id }" [class.disabled]="!(member.payments?.length > 0)"
-                      [attr.aria-disabled]="!(member.payments?.length > 0)"
-                      (click)="member.payments?.length > 0 ? null : $event.preventDefault()"
+                    <a [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
+                      [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
+                      [attr.aria-disabled]="!canViewProfile(member)"
+                      (click)="canViewProfile(member) ? null : $event.preventDefault()"
                       class="elementor-icon-box-wrapper">
                       <div class="elementor-icon-box-content text-center">
                         <h3 class="elementor-icon-box-title">

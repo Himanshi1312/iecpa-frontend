@@ -96,7 +96,7 @@ export class RegisterPractitionerComponent implements OnInit {
         [Validators.required, Validators.pattern(/^[0-9+\- ]*$/)],
       ],
       centre_address: ["", Validators.required],
-   centre_image: [null, [Validators.required, this.imageValidator]],
+      centre_image: [null, [Validators.required, this.imageValidator]],
       doctorProfile: ["", Validators.required],
       otherInfo: [""],
     });

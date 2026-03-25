@@ -63,16 +63,9 @@
                             <div
                                 class="elementor-element elementor-element-ff49469 image-anime elementor-widget elementor-widget-image committee-box-img mb-0">
                                 <div class="elementor-widget-container">
-
-                                    <a [routerLink]="member.payments?.length > 0 ? ['/assistant-detail'] : null"
-                                        [queryParams]="{ id: member.id }"
-                                        [class.disabled]="!(member.payments?.length > 0)"
-                                        [attr.aria-disabled]="!(member.payments?.length > 0)"
-                                        (click)="member.payments?.length > 0 ? null : $event.preventDefault()">
-                                        <img [src]="member.image" [alt]="member.name" width="440" height="545"
-                                            loading="lazy" decoding="async" />
-                                    </a>
-
+                                    <img [ngClass]="!canViewProfile(member) ? 'blur-profile' : ''" [src]="member.image"
+                                        alt="{{ member.name }}" width="440" height="545" loading="lazy"
+                                        decoding="async" />
                                 </div>
                             </div>
                             <!-- CONTENT BOX -->
@@ -81,24 +74,24 @@
                                 <div
                                     class="elementor-element elementor-element-a35c6f4 elementor-widget elementor-widget-icon-box">
                                     <div class="elementor-widget-container">
-                                        <a [routerLink]="member.payments?.length > 0 ? ['/assistant-detail'] : null"
-                                            [queryParams]="{ id: member.id }"
-                                            [class.disabled]="!(member.payments?.length > 0)"
-                                            [attr.aria-disabled]="!(member.payments?.length > 0)"
-                                            (click)="member.payments?.length > 0 ? null : $event.preventDefault()"
+                                        <a [routerLink]="canViewProfile(member) ? ['/assistant-detail'] : null"
+                                            [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
+                                            [attr.aria-disabled]="!canViewProfile(member)"
+                                            (click)="canViewProfile(member) ? null : $event.preventDefault()"
                                             class="elementor-icon-box-wrapper">
                                             <div class="elementor-icon-box-content text-center">
                                                 <h3 class="elementor-icon-box-title fs-6 fw-semibold">
-
                                                     {{ member.name }}
-
                                                 </h3>
                                                 <p class="elementor-icon-box-description">
-                                                    {{ member.specialization }}
+                                                    Cardiologist
                                                 </p>
                                             </div>
                                             <div class="right-arrow">
-                                                <span>View Profile</span>
+                                                <a [routerLink]="canViewProfile(member) ? ['/assistant-detail'] : null"
+                                                    [queryParams]="{ id: member.id }">
+                                                    <span>View Profile</span>
+                                                </a>
                                             </div>
                                         </a>
                                     </div>
@@ -114,8 +107,8 @@
                 </div>
 
                 <!-- WHEN NO DATA -->
-                <div *ngIf="(assistants$ | async)?.length === 0" class="no-results">
-                    No members found.
+                <div *ngIf="(assistants$ | async)?.length === 0" class="no-results text-center text-danger fw-bold">
+                    No Team Members Found.
                 </div>
 
             </div>
