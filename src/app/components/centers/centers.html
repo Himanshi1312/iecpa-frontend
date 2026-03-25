@@ -16,6 +16,15 @@
                                 </p>
                             </div>
                         </div>
+                         <div
+                         class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
+                            <div class="search-bar">
+                                <input #searchInput type="text" placeholder="What are you looking for?"
+                                      (keyup)="search(searchInput.value)" />
+                                            <button (click)="search(searchInput.value)">Search</button>
+                                                <button (click)="search(''); searchInput.value=''">Reset</button>
+                                     </div>
+                             </div>
                     </div>
                 </div>
             </div>
@@ -71,16 +80,6 @@
                                                                     <p class="elementor-icon-box-description">
                                                                        <a target="_blank" [href]="item.link">{{ item.address }}</a>
                                                                     </p>
-                                                                </div>
-                                                                <div class="right-arrow">
-                                                                    <!-- <a
-
-                                                                        [class.disabled]="!(item.payments?.length > 0)"
-                                                                        [attr.aria-disabled]="!(item.payments?.length > 0)"
-                                                                        (click)="item.payments?.length > 0 ? null : $event.preventDefault()">
-                                                                        <span>View Profile</span>
-                                                                    </a> -->
-
                                                                 </div>
                                                             </a>
                                                         </div>

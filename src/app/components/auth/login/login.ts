@@ -79,7 +79,7 @@ export class LoginComponent implements OnInit {
 
           // Case C: error.message available
           if (error?.message) {
-            this.toastr.error("Please enter valid password","Error");
+            this.toastr.error("Please enter valid information","Error");
             console.log(error.message);
             return;
           }
