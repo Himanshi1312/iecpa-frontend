@@ -6,7 +6,7 @@ import { OurTeam } from "./components/our-team/our-team";
 import { VideoGallery } from "./components/video-gallery/video-gallery";
 import { AboutUs } from "./components/about-us/about-us";
 import { ContactUs } from "./components/contact-us/contact-us";
-import { AssistantsListing } from "./components/assistants-listing/assistants-listing";
+import { Assistants } from "./components/assistants/assistants";
 import { CommitteeMembers } from "./components/committee-members/committee-members";
 import { Manufacturers } from "./components/manufacturers/manufacturers";
 import { Practitioners } from "./components/practitioners/practitioners";
@@ -16,7 +16,7 @@ import { Publications } from "./components/publications/publications";
 import { Centers } from "./components/centers/centers";
 import { PractitionerDetail } from "./components/practitioner-detail/practitioner-detail";
 import { CommitteeMemberDetail } from "./components/committee-member-detail/committee-member-detail";
-import { ManufactureDetail } from "./components/manufacture-detail/manufacture-detail";
+import { ManufacturerDetail } from "./components/manufacturer-detail/manufacturer-detail";
 import { AssistantDetail } from "./components/assistant-detail/assistant-detail";
 import { CenterDetail } from "./components/center-detail/center-detail";
 import { Events } from "./components/events/events";
@@ -73,7 +73,7 @@ export const routes: Routes = [
         path: "committee-member-detail",
         component: CommitteeMemberDetail,
       },
-      { path: "manufacture-detail", component: ManufactureDetail },
+      { path: "manufacturer-detail", component: ManufacturerDetail },
       { path: "assistant-detail", component: AssistantDetail },
       { path: "events", component: Events },
       { path: "event-detail", component: EventDetail },
@@ -81,7 +81,7 @@ export const routes: Routes = [
       { path: "testimonials", component: Testimonials },
       { path: "video-testimonials", component: VideoTestimonials },
       { path: "contact-us", component: ContactUs },
-      { path: "assistants", component: AssistantsListing },
+      { path: "assistants", component: Assistants },
       {
         path: "committee-members",
         component: CommitteeMembers,

@@ -119,8 +119,8 @@
                                     
                                             </div>
                                         </div>
-                                        <div *ngIf="(upcomingevents$ | async)?.length === 0" class="no-results">
-                                            No upcoming event found.
+                                        <div *ngIf="(upcomingevents$ | async)?.length === 0" class="no-results text-center text-danger fw-bold">
+                                            No Upcoming Events Found.
                                         </div>
                                     </div>
                                 </div>
@@ -205,8 +205,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div *ngIf="(pastevents$ | async)?.length === 0" class="no-results">
-                                            No past event found.
+                                        <div *ngIf="(pastevents$ | async)?.length === 0" class="no-results text-center text-danger fw-bold">
+                                            No Past Events Found.
                                         </div>
                                     </div>
                                 </div>

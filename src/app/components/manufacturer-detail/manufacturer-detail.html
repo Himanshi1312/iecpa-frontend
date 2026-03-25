@@ -1,4 +1,13 @@
-<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835" *ngIf="manufactureDetail$ | async as manufacture;">>
+<div *ngIf="isLoading" class="container py-5 text-center">
+    Loading manufacturer details...
+</div>
+
+<div *ngIf="isRedirecting" class="container py-5 text-center">
+    Access unavailable. Returning to the previous page...
+</div>
+
+<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
+    *ngIf="manufacturerDetail$ | async as manufacture;">
     <div class="elementor-element elementor-element-4a8f54b e-flex e-con-boxed e-con e-parent" data-id="4a8f54b"
         data-element_type="container">
         <div class="e-con-inner">
@@ -50,8 +59,8 @@
     <div class="elementor-element elementor-element-7185b2e e-flex e-con-boxed e-con e-parent" data-id="7185b2e"
         data-element_type="container">
         <div class="e-con-inner">
-            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child"
-                data-id="a1e7451" data-element_type="container">
+            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child" data-id="a1e7451"
+                data-element_type="container">
                 <div class="elementor-element elementor-element-a4f5a1c e-con-full sticky-column e-flex  e-con e-child"
                     data-id="a4f5a1c" data-element_type="container"
                     data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;}">
@@ -78,23 +87,27 @@
                             <div class="elementor-widget-container">
                                 <ul class="elementor-icon-list-items">
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Name:</span><span> {{manufacture.name}}</span>
+                                        <span class="elementor-icon-list-text"><span>Name:</span><span>
+                                                {{manufacture.name}}</span>
                                         </span>
                                     </li>
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Position:
-                                        </span> {{manufacture.specialization}}</span>
+                                        <span class="elementor-icon-list-text">
+                                            <span>Position:</span> {{manufacture.user_type | lowercase | titlecase
+                                            }} {{manufacture.is_commitee == 1 ? '( Committee Member )' : ''}}
+                                        </span>
                                     </li>
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Phone:</span> {{manufacture.mobile}}</span>
+                                        <span class="elementor-icon-list-text"><span>Phone:</span>
+                                            {{manufacture.mobile}}</span>
                                     </li>
                                     <li class="elementor-icon-list-item">
                                         <span
                                             class="elementor-icon-list-text"><span>E-mail:</span>{{manufacture.email}}</span>
                                     </li>
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Experience:</span> 16
-                                            years</span>
+                                        <span class="elementor-icon-list-text"><span>Gender:</span>
+                                            {{manufacture.gender}}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -120,19 +133,16 @@
                                     <ul class="ekit_social_media">
                                         <li class="elementor-repeater-item-107df86">
                                             <a href="#" aria-label="Facebook" class="twitter">
-
                                                 <i aria-hidden="true" class="fab fa-x-twitter"></i>
                                             </a>
                                         </li>
                                         <li class="elementor-repeater-item-47aef19">
                                             <a href="#" aria-label="linkedin" class="in">
-
                                                 <i aria-hidden="true" class="fab fa-linkedin-in"></i>
                                             </a>
                                         </li>
                                         <li class="elementor-repeater-item-4d4df05">
                                             <a href="#" aria-label="Pinterest" class="pinterest">
-
                                                 <i aria-hidden="true" class="icon icon-pinterest"></i>
                                             </a>
                                         </li>
@@ -143,8 +153,8 @@
                     </div>
                 </div>
             </div>
-            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child"
-                data-id="eea782d" data-element_type="container">
+            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child" data-id="eea782d"
+                data-element_type="container">
                 <div class="elementor-element elementor-element-8a26a32 e-con-full e-flex e-con e-child"
                     data-id="8a26a32" data-element_type="container">
                     <div class="elementor-element elementor-element-3b3360b at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
@@ -160,15 +170,7 @@
                         data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
                         data-widget_type="text-editor.default">
                         <div class="elementor-widget-container">
-                            <p>Dr. Esther Howard is a highly experienced Psychologist with over 12 years of
-                                expertise in diagnosing and treating a wide range of eye conditions. She specializes
-                                in advanced procedures like cataract surgery, LASIK, and the management of glaucoma
-                                and retinal disorders. With a deep commitment to patient care, Dr. Carter ensures
-                                personalized treatment plans tailored to each individual&#8217;s needs. Her focus on
-                                cutting-edge techniques and compassionate care has made her a trusted name in the
-                                field of ophthalmology. Whether conducting routine eye exams or performing intricate
-                                surgeries, Dr. Carter strives to enhance vision and improve the quality of life for
-                                her patients.</p>
+                            <p>{{manufacture.brief_profile}}</p>
                         </div>
                     </div>
                 </div>

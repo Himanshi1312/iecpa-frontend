@@ -7,13 +7,13 @@ import { Observable, of, BehaviorSubject } from "rxjs";
 import { RouterLink } from "@angular/router";
 
 @Component({
-  selector: "app-assistants-listing",
+  selector: "app-assistants",
   standalone: true,
   imports: [CommonModule, RouterLink],
-  templateUrl: "./assistants-listing.html",
-  styleUrl: "./assistants-listing.css",
+  templateUrl: "./assistants.html",
+  styleUrl: "./assistants.css",
 })
-export class AssistantsListing {
+export class Assistants {
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
 
   // Unified state for page and search term
@@ -58,5 +58,9 @@ export class AssistantsListing {
 
   search(term: string) {
     this.searchState$.next({ page: 1, search: term });
+  }
+
+  canViewProfile(member: any): boolean {
+    return !!member?.payments?.length && member?.status == 1;
   }
 }

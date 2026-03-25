@@ -49,11 +49,11 @@
                                     data-id="66f3b3b" data-element_type="widget"
                                     data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
                                     <div class="elementor-widget-container">
-                                        <a [routerLink]="item.payments?.length > 0 ? ['/center-detail'] : null"
+                                        <a [routerLink]="canViewProfile(item) ? ['/center-detail'] : null"
                                             [queryParams]="{ id: item.id }"
-                                            [class.disabled]="!(item.payments?.length > 0)"
-                                            [attr.aria-disabled]="!(item.payments?.length > 0)"
-                                            (click)="item.payments?.length > 0 ? null : $event.preventDefault()"
+                                            [class.disabled]="!canViewProfile(item)"
+                                            [attr.aria-disabled]="!canViewProfile(item)"
+                                            (click)="canViewProfile(item) ? null : $event.preventDefault()"
                                             class="elementor-icon-box-wrapper">
                                             <div class="elementor-icon-box-content text-center">
                                                 <h3 class="elementor-icon-box-title">

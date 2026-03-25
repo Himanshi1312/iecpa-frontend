@@ -45,4 +45,8 @@ export class Centers {
       }
     }
   }
+
+  canViewProfile(item: any): boolean {
+    return !!item?.payments?.length && item?.status == 1;
+  }
 }

@@ -58,4 +58,8 @@ export class Manufacturers {
   search(term: string) {
     this.searchState$.next({ page: 1, search: term });
   }
+
+  canViewProfile(member: any): boolean {
+    return !!member?.payments?.length && member?.status == 1;
+  }
 }

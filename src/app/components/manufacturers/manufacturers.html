@@ -56,16 +56,14 @@
     <div class="practitionersItems manufacturers py-5">
         <div class="container-xxl px-5">
             <div class="row">
-                <div class="col-md-3 " *ngFor="let member of (manufacturers$ | async) ?? []"
-                    [ngClass]="member.payments?.[0]?.status === '1' ? '' : 'disabled'">
+                <div class="col-md-3 " *ngFor="let member of (manufacturers$ | async) ?? []">
                     <div class="manufecturesItemsBox team-member-item commite-member-box w-100 p-0 ">
                         <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img mb-0"
                             data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                             data-widget_type="image.default">
                             <div class="elementor-widget-container">
-                                <img [ngClass]="member.payments?.[0]?.status === '1' ? '' : 'disabled'"
-                                    [src]="member.image" alt="{{ member.name }}" width="440" height="545" loading="lazy"
-                                    decoding="async" />
+                                <img [ngClass]="!canViewProfile(member) ? 'blur-profile' : ''" [src]="member.image"
+                                    alt="{{ member.name }}" width="440" height="545" loading="lazy" decoding="async" />
                             </div>
                         </div>
                         <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pb-4 mb-1"
@@ -75,16 +73,15 @@
                                 data-id="66f3b3b" data-element_type="widget"
                                 data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
                                 <div class="elementor-widget-container">
-                                    <a [routerLink]="member.payments?.length > 0 ? ['/practitioner-detail'] : null"
-                                        [queryParams]="{ id: member.id }"
-                                        [class.disabled]="!(member.payments?.length > 0)"
-                                        [attr.aria-disabled]="!(member.payments?.length > 0)"
-                                        (click)="member.payments?.length > 0 ? null : $event.preventDefault()"
-                                        [ngClass]="member.payments?.[0]?.status === '1' ? '' : 'disabled'"
+                                    <a [routerLink]="canViewProfile(member) ? ['/manufacturer-detail'] : null"
+                                        [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
+                                        [attr.aria-disabled]="!canViewProfile(member)"
+                                        (click)="canViewProfile(member) ? null : $event.preventDefault()"
                                         class="elementor-icon-box-wrapper">
                                         <div class="elementor-icon-box-content text-center mb-2">
                                             <h3 class="elementor-icon-box-title fw-semibold mb-0">
-                                                <a class="fs-6 fw-semibold" [routerLink]="['/practitioner-detail']"
+                                                <a class="fs-6 fw-semibold"
+                                                    [routerLink]="canViewProfile(member) ? ['/manufacturer-detail'] : null"
                                                     [queryParams]="{ id: member.id }">
                                                     {{ member.name }}
                                                 </a>
@@ -94,7 +91,10 @@
                                             </p>
                                         </div>
                                         <div class="right-arrow">
-                                            <span>View Profile</span>
+                                            <a [routerLink]="canViewProfile(member) ? ['/manufacturer-detail'] : null"
+                                                [queryParams]="{ id: member.id }">
+                                                <span>View Profile</span>
+                                            </a>
                                         </div>
                                     </a>
                                 </div>
@@ -102,8 +102,9 @@
                         </div>
                     </div>
                 </div>
-                <ng-container *ngIf="(manufacturers$ | async)?.length === 0" class="no-results">
-                    No members found.
+                <ng-container *ngIf="(manufacturers$ | async)?.length === 0"
+                    class="no-results text-center text-danger fw-bold">
+                    No Team Members Found.
                 </ng-container>
             </div>
         </div>

@@ -1,3 +1,11 @@
+<div *ngIf="isLoading" class="container py-5 text-center">
+    Loading assistant details...
+</div>
+
+<div *ngIf="isRedirecting" class="container py-5 text-center">
+    Access unavailable. Returning to the previous page...
+</div>
+
 <div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
     *ngIf="assistantDetail$ | async as assistantDetail;">
     <div class="elementor-element elementor-element-4a8f54b e-flex e-con-boxed e-con e-parent" data-id="4a8f54b"
@@ -26,7 +34,7 @@
                                                 class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
                                                 <!-- {{committeeMember.specialization}} -->
                                                 Cardiologist
-                                                <span>( {{assistantDetail.user_type | lowercase | titlecase }} ) {{assistantDetail.is_commitee == 1 ? '( Committee member )' : ''}} </span>
+                                                <span>( {{assistantDetail.user_type | lowercase | titlecase }} ) {{assistantDetail.is_commitee == 1 ? '( Committee Member )' : ''}} </span>
                                             </p>
                                         </div>
                                     </div>
@@ -81,7 +89,7 @@
                                         </li>
                                         <li class="elementor-icon-list-item">
                                             <span class="elementor-icon-list-text">
-                                                <span>Position:</span> {{assistantDetail.user_type | lowercase | titlecase }} {{assistantDetail.is_commitee == 1 ? '( Committee member )' : ''}} </span>
+                                                <span>Position:</span> {{assistantDetail.user_type | lowercase | titlecase }} {{assistantDetail.is_commitee == 1 ? '( Committee Member )' : ''}} </span>
                                         </li>
                                         <li class="elementor-icon-list-item">
                                             <span class="elementor-icon-list-text"><span>Phone:</span>

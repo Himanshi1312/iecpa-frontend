@@ -6,6 +6,7 @@ import { environment } from '../environments/environment';
 import { Router, NavigationEnd } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { filter } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-root',
@@ -23,6 +24,7 @@ export class App implements OnInit {
     private homeService: HomeServices,
     private router: Router,
     private viewportScroller: ViewportScroller,
+    private toastr: ToastrService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -31,6 +33,7 @@ export class App implements OnInit {
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
       this.viewportScroller.scrollToPosition([0, 0]);
+      this.showFlashMessage();
     });
 
     if (!isPlatformBrowser(this.platformId)) {
@@ -68,5 +71,18 @@ export class App implements OnInit {
     link.href = url;
 
     document.head.appendChild(link);
+  }
+
+  private showFlashMessage() {
+    if (typeof window === 'undefined' || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const flashError = sessionStorage.getItem('flash_error');
+
+    if (flashError) {
+      this.toastr.error(flashError, 'Error');
+      sessionStorage.removeItem('flash_error');
+    }
   }
 }

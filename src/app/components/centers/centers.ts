@@ -12,7 +12,7 @@ import { Meta, Title } from "@angular/platform-browser";
 
 @Component({
   selector: "app-centers",
-  imports: [CommonModule , RouterLink],
+  imports: [CommonModule, RouterLink],
   templateUrl: "./centers.html",
   styleUrl: "./centers.css",
 })
@@ -31,7 +31,7 @@ export class Centers {
     // SEO metadata setup
     this.route.data.subscribe(({ metaData }) => {
       const data = metaData.response;
-      console.log("tweyuwqteyuqteqyuetqeyuq", data);
+      console.log("centers", data);
       this.titleService.setTitle(data.meta_title || "Default Title");
 
       this.meta.addTags([
@@ -68,5 +68,9 @@ export class Centers {
   goToPage(page: number) {
     const state = this.searchState$.getValue();
     this.searchState$.next({ ...state, page });
+  }
+
+  canViewProfile(item: any): boolean {
+    return !!item?.payments?.length && item?.status == 1;
   }
 }
