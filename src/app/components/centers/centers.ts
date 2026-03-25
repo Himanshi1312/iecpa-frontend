@@ -12,7 +12,7 @@ import { Meta, Title } from "@angular/platform-browser";
 
 @Component({
   selector: "app-centers",
-  imports: [CommonModule],
+  imports: [CommonModule , RouterLink],
   templateUrl: "./centers.html",
   styleUrl: "./centers.css",
 })

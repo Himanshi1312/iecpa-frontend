@@ -6,7 +6,7 @@ import {
   ReactiveFormsModule,
 } from "@angular/forms";
 import { Auth } from "../../../services/auth-services/auth";
-import { Router } from "@angular/router";
+import { Router , RouterLink} from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
@@ -14,7 +14,7 @@ import { FormsModule } from "@angular/forms";
 @Component({
   selector: "app-forgot-password",
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, FormsModule],
+  imports: [ReactiveFormsModule, CommonModule, FormsModule , RouterLink],
   templateUrl: "./forgot-password.html",
   styleUrl: "./forgot-password.css",
 })

@@ -74,6 +74,7 @@
                                             <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-3 gap-5 bg-white event-card"
                                                 data-id="ae1be24" data-element_type="container"
                                                 data-settings='{"animation":"fadeInUp"}'>
+                                                <a [routerLink]="['/event-detail']" [queryParams]="{id: member.id}">
                                                 <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
                                                     data-id="ff49469" data-element_type="widget"
                                                     data-settings='{"ekit_we_effect_on":"none"}'
@@ -83,6 +84,8 @@
                                                             loading="lazy" decoding="async" />
                                                     </div>
                                                 </div>
+                                                   </a>
+                            
                                                 <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child m-0 w-100 rounded-0 border-0 p-0 pt-0 overflow-visible"
                                                     data-id="f1d7542" data-element_type="container"
                                                     data-settings='{"background_background":"classic"}'>
@@ -90,6 +93,7 @@
                                                         data-id="66f3b3b" data-element_type="widget"
                                                         data-settings='{"ekit_we_effect_on":"none"}'
                                                         data-widget_type="icon-box.default">
+                                                
                                                         <div class="elementor-widget-container">
                                                             <div class="elementor-icon-box-wrapper">
                                                                 <div class="elementor-icon-box-content">
@@ -103,13 +107,16 @@
                                                                                 class="eventdate venue">{{member.venue}}</span>
                                                                         </a>
                                                                     </h3>
-                                                                    <p class="text-start mb-0">{{member.description}}
-                                                                    </p>
+            
+                                                            <p class="text-start mb-0">{{member.description}}
+                                                             </p>
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                            </div>
+                                                         
                                                     </div>
                                                 </div>
+                                    
                                             </div>
                                         </div>
                                         <div *ngIf="(upcomingevents$ | async)?.length === 0" class="no-results">
@@ -117,6 +124,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- Pagination section -->
                                 <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
                                     <ul class="pagination justify-content-center">
 

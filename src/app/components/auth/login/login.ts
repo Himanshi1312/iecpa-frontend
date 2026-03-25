@@ -31,8 +31,8 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     this.formData = new FormGroup({
-      userName: new FormControl("admin", [Validators.required]),
-      password: new FormControl("admin", [Validators.required]),
+      userName: new FormControl("", [Validators.required]),
+      password: new FormControl("", [Validators.required]),
     });
   }
 
@@ -62,7 +62,8 @@ export class LoginComponent implements OnInit {
             for (const field in apiErrors) {
               if (Array.isArray(apiErrors[field])) {
                 apiErrors[field].forEach((msg: string) => {
-                  this.toastr.error(msg, "Error");
+                  this.toastr.error("Please fill all required fields correctly.", "Error");
+                  console.log(msg);
                 });
               }
             }
@@ -71,13 +72,15 @@ export class LoginComponent implements OnInit {
 
           // Case B: error.error contains a simple string message
           if (typeof error?.error === "string") {
-            this.toastr.error(error.error, "Error");
+            this.toastr.error("Please fill all required fields correctly.", "Error");
+            console.log(error.error);
             return;
           }
 
           // Case C: error.message available
           if (error?.message) {
-            this.toastr.error(error.message, "Error");
+            this.toastr.error("Please enter valid password","Error");
+            console.log(error.message);
             return;
           }
 
