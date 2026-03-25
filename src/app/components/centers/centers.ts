@@ -12,14 +12,14 @@ import { Meta, Title } from "@angular/platform-browser";
 
 @Component({
   selector: "app-centers",
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule , RouterLink],
   templateUrl: "./centers.html",
   styleUrl: "./centers.css",
 })
 export class Centers {
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
 
-  searchState$ = new BehaviorSubject<{ page: number, search: string }>({
+  searchState$ = new BehaviorSubject<{ page: number ;search: string }>({ 
     page: 1,
     search: "",
   });
@@ -34,7 +34,7 @@ export class Centers {
     // SEO metadata setup
     this.route.data.subscribe(({ metaData }) => {
       const data = metaData.response;
-      console.log("centers", data);
+      console.log("tweyuwqteyuqteqyuetqeyuq", data);
       this.titleService.setTitle(data.meta_title || "Default Title");
 
       this.meta.addTags([
@@ -50,15 +50,16 @@ export class Centers {
       debounceTime(200),
 
       distinctUntilChanged((prev, curr) => {
-        if (curr.search === "") return false;
+        if(curr.search === "") return false;
         return prev.search === curr.search && prev.page === curr.page;
       }),
 
-      switchMap(({ page, search }) =>
+      switchMap(({ page , search}) =>
         this.memberServices.getCentersData(page, search).pipe(
           tap((res: any) => {
             this.totalPages = res.response.last_page;
             console.log("Center:", res.response.data[0]);
+            console.log(search);
           }),
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({
@@ -79,12 +80,8 @@ export class Centers {
     const state = this.searchState$.getValue();
     this.searchState$.next({ ...state, page });
   }
-
-  canViewProfile(item: any): boolean {
-    return !!item?.payments?.length && item?.status == 1;
-  }
   search(term: string) {
-    console.log("Search input:", term);
+     console.log("Search input:", term);
     this.searchState$.next({ page: 1, search: term });
   }
 

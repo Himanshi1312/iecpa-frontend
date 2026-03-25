@@ -26,8 +26,9 @@ export class Footer {
       .pipe(
         map((res: any) => {
           const data = res?.response;
-          console.log("footerdata", data);   // ✅ your console log stays
-
+          console.log("footerdata", data); 
+            // ✅ your console log stays
+                     console.log(this.footerData$);
           if (data?.image) {
             data.image = `${this.baseUrl}/images/logo/${data.image}`;
           }

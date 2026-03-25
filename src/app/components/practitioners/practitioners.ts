@@ -38,6 +38,7 @@ export class Practitioners {
         this.memberServices.getPractitionersData(page, search).pipe(
           tap((res: any) => {
             this.totalPages = res.response.last_page;
+            console.log(search);
           }),
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
