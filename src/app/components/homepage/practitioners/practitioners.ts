@@ -20,8 +20,9 @@ export class Practitioners {
     autoplay: false,
     autoplayTimeout: 3000,
     autoplayHoverPause: true,
-    autoHeight: false,   // ✅ adjusts height automatically
+    autoHeight: false,   // adjusts height automatically
     autoWidth: false,   // keep false for responsive width
+    skip_validateItems: true,
     responsive: {
       0: {
         items: 1

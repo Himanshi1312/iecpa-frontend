@@ -1,12 +1,9 @@
-<div *ngIf="isLoading" class="container py-5 text-center">
-    Loading center details...
-</div>
+<app-detail-page-state [isLoading]="isLoading" [isRedirecting]="isRedirecting"
+    loadingMessage="Loading center details...">
+</app-detail-page-state>
 
-<div *ngIf="isRedirecting" class="container py-5 text-center">
-    Access unavailable. Returning to the previous page...
-</div>
-
-<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835" *ngIf="centerDetail$ | async as centerDetail;">
+<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
+    *ngIf="centerDetail$ | async as centerDetail;">
     <div class="elementor-element elementor-element-4a8f54b e-flex e-con-boxed e-con e-parent" data-id="4a8f54b"
         data-element_type="container">
         <div class="e-con-inner">
@@ -34,8 +31,8 @@
     <div class="elementor-element elementor-element-7185b2e e-flex e-con-boxed e-con e-parent" data-id="7185b2e"
         data-element_type="container">
         <div class="e-con-inner">
-            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child"
-                data-id="a1e7451" data-element_type="container">
+            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child" data-id="a1e7451"
+                data-element_type="container">
                 <div class="elementor-element elementor-element-a4f5a1c e-con-full sticky-column e-flex  e-con e-child"
                     data-id="a4f5a1c" data-element_type="container"
                     data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;}">
@@ -47,8 +44,7 @@
                             data-widget_type="image.default">
                             <div class="elementor-widget-container">
                                 <img fetchpriority="high" decoding="async" width="440" height="545"
-                                    [src]="centerDetail.image"
-                                    class="attachment-full size-full wp-image-1695" alt="">
+                                    [src]="centerDetail.image" class="attachment-full size-full wp-image-1695" alt="">
                             </div>
                         </div>
                     </div>
@@ -62,7 +58,8 @@
                             <div class="elementor-widget-container">
                                 <ul class="elementor-icon-list-items">
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Name:</span><span> {{centerDetail.name}}</span>
+                                        <span class="elementor-icon-list-text"><span>Name:</span><span>
+                                                {{centerDetail.name}}</span>
                                         </span>
                                     </li>
                                     <li class="elementor-icon-list-item">
@@ -74,7 +71,8 @@
                                             class="elementor-icon-list-text"><span>Address:</span>{{centerDetail.address}}</span>
                                     </li>
                                     <li class="elementor-icon-list-item">
-                                        <span class="elementor-icon-list-text"><span>Link:</span>{{centerDetail.link}}</span>
+                                        <span
+                                            class="elementor-icon-list-text"><span>Link:</span>{{centerDetail.link}}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -123,8 +121,8 @@
                     </div>
                 </div>
             </div>
-            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child"
-                data-id="eea782d" data-element_type="container">
+            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child" data-id="eea782d"
+                data-element_type="container">
                 <div class="elementor-element elementor-element-8a26a32 e-con-full e-flex e-con e-child"
                     data-id="8a26a32" data-element_type="container">
                     <div class="elementor-element elementor-element-3b3360b at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"

@@ -13,9 +13,18 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/iecpa-frontend",
+            "outputPath": {
+              "base": "dist/iecpa-frontend",
+              "browser": "browser",
+              "server": "server"
+            },
             "index": "src/index.html",
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "ssr": {
+              "entry": "src/server.ts"
+            },
+            "outputMode": "server",
             "tsConfig": "tsconfig.app.json",
             "baseHref": "/",
             "assets": [
@@ -64,47 +73,6 @@
             }
           },
           "defaultConfiguration": "production"
-        },
-        "server": {
-          "builder": "@angular/build:server",
-          "options": {
-            "outputPath": "dist/iecpa-frontend/server",
-            "main": "src/main.server.ts",
-            "tsConfig": "tsconfig.server.json"
-          },
-          "configurations": {
-            "production": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.development.ts",
-                  "with": "src/environments/environment.ts"
-                }
-              ]
-            },
-            "development": {
-              "optimization": false,
-              "sourceMap": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve-ssr": {
-          "builder": "@angular/build:ssr",
-          "options": {
-            "browserTarget": "iecpa-frontend:build",
-            "serverTarget": "iecpa-frontend:server"
-          },
-          "configurations": {
-            "production": {
-              "browserTarget": "iecpa-frontend:build:production",
-              "serverTarget": "iecpa-frontend:server:production"
-            },
-            "development": {
-              "browserTarget": "iecpa-frontend:build:development",
-              "serverTarget": "iecpa-frontend:server:development"
-            }
-          },
-          "defaultConfiguration": "development"
         },
         "serve": {
           "builder": "@angular/build:dev-server",

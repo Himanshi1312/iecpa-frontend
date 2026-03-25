@@ -2,7 +2,7 @@
 
   <div class="text-start mb-4">
     <h2 class="fw-bold">Choose Your Payment Method</h2>
-    <h5 class="text-muted">Plan Fee: <span class="text-primary fw-semibold">{{ amount }}</span></h5>
+    <h5 class="text-muted">Plan Fee: <span class="text-primary fw-semibold">{{ amount$ | async }}</span></h5>
   </div>
 
   <!-- Tabs Navigation -->
@@ -64,7 +64,8 @@
               </p>
 
               <p>
-                {{ validityPeriod ? 'Validity: ' + validityPeriod.from + ' → ' + validityPeriod.to : 'Validity: Not Available' }}
+                {{ validityPeriod ? 'Validity: ' + validityPeriod.from + ' → ' + validityPeriod.to : 'Validity: Not
+                Available' }}
               </p>
             </div>
 

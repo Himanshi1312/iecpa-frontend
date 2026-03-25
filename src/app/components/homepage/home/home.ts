@@ -29,6 +29,7 @@ import { ChangeDetectorRef } from "@angular/core";
 import { AboutUs } from "../../about-us/about-us";
 import { HttpClient } from "@angular/common/http";
 import { MemberServices } from "../../../services/member-services/member-services";
+import { storageUrl } from "../../../shared/utils/asset-url";
 
 @Component({
   selector: "app-home",
@@ -97,7 +98,6 @@ export class Home {
   };
   data: any = null;
   authToken: string | null = null;
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
   http: any;
 
   constructor(
@@ -155,7 +155,7 @@ export class Home {
       map((data: any) =>
         (data?.committee_members || []).map((member: any) => ({
           ...member,
-          image: `${this.baseUrl}/storage/${member.image}`,
+          image: storageUrl(member.image),
         }))
       ),
       tap((data) => console.log("Committee members:", data))
@@ -192,7 +192,7 @@ export class Home {
       map((data: any) =>
         (data?.galleries || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/storage/${item.image}`,
+          image: storageUrl(item.image),
         }))
       ),
       tap((data) => console.log("Gallery:", data))
@@ -202,7 +202,7 @@ export class Home {
       map((data: any) =>
         (data?.assistants || []).map((member: any) => ({
           ...member,
-          image: `${this.baseUrl}/storage/${member.image}`,
+          image: storageUrl(member.image),
         }))
       ),
       tap((data) => console.log("assistants:", data))
@@ -212,7 +212,7 @@ export class Home {
       map((data: any) =>
         (data?.practitioners || []).map((member: any) => ({
           ...member,
-          image: `${this.baseUrl}/storage/${member.image}`,
+          image: storageUrl(member.image),
         }))
       ),
       tap((data) => console.log("practitioners:", data))
@@ -222,7 +222,7 @@ export class Home {
       map((data: any) =>
         (data?.manufacturers || []).map((member: any) => ({
           ...member,
-          image: `${this.baseUrl}/storage/${member.image}`,
+          image: storageUrl(member.image),
         }))
       ),
       tap((data) => console.log("manufacturers:", data))
@@ -232,7 +232,7 @@ export class Home {
       map((data: any) =>
         (data?.events || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/storage/${item.image}`,
+          image: storageUrl(item.image),
         }))
       ),
       tap((data) => console.log("events:", data))
@@ -242,7 +242,7 @@ export class Home {
       map((data: any) =>
         (data?.posts || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/storage/${item.image}`,
+          image: storageUrl(item.image),
         }))
       ),
       tap((data) => console.log("posts:", data))
@@ -252,7 +252,7 @@ export class Home {
       map((data: any) =>
         (data?.publications || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/storage/${item.image}`,
+          image: storageUrl(item.image),
         }))
       ),
       tap((data) => console.log("publications:", data))
@@ -262,7 +262,7 @@ export class Home {
       map((data: any) =>
         (data?.centres || []).map((item: any) => ({
           ...item,
-          image: `${this.baseUrl}/storage/${item.image}`,
+          image: storageUrl(item.image),
         }))
       ),
       tap((data) => console.log("centers:", data))
@@ -278,7 +278,7 @@ export class Home {
 
         return [{
           ...item,
-          image: item.image ? `${this.baseUrl}/storage/${item.image}` : null
+          image: storageUrl(item.image)
         }];
       }),
       catchError((error) => {

@@ -28,6 +28,7 @@ export class CommitteeMembers {
     autoplayHoverPause: true,
     autoHeight: false,
     autoWidth: false,
+    skip_validateItems: true,
     responsive: {
       0: { items: 1, autoWidth: false },
       600: { items: 2, autoWidth: false },

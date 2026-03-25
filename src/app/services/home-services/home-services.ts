@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment.development';
 import { Observable } from 'rxjs';
+import { shareReplay } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -11,15 +12,22 @@ export class HomeServices {
     throw new Error('Method not implemented.');
   }
   private countriesCache: any[] = [];
-  constructor(private http:HttpClient) { }
+  private settings$?: Observable<any>;
+  constructor(private http: HttpClient) { }
   getHomeData() {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/home`, {
       withCredentials: false
     });
   }
   getSettings(): Observable<any> {
-    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/setting`, {
-    });
+    if (!this.settings$) {
+      this.settings$ = this.http.get(`${environment.BACKEND_API_BASE_URL}/api/setting`, {
+      }).pipe(
+        shareReplay(1)
+      );
+    }
+
+    return this.settings$;
   }
   getCountryData() {
     return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/countries`, {
@@ -37,7 +45,7 @@ export class HomeServices {
     });
   }
   contactForm(form: any) {
-    return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/contact-store`, {...form});
+    return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/contact-store`, { ...form });
   }
   getHealerDetail(slug: string) {
     return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/healer/details`, { slug: slug, timezone: "asia/kolkata" });

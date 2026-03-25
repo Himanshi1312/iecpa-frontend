@@ -1,5 +1,6 @@
 import {
   Component,
+  OnInit,
   AfterViewInit,
   AfterViewChecked,
   Input,
@@ -11,12 +12,13 @@ import { CommonModule } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { ActivatedRoute } from "@angular/router";
 import { Observable, of } from "rxjs";
-import { map, switchMap, catchError } from "rxjs/operators";
+import { map, switchMap, catchError, shareReplay, startWith, tap } from "rxjs/operators";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { Payment as PaymentService } from "../../../services/payment-services/payment";
 import { environment } from "../../../../environments/environment.development";
 import { ToastrService } from "ngx-toastr";
 import { Router } from "@angular/router";
+import { storageUrl } from "../../../shared/utils/asset-url";
 
 declare const paypal: any;
 
@@ -27,7 +29,7 @@ declare const paypal: any;
   templateUrl: "./payment.html",
   styleUrls: ["./payment.css"],
 })
-export class Payment implements AfterViewInit, AfterViewChecked {
+export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
   private readonly baseUrl = environment.BACKEND_API_BASE_URL;
   private readonly clientId = environment.PAYPAL_CLIENT_ID;
   private http = inject(HttpClient);
@@ -39,6 +41,7 @@ export class Payment implements AfterViewInit, AfterViewChecked {
   paypalContainer!: ElementRef;
 
   bankDetail$!: Observable<any>;
+  amount$!: Observable<string>;
   private isPayPalRendered = false;
   isViewReady = false;
 
@@ -61,9 +64,9 @@ export class Payment implements AfterViewInit, AfterViewChecked {
             const blog = res?.response?.bankdetails;
             return blog
               ? {
-                  ...blog,
-                  image: `${this.baseUrl}/storage/${blog.image}`,
-                }
+                ...blog,
+                image: storageUrl(blog.image),
+              }
               : null;
           }),
           catchError((error) => {
@@ -74,44 +77,48 @@ export class Payment implements AfterViewInit, AfterViewChecked {
         )
       )
     );
+
+    this.amount$ = this.paymentService.plansDataShow().pipe(
+      map((res: any) => {
+        if (!(res.success && res.data)) {
+          throw new Error("Failed to fetch plan data.");
+        }
+
+        const userRole = localStorage.getItem("userRole");
+        const data = res.data;
+
+        switch (userRole) {
+          case "practitioner":
+            return data.practitioners_fee || "10.00";
+          case "assistant":
+            return data.assistants_fee || "10.00";
+          case "manufacturer":
+            return data.manufacturers_fee || "10.00";
+          default:
+            return "10.00";
+        }
+      }),
+      tap((amount) => {
+        this.amount = amount;
+        console.log("Amount set based on role:", this.amount);
+      }),
+      startWith(this.amount),
+      catchError((err) => {
+        console.error("Error fetching plan data", err);
+        this.toastr.error("Failed to load membership fees.", "Error");
+        return of(this.amount);
+      }),
+      shareReplay(1)
+    );
   }
 
-  ngAfterViewInit(): void {
-    this.isViewReady = true;
+  ngOnInit(): void {
     const userId = localStorage.getItem("userId");
-    const userRole = localStorage.getItem("userRole");
 
     if (!userId) {
       this.toastr.error("User not logged in", "Error");
       return;
     }
-    this.paymentService.plansDataShow().subscribe({
-      next: (res: any) => {
-        if (res.success && res.data) {
-          const data = res.data;
-          switch (userRole) {
-            case "practitioner":
-              this.amount = data.practitioners_fee || "10.00";
-              break;
-            case "assistant":
-              this.amount = data.assistants_fee || "10.00";
-              break;
-            case "manufacturer":
-              this.amount = data.manufacturers_fee || "10.00";
-              break;
-            default:
-              this.amount = "10.00";
-          }
-          console.log("Amount set based on role:", this.amount);
-        } else {
-          this.toastr.error("Failed to fetch plan data.", "Error");
-        }
-      },
-      error: (err) => {
-        console.error("Error fetching plan data", err);
-        this.toastr.error("Failed to load membership fees.", "Error");
-      },
-    });
 
     this.dashboardServices.getMembershipData(userId).subscribe({
       next: (res: any) => {
@@ -133,7 +140,6 @@ export class Payment implements AfterViewInit, AfterViewChecked {
             );
           }
 
-          this.isViewReady = true;
         }
       },
       error: (err) => {
@@ -141,6 +147,10 @@ export class Payment implements AfterViewInit, AfterViewChecked {
         this.toastr.error("Failed to fetch membership info.", "Error");
       },
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.isViewReady = true;
   }
 
   ngAfterViewChecked(): void {
@@ -207,8 +217,7 @@ export class Payment implements AfterViewInit, AfterViewChecked {
             const details = await actions.order.capture();
 
             this.toastr.success(
-              `Payment completed by ${
-                details?.payer?.name?.given_name || "user"
+              `Payment completed by ${details?.payer?.name?.given_name || "user"
               }`,
               "Payment Success"
             );
@@ -264,8 +273,28 @@ export class Payment implements AfterViewInit, AfterViewChecked {
 
   private loadPayPalScript(): Promise<void> {
     return new Promise((resolve, reject) => {
+      if (typeof paypal !== "undefined") {
+        return resolve();
+      }
+
       const existing = document.getElementById("paypal-sdk");
       if (existing) return resolve();
+
+      const existingBySrc = document.querySelector(
+        'script[src*="paypal.com/sdk/js"]'
+      ) as HTMLScriptElement | null;
+
+      if (existingBySrc) {
+        if ((window as any).paypal) {
+          return resolve();
+        }
+
+        existingBySrc.addEventListener("load", () => resolve(), { once: true });
+        existingBySrc.addEventListener("error", (err) => reject(err), {
+          once: true,
+        });
+        return;
+      }
 
       const script = document.createElement("script");
       script.id = "paypal-sdk";

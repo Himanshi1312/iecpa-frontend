@@ -35,7 +35,7 @@ export class Videos {
     autoplay: false,
     autoplayTimeout: 3000,
     autoplayHoverPause: true,
-    autoHeight: true,   // ✅ adjusts height automatically
+    autoHeight: true,   // adjusts height automatically
     autoWidth: false,
     skip_validateItems: true,  // keep false for responsive width
     responsive: {
@@ -66,7 +66,7 @@ export class Videos {
 
     return id
       ? `https://img.youtube.com/vi/${id}/hqdefault.jpg`
-      : "assets/no-video.png";   // ✅ fallback (never undefined)
+      : "assets/no-video.png";   // fallback (never undefined)
   }
 
 

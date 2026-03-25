@@ -1,54 +1,45 @@
-import { ChangeDetectorRef, Component, Input } from "@angular/core";
-import { catchError, map, Observable, of } from "rxjs";
+import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Router, RouterLink } from "@angular/router";
-import { HomeServices } from '../../../services/home-services/home-services';
-import { environment } from "../../../../environments/environment.development";
+import { catchError, map, Observable, of, shareReplay } from "rxjs";
+import { HomeServices } from "../../../services/home-services/home-services";
+import { logoUrl } from "../../../shared/utils/asset-url";
 
 @Component({
-  selector: 'app-footer',
+  selector: "app-footer",
   imports: [CommonModule, RouterLink],
-  templateUrl: './footer.html',
-  styleUrls: ['./footer.css']
+  templateUrl: "./footer.html",
+  styleUrls: ["./footer.css"]
 })
-export class Footer {
+export class Footer implements OnInit {
+  data$!: Observable<any | null>;
 
-  @Input() data!: Observable<any | null>;
+  ngOnInit(): void {
+    this.data$ = this.footerDataService.getSettings().pipe(
+      map((res: any) => {
+        const responseData = res?.response;
+        const data = responseData ? { ...responseData } : null;
 
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+        if (data) {
+          data.image = logoUrl(data?.image);
+        }
+
+        return data;
+      }),
+      catchError((error) => {
+        console.error("Error fetching data:", error);
+        return of(null);
+      }),
+      shareReplay(1)
+    );
+  }
 
   constructor(
     private router: Router,
-    private footerData$: HomeServices,
-    private cdr: ChangeDetectorRef
-  ) {
-    this.footerData$.getSettings()
-      .pipe(
-        map((res: any) => {
-          const data = res?.response;
-          console.log("footerdata", data);   // ✅ your console log stays
-
-          if (data?.image) {
-            data.image = `${this.baseUrl}/images/logo/${data.image}`;
-          }
-
-          return data;
-        }),
-        catchError((error) => {
-          console.error('Error fetching data:', error);
-          return of(null);
-        })
-      )
-      .subscribe((data: any | null) => {
-        this.data = of(data);  // ✅ FIXED — must be Observable
-        this.cdr.detectChanges();
-      });
-  }
-
-
-
+    private footerDataService: HomeServices
+  ) {}
 
   goToPayment() {
-    this.router.navigate(['dashboard/payment']);
+    this.router.navigate(["dashboard/payment"]);
   }
 }

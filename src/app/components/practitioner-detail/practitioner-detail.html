@@ -1,10 +1,6 @@
-<div *ngIf="isLoading" class="container py-5 text-center">
-    Loading practitioner details...
-</div>
-
-<div *ngIf="isRedirecting" class="container py-5 text-center">
-    Access unavailable. Returning to the previous page...
-</div>
+<app-detail-page-state [isLoading]="isLoading" [isRedirecting]="isRedirecting"
+    loadingMessage="Loading practitioner details...">
+</app-detail-page-state>
 
 <div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
     *ngIf="PractitionerDetail$ | async as practitioner;">
@@ -29,7 +25,8 @@
                                         data-id="ca7d37e" data-element_type="widget"
                                         data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
                                         <div class="elementor-widget-container">
-                                            <p class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
+                                            <p
+                                                class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
                                                 Cardiologist
                                                 <span class="elementor-icon-list-text">
                                                     ( {{practitioner.user_type | lowercase | titlecase }} )

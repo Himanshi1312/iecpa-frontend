@@ -20,7 +20,7 @@ export class Assistants {
     autoplay: false,
     autoplayTimeout: 3000,
     autoplayHoverPause: true,
-    autoHeight: true,   // ✅ adjusts height automatically
+    autoHeight: true,   // adjusts height automatically
     autoWidth: false,
     skip_validateItems: true,  // keep false for responsive width
     responsive: {

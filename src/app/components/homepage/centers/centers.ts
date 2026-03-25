@@ -27,7 +27,7 @@ export class Centers {
     autoplay: false,
     autoplayTimeout: 3000,
     autoplayHoverPause: true,
-    autoHeight: true,   // ✅ adjusts height automatically
+    autoHeight: true,   // adjusts height automatically
     autoWidth: false,
     skip_validateItems: true,  // keep false for responsive width
     responsive: {
@@ -47,6 +47,6 @@ export class Centers {
   }
 
   canViewProfile(item: any): boolean {
-    return !!item?.payments?.length && item?.status == 1;
+    return item?.status === 1;
   }
 }

@@ -211,7 +211,7 @@ export class RegisterManufacture implements OnInit {
 
     const formData = new FormData();
 
-    // ✅ FIXED: SEND ONLY CLEANED mobile.number (REMOVE SPACES)
+    // FIXED: SEND ONLY CLEANED mobile.number (REMOVE SPACES)
     const mobile = this.contactForm.get("mobile")?.value;
     if (mobile && mobile.number) {
       const cleanNumber = mobile.number.replace(/\s+/g, ""); // REMOVE ALL SPACES

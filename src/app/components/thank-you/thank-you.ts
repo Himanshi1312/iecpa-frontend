@@ -32,7 +32,7 @@ export class ThankYou {
     this.paymentService.sendPaymentDataShow(paymentId).subscribe({
       next: (data: any) => {
         this.paymentData = data?.response;
-        console.log("✅ Payment data:", this.paymentData);
+        console.log("Payment data:", this.paymentData);
         this.cdr.detectChanges();
       },
       error: (err) => {

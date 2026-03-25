@@ -1,4 +1,5 @@
-<section class="get-in-touch contact-us" style="background: linear-gradient(180deg,rgba(255, 255, 255, 1) 0%, rgba(239, 239, 239, 1) 100%);">
+<section class="get-in-touch contact-us"
+  style="background: linear-gradient(180deg,rgba(255, 255, 255, 1) 0%, rgba(239, 239, 239, 1) 100%);">
   <div class="container-fluid px-5">
     <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent" data-id="fefcfe5"
       data-element_type="container">
@@ -39,15 +40,15 @@
                       <div class="row justify-content-md-end justify-content-start">
                         <div class="col-3"> <i aria-hidden="true"
                             class="icon icon-user elementskit-submenu-indicator"></i> </div>
-                        <div class="col-9 ms-md-5"> <span> Call Now</span> <a href="tel:+27(0)315630419">+27 (0) 31 563
-                            0419</a> </div>
+                        <div class="col-9 ms-md-5"> <span> Call Now</span> <a [href]="'tel:' + (data?.mobile || '')">{{
+                            data?.mobile }}</a> </div>
                       </div>
                     </li>
                     <li>
                       <div class="row justify-content-md-end justify-content-start">
                         <div class="col-3"> <i class="icon icon-email elementskit-submenu-indicator"></i> </div>
-                        <div class="col-9 ms-md-5"> <span> Email</span> <a href="mailto:rachamfetalmedicine@gmail.com">
-                            admin@internationalecpassociation.com
+                        <div class="col-9 ms-md-5"> <span> Email</span> <a [href]="'mailto:' + (data?.email || '')">
+                            {{ data?.email }}
                           </a> </div>
                       </div>
                     </li>
@@ -56,7 +57,7 @@
                         <div class="col-3"> <i class="icon icon-map elementskit-submenu-indicator"></i> </div>
                         <div class="col-9 ms-md-5"> <span> Address Here</span> <a
                             href="https://maps.app.goo.gl/zynVUCbCSp67twNH9">
-                            15 Gleneagles Drive Broadway,<br> Durban North
+                            {{ data?.address }}
                           </a>
                         </div>
                       </div>

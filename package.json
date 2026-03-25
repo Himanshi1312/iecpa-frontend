@@ -5,7 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build:ssr": "ng run iecpa-frontend:build:production && ng run iecpa-frontend:server:production",
+    "build:ssr": "ng build --configuration production",
+    "dev:ssr": "ng serve --configuration development",
     "serve:ssr": "node dist/iecpa-frontend/server/server.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

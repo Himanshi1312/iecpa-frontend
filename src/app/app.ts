@@ -7,6 +7,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { filter } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
+import { logoUrl } from './shared/utils/asset-url';
 
 @Component({
   selector: 'app-root',
@@ -19,14 +20,13 @@ export class App implements OnInit {
   protected title = 'iecpa-frontend';
   faviconUrl: string | null = null;
 
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
   constructor(
     private homeService: HomeServices,
     private router: Router,
     private viewportScroller: ViewportScroller,
     private toastr: ToastrService,
     @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.router.events.pipe(
@@ -48,9 +48,7 @@ export class App implements OnInit {
         console.log("No favicon found in API.");
         return;
       }
-      if (!faviconUrl.startsWith('http')) {
-        faviconUrl = `${this.baseUrl}/images/logo/${faviconUrl}`;
-      }
+      faviconUrl = logoUrl(faviconUrl);
 
       console.log('Final Favicon URL:', faviconUrl);
       console.log('Final Favicon URL:', faviconUrl);

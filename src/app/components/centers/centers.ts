@@ -5,10 +5,10 @@ import { Observable } from "rxjs";
 import { Pipe } from "@angular/core";
 import { catchError, debounceTime, distinctUntilChanged, map, shareReplay, tap } from "rxjs/operators";
 import { switchMap, BehaviorSubject, of } from "rxjs";
-import { environment } from "../../../environments/environment.development";
 import { RouterLink } from "@angular/router";
 import { ActivatedRoute } from "@angular/router";
 import { Meta, Title } from "@angular/platform-browser";
+import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: "app-centers",
@@ -17,8 +17,6 @@ import { Meta, Title } from "@angular/platform-browser";
   styleUrl: "./centers.css",
 })
 export class Centers {
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-
   searchState$ = new BehaviorSubject<{ page: number, search: string }>({
     page: 1,
     search: "",
@@ -63,7 +61,7 @@ export class Centers {
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({
               ...item,
-              image: `${this.baseUrl}/storage/${item.image}`,
+              image: storageUrl(item.image),
             }))
           ),
           catchError((error) => {
@@ -81,7 +79,7 @@ export class Centers {
   }
 
   canViewProfile(item: any): boolean {
-    return !!item?.payments?.length && item?.status == 1;
+    return item?.status === 1;
   }
   search(term: string) {
     console.log("Search input:", term);

@@ -1,10 +1,6 @@
-<div *ngIf="isLoading" class="container py-5 text-center">
-    Loading manufacturer details...
-</div>
-
-<div *ngIf="isRedirecting" class="container py-5 text-center">
-    Access unavailable. Returning to the previous page...
-</div>
+<app-detail-page-state [isLoading]="isLoading" [isRedirecting]="isRedirecting"
+    loadingMessage="Loading manufacturer details...">
+</app-detail-page-state>
 
 <div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
     *ngIf="manufacturerDetail$ | async as manufacture;">
@@ -72,8 +68,7 @@
                             data-widget_type="image.default">
                             <div class="elementor-widget-container">
                                 <img fetchpriority="high" decoding="async" width="440" height="545"
-                                    src="/assets/wp-content/uploads/2024/12/team-1.jpg"
-                                    class="attachment-full size-full wp-image-1695" alt="">
+                                    [src]="manufacture.image" class="attachment-full size-full wp-image-1695" alt="">
                             </div>
                         </div>
                     </div>
