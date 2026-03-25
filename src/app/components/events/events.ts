@@ -8,7 +8,7 @@ import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-events',
-  imports: [CommonModule],
+  imports: [CommonModule , RouterLink],
   templateUrl: './events.html',
   styleUrl: './events.css'
 })
