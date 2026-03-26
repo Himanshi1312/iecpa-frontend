@@ -56,7 +56,7 @@ export class Centers {
         this.memberServices.getCentersData(page, search).pipe(
           tap((res: any) => {
             this.totalPages = res.response.last_page;
-            console.log("Center:", res.response.data[0]);
+            console.log("Center:", res.response.data[0], search);
           }),
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({
@@ -81,6 +81,7 @@ export class Centers {
   canViewProfile(item: any): boolean {
     return item?.status === 1;
   }
+
   search(term: string) {
     console.log("Search input:", term);
     this.searchState$.next({ page: 1, search: term });

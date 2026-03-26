@@ -32,10 +32,11 @@
                                         <div
                                             class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
                                             <div class="search-bar">
-                                                <input #searchInput type="text" placeholder="What are you looking for?"
-                                                    (keyup)="search(searchInput.value)" />
+                                                <input #searchInput type="text"
+                                                    placeholder="What are you looking for?" />
+
                                                 <button (click)="search(searchInput.value)">Search</button>
-                                                <button (click)="search('') ; searchInput.value == '' ">Reset</button>
+                                                <button (click)="search(''); searchInput.value=''">Reset</button>
                                             </div>
                                         </div>
                                     </div>
@@ -102,7 +103,8 @@
                         </div>
                     </div>
 
-                    <div *ngIf="(committeeMembers$ | async)?.length === 0" class="no-results text-center text-danger fw-bold">
+                    <div *ngIf="(committeeMembers$ | async)?.length === 0"
+                        class="no-results text-center text-danger fw-bold">
                         No Team Members Found.
                     </div>
                 </div>

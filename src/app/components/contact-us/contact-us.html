@@ -91,19 +91,22 @@
                 <input type="text" name="name" [(ngModel)]="contact.name" class="form-control"
                   placeholder="Enter Your Name" required maxlength="400" #name="ngModel" />
                 <div class="text-danger" *ngIf="name.invalid && name.touched">
-                  Name is required and must be less than 400 characters.
+                  Name is required
                 </div>
               </div>
               <div class="form-group col-md-12 mb-4">
                 <input type="email" name="email" [(ngModel)]="contact.email" class="form-control"
-                  placeholder="Enter Your Email" required maxlength="400" email #email="ngModel" />
+                  placeholder="Enter Your Email" required maxlength="50" email #email="ngModel"
+                  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" />
                 <div class="text-danger" *ngIf="email.invalid && email.touched">
                   Enter a valid email address.
                 </div>
               </div>
               <div class="form-group col-md-12 mb-4">
                 <input type="text" name="phone" [(ngModel)]="contact.mobile" class="form-control"
-                  placeholder="Enter Your Number" required maxlength="20" pattern="^[0-9+\- ]*$" #phone="ngModel" />
+                  placeholder="Enter Your Number" required maxlength="20"
+                  pattern="^\+?(\d{1,3})?[-.\s]?(\(?\d{3}\)?[-.\s]?)?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$"
+                  #phone="ngModel" />
                 <div class="text-danger" *ngIf="phone.invalid && phone.touched">
                   Phone is required and must be a valid number.
                 </div>
@@ -116,7 +119,7 @@
                 </div>
               </div>
               <div class="col-md-12 form-btn page-btn">
-                <button type="submit" class="btn w-100" [disabled]="contactForm.invalid">
+                <button type="submit" class="btn w-100">
                   Submit Now
                 </button>
               </div>

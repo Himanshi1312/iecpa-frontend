@@ -37,7 +37,7 @@ export class Footer implements OnInit {
   constructor(
     private router: Router,
     private footerDataService: HomeServices
-  ) {}
+  ) { }
 
   goToPayment() {
     this.router.navigate(["dashboard/payment"]);
