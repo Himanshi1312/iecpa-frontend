@@ -12,6 +12,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 })
 export class Practitioners {
   @Input() data!: Observable<any[]>;
+
   practitionesSlider: OwlOptions = {
     loop: true,
     margin: 20,
@@ -38,6 +39,7 @@ export class Practitioners {
       }
     }
   }
+
   ngOnInit() {
     if (this.data) {
       this.data.subscribe((members) => {

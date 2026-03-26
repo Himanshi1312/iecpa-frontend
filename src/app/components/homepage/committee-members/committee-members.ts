@@ -14,6 +14,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 })
 export class CommitteeMembers {
   @Input() data!: Observable<any[]>;
+
   committeSlider: OwlOptions = {
     loop: true,
     margin: 20,
@@ -35,6 +36,7 @@ export class CommitteeMembers {
       1000: { items: 4, autoWidth: false },
     },
   }
+
   ngOnInit() {
     if (this.data) {
       this.data.subscribe((members) => {
@@ -42,4 +44,5 @@ export class CommitteeMembers {
       });
     }
   }
+
 }

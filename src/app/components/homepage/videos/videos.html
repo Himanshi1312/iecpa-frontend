@@ -10,8 +10,8 @@
           data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
           <div class="elementor-widget-container">
             <h3 class="ps-0 elementor-heading-title elementor-size-default">
-              <img width="24" height="24"
-                  src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt="" class="me-3">Videos
+              <img width="24" height="24" src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt=""
+                class="me-3">Videos
             </h3>
           </div>
         </div>
@@ -32,8 +32,9 @@
     <div class="container-fluid px-5">
       <div class="row justify-content-center">
         <div class="col-md-10">
-          <owl-carousel-o [options]="doctorVideoSlider">
-            <ng-container *ngFor="let video of (data | async) ?? []">
+          <ng-container *ngIf="data | async as videos">
+          <owl-carousel-o *ngIf="videos.length > 0" [options]="doctorVideoSlider">
+            <ng-container *ngFor="let video of videos; let i = index">
               <ng-template carouselSlide>
                 <a [href]="sanitizeUrl(video.image)" data-fancybox="doctor-videos" [attr.data-caption]="video.name"
                   class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
@@ -58,10 +59,11 @@
                 </a>
               </ng-template>
             </ng-container>
-            <ng-container *ngIf="(data | async)?.length === 0" class="no-results">
-              No members found.
-            </ng-container>
           </owl-carousel-o>
+          <div *ngIf="videos.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+            No Media Found.
+          </div>
+          </ng-container>
         </div>
       </div>
     </div>

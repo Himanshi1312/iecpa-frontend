@@ -13,6 +13,7 @@ import "@fancyapps/ui/dist/fancybox/fancybox.css";
 })
 export class VideoTestimonials {
   @Input() data!: Observable<any[]>;
+
   ngOnInit() {
     if (this.data) {
       this.data.subscribe((video) => {
@@ -20,6 +21,7 @@ export class VideoTestimonials {
       });
     }
   }
+
   videoSlider: OwlOptions = {
     loop: true,
     margin: 20,
@@ -46,6 +48,7 @@ export class VideoTestimonials {
       }
     }
   }
+
   constructor(
     private sanitizer: DomSanitizer
   ) { }

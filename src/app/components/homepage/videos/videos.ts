@@ -14,6 +14,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 })
 export class Videos {
   @Input() data!: Observable<any[]>;
+
   ngOnInit() {
     if (this.data) {
       this.data.subscribe((video) => {
@@ -53,6 +54,7 @@ export class Videos {
       }
     }
   }
+
   getYoutubeVideoId(url: string): string | null {
     if (!url) return null;
     const regExp =

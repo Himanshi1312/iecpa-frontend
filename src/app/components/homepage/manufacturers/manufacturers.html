@@ -28,9 +28,10 @@
         </div>
     </div>
     <div class="practitionersItems manufacturers">
-        <div class="container">
-            <owl-carousel-o [options]="manufacturersSlider">
-                <ng-container *ngFor="let member of (data | async) ?? []">
+        <ng-container *ngIf="data | async as members">
+            <div class="container" *ngIf="members.length > 0">
+                <owl-carousel-o [options]="manufacturersSlider">
+                    <ng-container *ngFor="let member of members; let i = index">
                     <ng-template carouselSlide>
                         <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 p-0"
                             data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
@@ -51,29 +52,30 @@
                                     data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
                                     <div class="elementor-widget-container">
                                         <a [routerLink]="canViewProfile(member) ? ['/manufacturer-detail'] : null"
-                                            [queryParams]="{ id: member.id }"
-                                            [class.disabled]="!canViewProfile(member)"
+                                            [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
                                             [attr.aria-disabled]="!canViewProfile(member)"
                                             (click)="canViewProfile(member) ? null : $event.preventDefault()"
                                             class="elementor-icon-box-wrapper">
                                             <div class="elementor-icon-box-content text-center">
                                                 <h3 class="elementor-icon-box-title">
-                                                    <a class="fs-6" [routerLink]="canViewProfile(member) ? ['/manufacturer-detail'] : null"
+                                                    <a class="fs-6"
+                                                        [routerLink]="canViewProfile(member) ? ['/manufacturer-detail'] : null"
                                                         [queryParams]="{ id: member.id }">
                                                         {{ member.name }}
                                                     </a>
                                                 </h3>
                                                 <p class="elementor-icon-box-description">
                                                     <!-- {{ member.specialization }} -->
-                                                      Cardiologist
+                                                    Cardiologist
                                                 </p>
                                             </div>
-                                            <a class="fs-6" [routerLink]="canViewProfile(member) ? ['/manufacturer-detail'] : null"
-                                                        [queryParams]="{ id: member.id }">
-                                                    <div class="right-arrow">
-                                                <span>View Profile</span>
-                                            </div>
-                                         </a>
+                                            <a class="fs-6"
+                                                [routerLink]="canViewProfile(member) ? ['/manufacturer-detail'] : null"
+                                                [queryParams]="{ id: member.id }">
+                                                <div class="right-arrow">
+                                                    <span>View Profile</span>
+                                                </div>
+                                            </a>
                                         </a>
                                     </div>
                                 </div>
@@ -81,11 +83,12 @@
                         </div>
                     </ng-template>
                 </ng-container>
-                <ng-container *ngIf="(data | async)?.length === 0" class="no-results">
-                    No members found.
-                </ng-container>
-            </owl-carousel-o>
-        </div>
+                </owl-carousel-o>
+            </div>
+            <div *ngIf="members.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+                No Team Members Found.
+            </div>
+        </ng-container>
     </div>
     <!-- <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child" data-id="1fadb02"
         data-element_type="container">

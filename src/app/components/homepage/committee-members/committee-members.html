@@ -27,10 +27,11 @@
     </div>
   </div>
   <div class="committeMembersItems">
-    <div class="container">
+    <ng-container *ngIf="data | async as members">
+    <div class="container" *ngIf="members.length > 0">
       <owl-carousel-o [options]="committeSlider">
-        <ng-container *ngFor="let member of (data | async) ?? []">
-          <ng-template carouselSlide let-item>
+        <ng-container *ngFor="let member of members; let i = index">
+          <ng-template carouselSlide>
             <div
               class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100"
               data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
@@ -41,9 +42,9 @@
                 <div class="elementor-widget-container position-relative">
                   <img [src]="member.image" alt="{{ member.name }}" width="440" height="545" loading="lazy"
                     decoding="async" />
-                    <div class="countryLable">
-                      <span>{{member.country.name}}</span>
-                    </div>
+                  <div class="countryLable">
+                    <span>{{member.country.name}}</span>
+                  </div>
                 </div>
               </div>
 
@@ -54,7 +55,8 @@
                   data-id="66f3b3b" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                   data-widget_type="icon-box.default">
                   <div class="elementor-widget-container">
-                    <a [routerLink]="['/committee-member-detail']" [queryParams]="{ id: member.id }" class="elementor-icon-box-wrapper d-flex align-items-center">
+                    <a [routerLink]="['/committee-member-detail']" [queryParams]="{ id: member.id }"
+                      class="elementor-icon-box-wrapper d-flex align-items-center">
                       <div class="elementor-icon-box-content text-start">
                         <h3 class="elementor-icon-box-title">
                           <a class="fs-6" [routerLink]="['/committee-member-detail']" [queryParams]="{ id: member.id }">
@@ -63,7 +65,7 @@
                         </h3>
                         <p class="elementor-icon-box-description">
                           <!-- {{ member.specialization }} -->
-                            Cardiologist
+                          Cardiologist
                         </p>
                       </div>
                       <div class="right-arrow">
@@ -76,11 +78,12 @@
             </div>
           </ng-template>
         </ng-container>
-        <ng-container *ngIf="(data | async)?.length === 0" class="no-results">
-          No members found.
-        </ng-container>
       </owl-carousel-o>
     </div>
+    <div *ngIf="members.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+      No Team Members Found.
+    </div>
+    </ng-container>
   </div>
 
   <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent" data-id="fefcfe5"

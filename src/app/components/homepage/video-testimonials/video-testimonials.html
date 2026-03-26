@@ -31,10 +31,12 @@
     <div class="container-fluid px-5">
       <div class="row justify-content-center">
         <div class="col-md-10">
-          <owl-carousel-o [options]="videoSlider">
-            <ng-container *ngFor="let video of (data | async) ?? []">
+          <ng-container *ngIf="data | async as videos">
+          <owl-carousel-o *ngIf="videos.length > 0" [options]="videoSlider">
+            <ng-container *ngFor="let video of videos; let i = index">
               <ng-template carouselSlide>
-                <a [href]="sanitizeUrl(video.video_url)" data-fancybox="video-testimonials" [attr.data-caption]="video.name"
+                <a [href]="sanitizeUrl(video.video_url)" data-fancybox="video-testimonials"
+                  [attr.data-caption]="video.name"
                   class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
                   data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                   data-widget_type="image.default">
@@ -57,10 +59,11 @@
                 </a>
               </ng-template>
             </ng-container>
-            <ng-container *ngIf="(data | async)?.length === 0" class="no-results">
-              No members found.
-            </ng-container>
           </owl-carousel-o>
+          <div *ngIf="videos.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+            No Video Testimonials Found.
+          </div>
+          </ng-container>
         </div>
       </div>
     </div>

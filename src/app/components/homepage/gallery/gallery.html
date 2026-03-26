@@ -29,43 +29,45 @@
       </div>
       <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child p-0" data-id="1fadb02"
         data-element_type="container">
-        <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child p-0" data-id="1fadb02"
-          data-element_type="container">
-          <div
-            class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child gallery-box overflow-hidden"
-            data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'
-            *ngFor="let gallery of (data | async) ?? []">
+        <ng-container *ngIf="data | async as galleries">
+          <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child p-0" data-id="1fadb02"
+            data-element_type="container">
             <div
-              class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image overflow-hidden"
-              data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-              data-widget_type="image.default">
-              <div class="elementor-widget-container" data-fancybox="gallery" [attr.data-src]="gallery.image"
-                [attr.data-caption]="">
-                <img [src]="gallery.image" alt="IECPA" width="440" height="545" loading="lazy" decoding="async"
-                  class="img-fluid w-100 h-100" />
+              class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child gallery-box overflow-hidden"
+              data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'
+              *ngFor="let gallery of galleries">
+              <div
+                class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image overflow-hidden"
+                data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                data-widget_type="image.default">
+                <div class="elementor-widget-container" data-fancybox="gallery" [attr.data-src]="gallery.image"
+                  [attr.data-caption]="">
+                  <img [src]="gallery.image" alt="IECPA" width="440" height="545" loading="lazy" decoding="async"
+                    class="img-fluid w-100 h-100" />
+                </div>
+              </div>
+              <div class="overlayer"><i class="fa-solid fa-arrows-up-down-left-right text-white"></i></div>
+            </div>
+            <div *ngIf="galleries.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+              No Media Found.
+            </div>
+          </div>
+          <div *ngIf="galleries.length !== 0"
+            class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
+            data-id="d9583aa" data-element_type="widget"
+            data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
+            data-widget_type="button.default">
+            <div class="elementor-widget-container">
+              <div class="elementor-button-wrapper page-btn">
+                <a class="btn" routerLink="/image-gallery">
+                  <span class="elementor-button-content-wrapper">
+                    <span class="elementor-button-text">View All Gallery</span>
+                  </span>
+                </a>
               </div>
             </div>
-            <div class="overlayer"><i class="fa-solid fa-arrows-up-down-left-right text-white"></i></div>
           </div>
-          <div *ngIf="(data | async)?.length === 0" class="no-results">
-            No images found.
-          </div>
-        </div>
-        <div *ngIf="(data | async)?.length !== 0"
-          class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
-          data-id="d9583aa" data-element_type="widget"
-          data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
-          data-widget_type="button.default">
-          <div class="elementor-widget-container">
-            <div class="elementor-button-wrapper page-btn">
-              <a class="btn" routerLink="/image-gallery">
-                <span class="elementor-button-content-wrapper">
-                  <span class="elementor-button-text">View All Gallery</span>
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
+        </ng-container>
       </div>
     </div>
   </div>

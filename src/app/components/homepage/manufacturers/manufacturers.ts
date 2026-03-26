@@ -12,6 +12,7 @@ import { OwlOptions, CarouselModule } from "ngx-owl-carousel-o";
 })
 export class Manufacturers {
   @Input() data!: Observable<any[]>;
+
   manufacturersSlider: OwlOptions = {
     loop: true,
     margin: 20,

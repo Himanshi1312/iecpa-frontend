@@ -10,9 +10,11 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
   templateUrl: './assistants.html',
   styleUrl: './assistants.css'
 })
+
 export class Assistants {
   @Input() data!: Observable<any[]>;
-  assostantSlider: OwlOptions = {
+
+  assistantSlider: OwlOptions = {
     loop: true,
     margin: 20,
     nav: true,

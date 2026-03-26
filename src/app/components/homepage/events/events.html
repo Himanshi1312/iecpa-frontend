@@ -1,6 +1,6 @@
 <section class="events py-5" style="background: #F1F1F1;">
-  <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent container-xxl px-5" data-id="fefcfe5"
-    data-element_type="container">
+  <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent container-xxl px-5"
+    data-id="fefcfe5" data-element_type="container">
     <div class="e-con-inner py-0">
       <div class="elementor-element elementor-element-3921e95 e-con-full e-flex e-con e-child" data-id="3921e95"
         data-element_type="container">
@@ -10,8 +10,8 @@
           data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
           <div class="elementor-widget-container">
             <h3 class="elementor-heading-title elementor-size-default">
-              <img width="24" height="24"
-                src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt="" class="me-3">All Events
+              <img width="24" height="24" src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt=""
+                class="me-3">All Events
             </h3>
           </div>
         </div>
@@ -28,57 +28,61 @@
       </div>
       <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child" data-id="1fadb02"
         data-element_type="container">
-        <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child" data-id="1fadb02"
-          data-element_type="container">
-          <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-4 bg-white"
-            data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'
-            *ngFor="let member of (data | async) ?? []">
+        <ng-container *ngIf="data | async as events">
+          <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child" data-id="1fadb02"
+            data-element_type="container">
             <div
-              class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-              data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-              data-widget_type="image.default">
-              <div class="elementor-widget-container rounded-3 border border-2">
-                <img [src]="member.image" alt="" width="440" height="545" loading="lazy" decoding="async" />
+              class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-4 bg-white"
+              data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'
+              *ngFor="let member of events">
+              <div
+                class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
+                data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                data-widget_type="image.default">
+                <div class="elementor-widget-container rounded-3 border border-2">
+                  <img [src]="member.image" alt="" width="440" height="545" loading="lazy" decoding="async" />
+                </div>
               </div>
-            </div>
-            <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child m-0 w-100 rounded-0 border-0 p-0 pt-3"
-              data-id="f1d7542" data-element_type="container" data-settings='{"background_background":"classic"}'>
-              <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
-                data-id="66f3b3b" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                data-widget_type="icon-box.default">
-                <div class="elementor-widget-container">
-                  <div class="elementor-icon-box-wrapper">
-                    <div class="elementor-icon-box-content">
-                      <h3 class="elementor-icon-box-title text-start">
-                        <a class="fs-6" href="">
-                          {{member.event_name}}
-                        </a>
-                      </h3>
+              <div
+                class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child m-0 w-100 rounded-0 border-0 p-0 pt-3"
+                data-id="f1d7542" data-element_type="container" data-settings='{"background_background":"classic"}'>
+                <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
+                  data-id="66f3b3b" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                  data-widget_type="icon-box.default">
+                  <div class="elementor-widget-container">
+                    <div class="elementor-icon-box-wrapper">
+                      <div class="elementor-icon-box-content">
+                        <h3 class="elementor-icon-box-title text-start">
+                          <a class="fs-6" href="">
+                            {{member.event_name}}
+                          </a>
+                        </h3>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div *ngIf="(data | async)?.length === 0" class="no-results text-center">
-            No events found.
-          </div>
-        </div>
-        <div *ngIf="(data | async)?.length !== 0"
-          class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
-          data-id="d9583aa" data-element_type="widget"
-          data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
-          data-widget_type="button.default">
-          <div class="elementor-widget-container">
-            <div class="elementor-button-wrapper page-btn">
-              <a class="btn" routerLink="/events">
-                <span class="elementor-button-content-wrapper">
-                  <span class="elementor-button-text">View all Events</span>
-                </span>
-              </a>
+            <div *ngIf="events.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+              No Events Found.
             </div>
           </div>
-        </div>
+          <div *ngIf="events.length !== 0"
+            class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button m-auto"
+            data-id="d9583aa" data-element_type="widget"
+            data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
+            data-widget_type="button.default">
+            <div class="elementor-widget-container">
+              <div class="elementor-button-wrapper page-btn">
+                <a class="btn" routerLink="/events">
+                  <span class="elementor-button-content-wrapper">
+                    <span class="elementor-button-text">View all Events</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </ng-container>
       </div>
     </div>
   </div>

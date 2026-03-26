@@ -27,38 +27,41 @@
                 </div>
             </div>
         </div>
-        <owl-carousel-o [options]="publicationSlider">
-            <ng-container *ngFor="let item of (data | async) ?? []">
-                <ng-template carouselSlide>
-                    <div class="elementskit-post-image-card text-center">
-                        <div class="elementskit-entry-header">
-                            <a [href]="item.path" target="_blank"
-                                class="elementskit-entry-thumb publication-img-box d-flex justify-content-center mb-2">
-                                <img src="/assets/wp-content/uploads/2025/01/PDF_file_icon.svg" alt="publications-pdf">
-                            </a>
-                        </div>
-                        <div class="elementskit-post-body">
-                            <div class="post-meta-list">
-                                <span class="meta-date">
-                                    <span class="meta-date-text">
-                                        {{ item.created_at | date }}
-                                    </span>
-                                </span>
-                            </div>
-                            <h2 class="entry-title">
-                                <a class="fs-6 fw-semibold" href="#">
-                                    {{ item.name }}
+        <ng-container *ngIf="data | async as publications">
+            <owl-carousel-o *ngIf="publications.length > 0" [options]="publicationSlider">
+                <ng-container *ngFor="let item of publications; let i = index">
+                    <ng-template carouselSlide>
+                        <div class="elementskit-post-image-card text-center">
+                            <div class="elementskit-entry-header">
+                                <a [href]="item.path" target="_blank"
+                                    class="elementskit-entry-thumb publication-img-box d-flex justify-content-center mb-2">
+                                    <img src="/assets/wp-content/uploads/2025/01/PDF_file_icon.svg"
+                                        alt="publications-pdf">
                                 </a>
-                            </h2>
+                            </div>
+                            <div class="elementskit-post-body">
+                                <div class="post-meta-list">
+                                    <span class="meta-date">
+                                        <span class="meta-date-text">
+                                            {{ item.created_at | date }}
+                                        </span>
+                                    </span>
+                                </div>
+                                <h2 class="entry-title">
+                                    <a class="fs-6 fw-semibold" href="#">
+                                        {{ item.name }}
+                                    </a>
+                                </h2>
+                            </div>
                         </div>
-                    </div>
-                </ng-template>
+                    </ng-template>
+                </ng-container>
+            </owl-carousel-o>
 
-            </ng-container>
-            <ng-container *ngIf="(data | async)?.length === 0">
-                <div class="no-results">No record found.</div>
-            </ng-container>
-        </owl-carousel-o>
+            <div *ngIf="publications.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+                No Publications Found.
+            </div>
+        </ng-container>
         <div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent" data-id="cf3ac54"
             data-element_type="container">
             <div class="e-con-inner pb-5">

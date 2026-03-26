@@ -28,65 +28,67 @@
     </div>
   </div>
   <div class="practitionersItems assistantsItems">
-    <div class="container">
-      <owl-carousel-o [options]="assostantSlider">
-        <ng-container *ngFor="let member of (data | async) ?? []">
-          <ng-template carouselSlide>
-            <div
-              class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 p-0"
-              data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
+    <ng-container *ngIf="data | async as members">
+      <div class="container" *ngIf="members.length > 0">
+        <owl-carousel-o [options]="assistantSlider">
+          <ng-container *ngFor="let member of members; let i = index">
+            <ng-template carouselSlide>
               <div
-                class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img"
-                data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                data-widget_type="image.default">
-                <div class="elementor-widget-container">
-                  <img [src]="member.image" alt="{{ member.name }}" width="440" height="545" loading="lazy"
-                    decoding="async" />
-                </div>
-              </div>
-
-              <div
-                class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pt-4"
-                data-id="f1d7542" data-element_type="container" data-settings='{"background_background":"classic"}'>
-                <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box pt-3"
-                  data-id="66f3b3b" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                  data-widget_type="icon-box.default">
+                class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 p-0"
+                data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
+                <div
+                  class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img"
+                  data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                  data-widget_type="image.default">
                   <div class="elementor-widget-container">
-                    <a [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
-                      [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
-                      [attr.aria-disabled]="!canViewProfile(member)"
-                      (click)="canViewProfile(member) ? null : $event.preventDefault()"
-                      class="elementor-icon-box-wrapper">
-                      <div class="elementor-icon-box-content text-center">
-                        <h3 class="elementor-icon-box-title">
-                          <a class="fs-6" [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
-                            [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
-                            [attr.aria-disabled]="!canViewProfile(member)"
-                            (click)="canViewProfile(member) ? null : $event.preventDefault()">
-                            {{ member.name }}
-                          </a>
-                        </h3>
-                        <p class="elementor-icon-box-description">
-                          Cardiologist
-                        </p>
-                      </div>
-                      <div class="right-arrow">
+                    <img [src]="member.image" alt="{{ member.name }}" width="440" height="545" loading="lazy"
+                      decoding="async" />
+                  </div>
+                </div>
+
+                <div
+                  class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child title-box p-3 pt-4"
+                  data-id="f1d7542" data-element_type="container" data-settings='{"background_background":"classic"}'>
+                  <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box pt-3"
+                    data-id="66f3b3b" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                    data-widget_type="icon-box.default">
+                    <div class="elementor-widget-container">
+                      <a [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
+                        [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
+                        [attr.aria-disabled]="!canViewProfile(member)"
+                        (click)="canViewProfile(member) ? null : $event.preventDefault()"
+                        class="elementor-icon-box-wrapper">
+                        <div class="elementor-icon-box-content text-center">
+                          <h3 class="elementor-icon-box-title">
+                            <a class="fs-6" [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
+                              [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
+                              [attr.aria-disabled]="!canViewProfile(member)"
+                              (click)="canViewProfile(member) ? null : $event.preventDefault()">
+                              {{ member.name }}
+                            </a>
+                          </h3>
+                          <p class="elementor-icon-box-description">
+                            Cardiologist
+                          </p>
+                        </div>
+                        <div class="right-arrow">
                           <!-- fix issue (view button redirection) -->
-                            <a [routerLink]="['/assistant-detail']" [queryParams]="{ id: member.id }"> <span>View
-                            Profile</span></a>
-                      </div>
-                    </a>
+                          <a [routerLink]="['/assistant-detail']" [queryParams]="{ id: member.id }"> <span>View
+                              Profile</span></a>
+                        </div>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </ng-template>
-        </ng-container>
-        <ng-container *ngIf="(data | async)?.length === 0" class="no-results">
-          No members found.
-        </ng-container>
-      </owl-carousel-o>
-    </div>
+            </ng-template>
+          </ng-container>
+        </owl-carousel-o>
+      </div>
+      <div *ngIf="members.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+        No Team Members Found.
+      </div>
+    </ng-container>
   </div>
   <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent" data-id="fefcfe5"
     data-element_type="container">

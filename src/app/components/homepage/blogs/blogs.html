@@ -29,67 +29,73 @@
     <div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent" data-id="cf3ac54"
         data-element_type="container-fluid px-5">
         <div class="e-con-inner py-0">
-            <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child p-0" data-id="5a6b26a"
-                data-element_type="container">
+            <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child p-0" data-id="5a6b26a" data-element_type="container">
                 <div class="elementor-element elementor-element-c417293 latest-news  elementor-widget elementor-widget-elementskit-blog-posts"
                     data-id="c417293" data-element_type="widget"
                     data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}'
                     data-widget_type="elementskit-blog-posts.default">
                     <div class="elementor-widget-container">
-                        <div class="ekit-wid-con">
-                            <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child"
-                                data-id="1fadb02" data-element_type="container">
-                                <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-4"
-                                    data-id="ae1be24" data-element_type="container"
-                                    data-settings='{"animation":"fadeInUp"}' *ngFor="let item of (data | async) ?? []">
-                                    <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                                        data-id="ff49469" data-element_type="widget"
-                                        data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="image.default">
-                                        <div class="elementor-widget-container rounded-3 border border-2">
-                                            <a routerLink="/blog-detail" [queryParams]="{ id: item.id }">
-                                                <img [src]="item.image" alt="{{item.title}}" width="440" height="545"
-                                                    loading="lazy" decoding="async" />
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child m-0 w-100 rounded-0 border-0 p-0 pt-3"
-                                        data-id="f1d7542" data-element_type="container"
-                                        data-settings='{"background_background":"classic"}'>
-                                        <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
-                                            data-id="66f3b3b" data-element_type="widget"
+                        <ng-container *ngIf="data | async as blogs">
+                            <div class="ekit-wid-con">
+                                <div class="elementor-element elementor-element-1fadb02 e-con-full e-flex e-con e-child"
+                                    data-id="1fadb02" data-element_type="container">
+                                    <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child p-3 shadow rounded-4"
+                                        data-id="ae1be24" data-element_type="container"
+                                        data-settings='{"animation":"fadeInUp"}' *ngFor="let item of blogs">
+                                        <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
+                                            data-id="ff49469" data-element_type="widget"
                                             data-settings='{"ekit_we_effect_on":"none"}'
-                                            data-widget_type="icon-box.default">
-                                            <div class="elementor-widget-container">
-                                                <div class="elementor-icon-box-wrapper">
-                                                    <div class="elementor-icon-box-content">
-                                                        <h3 class="elementor-icon-box-title text-start">
-                                                            <a class="fs-6" routerLink="/blog-detail"
+                                            data-widget_type="image.default">
+
+                                            <div class="elementor-widget-container rounded-3 border border-2">
+                                                <a routerLink="/blog-detail" [queryParams]="{ id: item.id }">
+                                                    <img [src]="item.image" alt="{{item.title}}" width="440"
+                                                        height="545" loading="lazy" decoding="async" />
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="elementor-element elementor-element-f1d7542 e-con-full team-body e-flex e-con e-child m-0 w-100 rounded-0 border-0 p-0 pt-3"
+                                            data-id="f1d7542" data-element_type="container"
+                                            data-settings='{"background_background":"classic"}'>
+                                            <div class="elementor-element elementor-element-66f3b3b elementor-widget elementor-widget-icon-box"
+                                                data-id="66f3b3b" data-element_type="widget"
+                                                data-settings='{"ekit_we_effect_on":"none"}'
+                                                data-widget_type="icon-box.default">
+                                                <div class="elementor-widget-container">
+                                                    <div class="elementor-icon-box-wrapper">
+                                                        <div class="elementor-icon-box-content">
+                                                            <h3 class="elementor-icon-box-title text-start">
+                                                                <a class="fs-6" routerLink="/blog-detail"
+                                                                    [queryParams]="{ id: item.id }">
+                                                                    {{ item.title }}
+                                                                </a>
+                                                            </h3>
+                                                            <p
+                                                                class="meta-date-text text-start text-muted small m-0 fw-bold">
+                                                                {{ item.created_at | date }}
+                                                            </p>
+                                                        </div>
+                                                        <div class="right-arrow mt-2 text-start d-flex">
+                                                            <a class="d-inline-flex align-items-center gap-2 fs-6 fw-semibold"
+                                                                routerLink="/blog-detail"
                                                                 [queryParams]="{ id: item.id }">
-                                                                {{ item.title }}
+
+                                                                Read More
+                                                                <i class="icon icon-right-arrow"></i>
                                                             </a>
-                                                        </h3>
-                                                        <p
-                                                            class="meta-date-text text-start text-muted small m-0 fw-bold">
-                                                            {{ item.created_at | date }}
-                                                        </p>
-                                                    </div>
-                                                    <div class="right-arrow mt-2 text-start d-flex">
-                                                        <a class="d-inline-flex align-items-center gap-2 fs-6 fw-semibold"
-                                                            routerLink="/blog-detail" [queryParams]="{ id: item.id }">
-                                                            Read More
-                                                            <i class="icon icon-right-arrow"></i>
-                                                        </a>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div *ngIf="(data | async)?.length === 0" class="no-results text-center">
-                                    No events found.
+                                    <div *ngIf="blogs.length === 0"
+                                        class="no-results text-center text-danger fw-bold mx-auto">
+                                        No Blogs Found.
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </ng-container>
                     </div>
                 </div>
             </div>
@@ -98,30 +104,32 @@
     <div class="elementor-element elementor-element-cf3ac54 e-flex e-con-boxed e-con e-parent" data-id="cf3ac54"
         data-element_type="container">
         <div class="e-con-inner py-0">
-            <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child p-0" data-id="5a6b26a"
-                data-element_type="container">
+            <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child p-0"
+                data-id="5a6b26a" data-element_type="container">
                 <div class="elementor-element elementor-element-c417293 latest-news  elementor-widget elementor-widget-elementskit-blog-posts"
                     data-id="c417293" data-element_type="widget"
                     data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}'
                     data-widget_type="elementskit-blog-posts.default">
                     <div class="elementor-widget-container">
-                        <div class="ekit-wid-con">
-                            <div *ngIf="(data | async)?.length !== 0"
-                                class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button d-flex justify-content-center"
-                                data-id="d9583aa" data-element_type="widget"
-                                data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
-                                data-widget_type="button.default">
-                                <div class="elementor-widget-container">
-                                    <div class="elementor-button-wrapper page-btn">
-                                        <a class="btn" routerLink="/blogs">
-                                            <span class="elementor-button-content-wrapper">
-                                                <span class="elementor-button-text">Explore More</span>
-                                            </span>
-                                        </a>
+                        <ng-container *ngIf="data | async as blogs">
+                            <div class="ekit-wid-con">
+                                <div *ngIf="blogs.length !== 0"
+                                    class="elementor-element elementor-element-d9583aa elementor-widget elementor-widget-button d-flex justify-content-center"
+                                    data-id="d9583aa" data-element_type="widget"
+                                    data-settings='{"_animation":"fadeInUp","_animation_delay":300,"ekit_we_effect_on":"none"}'
+                                    data-widget_type="button.default">
+                                    <div class="elementor-widget-container">
+                                        <div class="elementor-button-wrapper page-btn">
+                                            <a class="btn" routerLink="/blogs">
+                                                <span class="elementor-button-content-wrapper">
+                                                    <span class="elementor-button-text">Explore More</span>
+                                                </span>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </ng-container>
                     </div>
                 </div>
             </div>

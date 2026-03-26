@@ -38,8 +38,9 @@
                 <div class="elementskit-testimonial-slider ekit_testimonial_style_5 arrow_inside"
                   data-config='{"rtl":false,"arrows":true,"dots":false,"pauseOnHover":true,"autoplay":true,"speed":1000,"slidesPerGroup":1,"slidesPerView":3,"loop":true,"spaceBetween":30,"breakpoints":{"320":{"slidesPerView":1,"slidesPerGroup":1,"spaceBetween":10},"768":{"slidesPerView":2,"slidesPerGroup":1,"spaceBetween":30},"1024":{"slidesPerView":3,"slidesPerGroup":1,"spaceBetween":30}}}'>
                   <div class="ekit-main-swiper swiper">
-                    <owl-carousel-o [options]="testimonialSlider">
-                      <ng-container *ngFor="let item of (data | async) ?? []">
+                    <ng-container *ngIf="data | async as testimonials">
+                    <owl-carousel-o *ngIf="testimonials.length > 0" [options]="testimonialSlider">
+                      <ng-container *ngFor="let item of testimonials; let i = index">
                         <ng-template carouselSlide>
                           <div class="swiper-slide-inner">
                             <div
@@ -76,10 +77,9 @@
                           </div>
                         </ng-template>
                       </ng-container>
-                      <ng-container *ngIf="(data | async)?.length === 0">
-                        <div class="no-results">No members found.</div>
-                      </ng-container>
                     </owl-carousel-o>
+                    <div *ngIf="testimonials.length === 0" class="no-results text-center text-danger fw-bold mx-auto">No Testimonials Found.</div>
+                    </ng-container>
                   </div>
                 </div>
               </div>

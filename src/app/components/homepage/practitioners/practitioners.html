@@ -27,9 +27,10 @@
     </div>
   </div>
   <div class="practitionersItems">
-    <div class="container">
+    <ng-container *ngIf="data | async as members">
+    <div class="container" *ngIf="members.length > 0">
       <owl-carousel-o [options]="practitionesSlider">
-        <ng-container *ngFor="let member of (data | async) ?? []">
+        <ng-container *ngFor="let member of members; let i = index">
           <ng-template carouselSlide>
             <div
               class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 p-0"
@@ -66,8 +67,8 @@
                         </p>
                       </div>
                       <div class="right-arrow">
-                        <a [routerLink]="['/practitioner-detail']" [queryParams]="{ id: member.id }"> <span>View
-                            Profile</span></a>
+                        <a [routerLink]="['/practitioner-detail']" [queryParams]="{ id: member.id }">
+                          <span>View Profile</span></a>
                       </div>
                     </a>
                   </div>
@@ -76,11 +77,12 @@
             </div>
           </ng-template>
         </ng-container>
-        <ng-container *ngIf="(data | async)?.length === 0" class="no-results">
-          No members found.
-        </ng-container>
       </owl-carousel-o>
     </div>
+    <div *ngIf="members.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+      No Team Members Found.
+    </div>
+    </ng-container>
   </div>
   <div class="elementor-element elementor-element-fefcfe5 e-flex e-con-boxed e-con e-parent" data-id="fefcfe5"
     data-element_type="container">

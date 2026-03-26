@@ -27,9 +27,10 @@
         </div>
     </div>
     <div class="practitionersItems assistantsItems">
-        <div class="container">
-            <owl-carousel-o [options]="centerSlider">
-                <ng-container *ngFor="let item of (data | async) ?? []">
+        <ng-container *ngIf="data | async as centers">
+            <div class="container" *ngIf="centers.length > 0">
+                <owl-carousel-o [options]="centerSlider">
+                    <ng-container *ngFor="let item of centers; let i = index">
                     <ng-template carouselSlide>
                         <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 p-0"
                             data-id="ae1be24" data-element_type="container" data-settings='{"animation":"fadeInUp"}'>
@@ -50,8 +51,7 @@
                                     data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="icon-box.default">
                                     <div class="elementor-widget-container">
                                         <a [routerLink]="canViewProfile(item) ? ['/center-detail'] : null"
-                                            [queryParams]="{ id: item.id }"
-                                            [class.disabled]="!canViewProfile(item)"
+                                            [queryParams]="{ id: item.id }" [class.disabled]="!canViewProfile(item)"
                                             [attr.aria-disabled]="!canViewProfile(item)"
                                             (click)="canViewProfile(item) ? null : $event.preventDefault()"
                                             class="elementor-icon-box-wrapper">
@@ -62,31 +62,32 @@
                                                         {{ item.name }}
                                                     </a>
                                                 </h3>
-                                                 <a class="fs-6" [routerLink]="['/center-detail']"
-                                                    [queryParams]="{ id: item.id }" >
+                                                <a class="fs-6" [routerLink]="['/center-detail']"
+                                                    [queryParams]="{ id: item.id }">
                                                     <p class="elementor-icon-box-description">
-                                                    {{ item.address }}
-                                                </p>
-                                                 </a>
-                                               
+                                                        {{ item.address }}
+                                                    </p>
+                                                </a>
+
                                             </div>
 
                                         </a>
-                                         <div class="right-arrow">
-                                            <a [routerLink]="['/center-detail']" [queryParams]="{ id: item.id }"> <span>View
-                                             Center</span></a>
-                                              </div>
+                                        <div class="right-arrow">
+                                            <a [routerLink]="['/center-detail']" [queryParams]="{ id: item.id }">
+                                                <span>View Center</span></a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </ng-template>
                 </ng-container>
-                <ng-container *ngIf="(data | async)?.length === 0" class="no-results">
-                    No Centers found.
-                </ng-container>
-            </owl-carousel-o>
-        </div>
+                </owl-carousel-o>
+            </div>
+            <div *ngIf="centers.length === 0" class="no-results text-center text-danger fw-bold mx-auto">
+                No Centers Found.
+            </div>
+        </ng-container>
     </div>
     <!-- <div class="elementor-element elementor-element-5a6b26a e-con-full e-flex e-con e-child" data-id="5a6b26a"
         data-element_type="container">
