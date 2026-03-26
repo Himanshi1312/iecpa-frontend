@@ -9,7 +9,7 @@ import {
 import { ActivatedRoute } from "@angular/router";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
-import { Observable, of } from "rxjs";
+import { from, Observable, of } from "rxjs";
 import { catchError, map } from "rxjs/operators";
 import { environment } from "../../../../environments/environment.development";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
@@ -17,11 +17,15 @@ import { NgSelectModule } from "@ng-select/ng-select";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { ToastrService } from "ngx-toastr";
 import { storageUrl } from "../../../shared/utils/asset-url";
+import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
+import { SearchCountryField, CountryISO, PhoneNumberFormat } from 'ngx-intl-tel-input';
+
+
 
 @Component({
   selector: "app-profile-detail",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule , NgxIntlTelInputModule],
   templateUrl: "./profile-detail.html",
   styleUrls: ["./profile-detail.css"],
 })
@@ -32,6 +36,9 @@ export class ProfileDetail implements OnInit {
   countries: any[] = [];
   states: any[] = [];
   cities: any[] = [];
+  SearchCountryField = SearchCountryField;
+  CountryISO = CountryISO;
+  PhoneNumberFormat = PhoneNumberFormat;
   profileData: any = null;
   imagePreviewUrl: string | ArrayBuffer | null = null;
   businessCardPreviewUrl: string | ArrayBuffer | null = null;
@@ -44,6 +51,13 @@ export class ProfileDetail implements OnInit {
     private homeService: HomeServices,
     private toastr: ToastrService
   ) { }
+    // max length of contact fields 
+    maxLengthOfContactFields(event: any){
+      const input = event.target.value;
+      if (input.length > 15) {
+        event.target.value = input.slice(0, 15);
+      }
+    }
 
   ngOnInit(): void {
     this.profileForm = this.fb.group({
@@ -55,8 +69,8 @@ export class ProfileDetail implements OnInit {
         "",
         [Validators.required, Validators.email, Validators.maxLength(400)],
       ],
-      mobile: ["", [Validators.required, Validators.pattern(/^[0-9+\- ]*$/)]],
-      whatsapp_no: ["", [Validators.pattern(/^[0-9+\- ]*$/)]],
+      mobile: ["", [Validators.required, Validators.pattern(/^[0-9+\- ]*$/), Validators.maxLength(15)]],
+      whatsapp_no: ["", [Validators.pattern(/^[0-9+\- ]*$/), Validators.maxLength(15)]],
       gender: ["", Validators.required],
       country_id: ["", Validators.required],
       state_id: ["", Validators.required],

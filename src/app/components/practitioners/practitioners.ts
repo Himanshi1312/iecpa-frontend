@@ -29,9 +29,7 @@ export class Practitioners {
       debounceTime(200),
 
       distinctUntilChanged((prev, curr) => {
-        if (curr.search === "") return false;
-
-        return prev.search === curr.search && prev.page === curr.page;
+         return prev.search === curr.search && prev.page === curr.page;
       }),
 
 

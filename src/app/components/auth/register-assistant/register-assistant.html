@@ -51,7 +51,7 @@
                           <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Email Address<span class="text-danger">*</span></label>
                             <input type="email" class="form-control" formControlName="email"
-                              placeholder="Email Address" />
+                              placeholder="Email Address" maxlength="50" />
                             <div class="text-danger" *ngIf="f['email'].touched && f['email'].invalid">
                               Valid Email is required.
                             </div>
@@ -61,7 +61,7 @@
                           <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Password<span class="text-danger">*</span></label>
                             <input type="password" class="form-control" formControlName="password"
-                              placeholder="Password" />
+                              placeholder="Password" minlength="6" maxlength="20"/>
                             <div class="text-danger" *ngIf="f['password'].touched && f['password'].invalid">
                               Valid Password is required.
                             </div>
@@ -75,7 +75,8 @@
                               [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
                               [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
                               [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
-                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="mobile">
+                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="mobile"
+                              (input)="maxLengthOfContactFields($event)">
                             </ngx-intl-tel-input>
 
                             <div class="text-danger small" *ngIf="f['mobile'].touched && f['mobile'].invalid">
@@ -85,8 +86,17 @@
 
                           <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">WhatsApp Number</label>
-                            <input type="tel" class="form-control" formControlName="whatsapp_no"
-                              placeholder="WhatsApp Number" />
+                            <ngx-intl-tel-input [cssClass]="'form-control custom'"
+                              [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                              [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="whatsapp_number"
+                              (input)="maxLengthOfContactFields($event)">
+                            </ngx-intl-tel-input>
+
+                            <div class="text-danger small" *ngIf="f['whatsapp_no'].touched && f['whatsapp_no'].invalid">
+                              Valid whatsapp number required.
+                            </div>
                           </div>
 
 
@@ -189,15 +199,29 @@
                           <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">ECP Centre Email<span class="text-danger">*</span></label>
                             <input type="email" class="form-control" formControlName="centre_email"
-                              placeholder="ECP Centre Email" />
+                              placeholder="ECP Centre Email" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" maxlength="50"/>
+                                <!-- show error if email is incorrect -->
+                              <div class="text-danger" *ngIf="f['centre_email'].touched && f['centre_email'].invalid">
+                              Valid Email is required.
+                            </div>
                           </div>
+                          
 
 
                           <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">ECP Centre Contact Number<span
                                 class="text-danger">*</span></label>
-                            <input type="tel" class="form-control" formControlName="centre_contact"
-                              placeholder="ECP Centre Contact Number" />
+                                <ngx-intl-tel-input [cssClass]="'form-control custom'"
+                              [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                              [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="centre_contact"
+                              (input)="maxLengthOfContactFields($event)">
+                            </ngx-intl-tel-input>
+                            <div class="text-danger small" *ngIf="f['centre_contact'].touched && f['centre_contact'].invalid">
+                              Valid center contact required.
+                            </div>
+                            
                           </div>
 
 

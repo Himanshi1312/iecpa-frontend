@@ -50,7 +50,13 @@ export class RegisterAssistant {
     private toastr: ToastrService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
-
+//  max length of contact fields 
+maxLengthOfContactFields(event : any){
+  const input = event.target.value;
+  if(input.length > 15){
+    event.target.value = input.slice(0, 15);
+  }
+}
   formatFieldName(field: string): string {
     return field
       .split('_')
@@ -61,7 +67,7 @@ export class RegisterAssistant {
   ngOnInit(): void {
     this.contactForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(400)]],
-      email: ["", [Validators.required, Validators.email, Validators.maxLength(400)]],
+      email: ["", [Validators.required, Validators.email]],
       password: ["", Validators.required],
       mobile: [null],
       country_code: ["", Validators.required],

@@ -14,10 +14,13 @@ import { NgSelectModule } from "@ng-select/ng-select";
 import { environment } from "../../../../environments/environment.development";
 import { ToastrService } from "ngx-toastr";
 import { storageUrl } from "../../../shared/utils/asset-url";
+import { NgxIntlTelInputModule } from "ngx-intl-tel-input";
+import { SearchCountryField, CountryISO, PhoneNumberFormat } from "ngx-intl-tel-input";
+
 
 @Component({
   selector: "app-center-detail",
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule, NgxIntlTelInputModule],
   templateUrl: "./center-detail.html",
   styleUrls: ["./center-detail.css"],
 })
@@ -25,6 +28,9 @@ export class CenterDetailComponent implements OnInit {
   baseUrl = environment.BACKEND_API_BASE_URL;
   profileForm!: FormGroup;
   profileData: any = null;
+  SearchCountryField = SearchCountryField;
+  CountryISO = CountryISO;
+  PhoneNumberFormat = PhoneNumberFormat;
   imagePreviewUrl: string | ArrayBuffer | null = null;
   loading = true;
   userId: string | number | null = localStorage.getItem("userId");
@@ -35,8 +41,15 @@ export class CenterDetailComponent implements OnInit {
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
     private toastr: ToastrService
-  ) { }
-
+  ) {}
+   
+  // max length of contact fields 
+  maxLengthOfContactFields(event : any){
+        const input = event.target.value;
+        if(input.length > 15){
+          event.target.value = input.slice(0, 15);
+        }
+  }
   ngOnInit(): void {
     this.profileForm = this.fb.group({
       centre: ["", Validators.required],

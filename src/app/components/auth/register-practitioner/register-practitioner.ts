@@ -53,6 +53,15 @@ export class RegisterPractitionerComponent implements OnInit {
     private toastr: ToastrService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
+   
+  //  max length of contact fields 
+maxLengthOfContactFields(event : any){
+  const input = event.target.value;
+  if(input.length > 15){
+    event.target.value = input.slice(0, 15);
+  }
+}
+
   formatFieldName(field: string): string {
     return field
       .split('_')
