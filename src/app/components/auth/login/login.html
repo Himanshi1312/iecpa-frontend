@@ -12,35 +12,41 @@
                      <form [formGroup]="formData" (ngSubmit)="onClickSubmit()" class="form-signin w-100" novalidate>
                         <h2 class="form-signin-heading form-group col-md-12 mb-4">Sign in</h2>
                         <div class="form-group col-md-12 mb-4">
-                           <input type="text" id="username" class="form-control" formControlName="userName"
-                              placeholder="Email" maxlength="50" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" required autofocus />
-                              <!-- show error if email filed is empty -->
-                           <div class="text-danger"
-                              *ngIf="formData.get('userName')?.errors?.['required'] && formData.get('userName')?.touched">
-                              Email is required 
+                           <input type="email" id="username" class="form-control" formControlName="userName"
+                              placeholder="Email" maxlength="100" required autofocus />
+                           <div class="text-danger small mt-1" *ngIf="shouldShowError(userNameControl)">
+                              <div *ngIf="userNameControl.errors?.['required']">
+                                 Email is required
+                              </div>
+                              <div *ngIf="userNameControl.errors?.['email']">
+                                 Enter a valid email address
+                              </div>
+                              <div *ngIf="userNameControl.errors?.['maxlength']">
+                                 Email must be 100 characters or fewer
+                              </div>
                            </div>
-                         <!-- show error if email pattern is incorrect -->
-                           <div class="text-danger"
-                              *ngIf="formData.get('userName')?.errors?.['pattern']">
-                              Invalid email format
-                           </div>
-
                         </div>
                         <div class="form-group col-md-12 mb-4 position-relative">
                            <input [type]="showPassword ? 'text' : 'password'" id="inputPassword"
                               class="form-control pe-5" formControlName="password" placeholder="Password"
-                                  minlength="6" maxlength="20" required />
+                                  minlength="6" maxlength="50" required />
 
                            <!-- Toggle icon -->
                            <span class="password-toggle" (click)="togglePassword()"
                               title="{{ showPassword ? 'Hide password' : 'Show password' }}">
                               <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
                            </span>
-                             
-                           <!-- showing error if feild is empty -->
-                           <div class="text-danger "
-                              *ngIf="formData.get('password')?.errors?.['required'] && formData.get('password')?.touched">
-                              Password is required
+
+                           <div class="text-danger small mt-1" *ngIf="shouldShowError(passwordControl)">
+                              <div *ngIf="passwordControl.errors?.['required']">
+                                 Password is required
+                              </div>
+                              <div *ngIf="passwordControl.errors?.['minlength']">
+                                 Password must be at least 6 characters
+                              </div>
+                              <div *ngIf="passwordControl.errors?.['maxlength']">
+                                 Password must be 20 characters or fewer
+                              </div>
                            </div>
                         </div>
 

@@ -79,6 +79,10 @@
                                                                     </p>
                                                                 </div>
                                                             </a>
+                                                            <div class="right-arrow" *ngIf="canViewProfile(item)">
+                                                                <a [routerLink]="['/center-detail']" [queryParams]="{ id: item.id }">
+                                                                    <span>View Center</span></a>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>

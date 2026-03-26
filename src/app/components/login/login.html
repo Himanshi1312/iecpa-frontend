@@ -6,25 +6,36 @@
             <div class="col-12" style="text-align: center;">
               <form [formGroup]="formData" (ngSubmit)="onClickSubmit(formData.value)" class="form-signin">
                 <h2 class="form-signin-heading mb-4">Please sign in</h2>
-                <label for="username" class="sr-only">Username</label>
+                <label for="username" class="sr-only">Email</label>
                 <input
-                  type="text"
+                  type="email"
                   id="username"
-                  class="form-control mb-3"
+                  class="form-control"
                   formControlName="userName"
-                  placeholder="Username"
-                  required
+                  placeholder="Email"
+                  maxlength="30"
                   autofocus
                 />
+                <div *ngIf="shouldShowError(userNameControl)" class="text-danger text-start small mb-3 mt-1">
+                  <div *ngIf="userNameControl.errors?.['required']">Email is required.</div>
+                  <div *ngIf="userNameControl.errors?.['email']">Enter a valid email address.</div>
+                  <div *ngIf="userNameControl.errors?.['maxlength']">Email must be 30 characters or fewer.</div>
+                </div>
                 <label for="inputPassword" class="sr-only">Password</label>
                 <input
                   type="password"
                   id="inputPassword"
-                  class="form-control mb-3"
+                  class="form-control"
                   formControlName="password"
                   placeholder="Password"
-                  required
+                  minlength="6"
+                  maxlength="20"
                 />
+                <div *ngIf="shouldShowError(passwordControl)" class="text-danger text-start small mb-3 mt-1">
+                  <div *ngIf="passwordControl.errors?.['required']">Password is required.</div>
+                  <div *ngIf="passwordControl.errors?.['minlength']">Password must be at least 6 characters.</div>
+                  <div *ngIf="passwordControl.errors?.['maxlength']">Password must be 20 characters or fewer.</div>
+                </div>
                 <button class="btn btn-lg btn-primary btn-block w-100 mb-3" type="submit">
                   Sign in
                 </button>
