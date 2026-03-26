@@ -48,7 +48,4 @@ export class Practitioners {
     }
   }
 
-  canViewProfile(member: any): boolean {
-    return !!member?.payments?.length && member?.status == 1;
-  }
 }

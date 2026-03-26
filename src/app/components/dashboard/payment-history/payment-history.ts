@@ -4,7 +4,7 @@ import { CommonModule } from "@angular/common";
 import { environment } from "../../../../environments/environment.development";
 import { catchError, map, shareReplay, tap, switchMap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject } from "rxjs";
-import { RouterLink } from "@angular/router";
+import { storageUrl } from "../../../shared/utils/asset-url";
 
 @Component({
   selector: "app-payment-history",
@@ -36,7 +36,7 @@ export class PaymentHistory {
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
               ...member,
-              image: `${this.baseUrl}/storage/members/${member.image}`,
+              image: storageUrl(member.image),
             }))
           ),
           catchError((error) => {

@@ -53,7 +53,7 @@
                     <div class="elementor-icon-box-wrapper">
                       <div class="elementor-icon-box-content">
                         <h3 class="elementor-icon-box-title text-start">
-                          <a class="fs-6" href="">
+                          <a class="fs-6" [routerLink]="['/event-detail']" [queryParams]="{ id: member.id }">
                             {{member.event_name}}
                           </a>
                         </h3>

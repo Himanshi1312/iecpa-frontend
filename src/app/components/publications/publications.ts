@@ -6,6 +6,7 @@ import { Pipe } from "@angular/core";
 import { catchError, map, shareReplay, tap } from "rxjs/operators";
 import { switchMap, BehaviorSubject, of } from "rxjs";
 import { environment } from "../../../environments/environment.development";
+import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: 'app-publications',
@@ -36,7 +37,7 @@ export class Publications {
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({
               ...item,
-              path: `${this.baseUrl}/storage/${item.path}`,
+              path: storageUrl(item.path),
             }))
           ),
           catchError((error) => {

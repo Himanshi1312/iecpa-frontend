@@ -53,17 +53,15 @@
                     data-id="66f3b3b" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                     data-widget_type="icon-box.default">
                     <div class="elementor-widget-container">
-                      <a [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
-                        [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
-                        [attr.aria-disabled]="!canViewProfile(member)"
-                        (click)="canViewProfile(member) ? null : $event.preventDefault()"
+                      <a [routerLink]="['/practitioner-detail']"
+                        [queryParams]="{ id: member.id }"
+                        (click)="$event.preventDefault()"
                         class="elementor-icon-box-wrapper">
                         <div class="elementor-icon-box-content text-center">
                           <h3 class="elementor-icon-box-title">
-                            <a class="fs-6" [routerLink]="canViewProfile(member) ? ['/practitioner-detail'] : null"
-                              [queryParams]="{ id: member.id }" [class.disabled]="!canViewProfile(member)"
-                              [attr.aria-disabled]="!canViewProfile(member)"
-                              (click)="canViewProfile(member) ? null : $event.preventDefault()">
+                            <a class="fs-6" [routerLink]="['/practitioner-detail']"
+                              [queryParams]="{ id: member.id }"
+                              (click)="$event.preventDefault()">
                               {{ member.name }}
                             </a>
                           </h3>

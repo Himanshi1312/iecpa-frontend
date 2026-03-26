@@ -5,6 +5,7 @@ import { Observable, of } from "rxjs";
 import { catchError, map, switchMap, tap } from "rxjs/operators";
 import { environment } from "../../../environments/environment.development";
 import { ActivatedRoute } from '@angular/router';
+import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: 'app-committee-member-detail',
@@ -25,7 +26,7 @@ export class CommitteeMemberDetail {
           console.log('Fetched committeeMember detail:', committeeMember);
           return {
             ...committeeMember,
-            image: `${this.baseUrl}/storage/${committeeMember.image}`
+            image: storageUrl(committeeMember.image)
           };
         }),
         catchError(error => {

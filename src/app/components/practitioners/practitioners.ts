@@ -6,6 +6,7 @@ import { catchError, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
+import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: "app-practitioners",
@@ -42,7 +43,7 @@ export class Practitioners {
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
               ...member,
-              image: `${this.baseUrl}/storage/${member.image}`,
+              image: storageUrl(member.image),
             }))
           ),
           catchError(() => of([]))

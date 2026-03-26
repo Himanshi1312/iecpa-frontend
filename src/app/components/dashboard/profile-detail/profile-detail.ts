@@ -16,6 +16,7 @@ import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { NgSelectModule } from "@ng-select/ng-select";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { ToastrService } from "ngx-toastr";
+import { storageUrl } from "../../../shared/utils/asset-url";
 
 @Component({
   selector: "app-profile-detail",
@@ -121,9 +122,7 @@ export class ProfileDetail implements OnInit {
 
         this.businessCardPreviewUrl = this.profileData
           .business_card_advertisement
-          ? this.baseUrl +
-          "/storage/" +
-          this.profileData.business_card_advertisement
+          ? storageUrl(this.profileData.business_card_advertisement)
           : null;
 
         const selectedCountry = this.countries.find(

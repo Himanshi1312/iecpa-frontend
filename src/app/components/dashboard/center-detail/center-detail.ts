@@ -13,6 +13,7 @@ import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { NgSelectModule } from "@ng-select/ng-select";
 import { environment } from "../../../../environments/environment.development";
 import { ToastrService } from "ngx-toastr";
+import { storageUrl } from "../../../shared/utils/asset-url";
 
 @Component({
   selector: "app-center-detail",
@@ -34,7 +35,7 @@ export class CenterDetailComponent implements OnInit {
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
     private toastr: ToastrService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.profileForm = this.fb.group({
@@ -78,7 +79,7 @@ export class CenterDetailComponent implements OnInit {
         );
 
         this.imagePreviewUrl = this.profileData.image
-          ? this.baseUrl + "/storage/" + this.profileData.image
+          ? storageUrl(this.profileData.image)
           : null;
 
         this.loading = false;

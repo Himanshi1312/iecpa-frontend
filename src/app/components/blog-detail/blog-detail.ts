@@ -6,6 +6,7 @@ import { catchError, map, switchMap, tap } from "rxjs/operators";
 import { environment } from "../../../environments/environment.development";
 import { ActivatedRoute } from '@angular/router';
 import { RouterLink } from "@angular/router";
+import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: 'app-blog-detail',
@@ -35,7 +36,7 @@ export class BlogDetail {
         this.memberServices.getBlogDetail(id).pipe(
           map((res: any) => ({
             ...res.response,
-            image: `${this.baseUrl}/storage/${res.response.image}`
+            image: storageUrl(res.response.image)
           })),
           catchError(err => of(null))
         )
@@ -54,7 +55,7 @@ export class BlogDetail {
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({
               ...item,
-              image: `${this.baseUrl}/storage/${item.image}`
+              image: storageUrl(item.image),
             }))
           ),
           catchError(err => {

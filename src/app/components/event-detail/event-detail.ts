@@ -5,6 +5,7 @@ import { Observable, of } from "rxjs";
 import { catchError, map, switchMap, tap } from "rxjs/operators";
 import { environment } from "../../../environments/environment.development";
 import { ActivatedRoute } from '@angular/router';
+import { storageUrl } from "../../shared/utils/asset-url";
 
 
 @Component({
@@ -25,7 +26,7 @@ export class EventDetail {
           const event = res.response;
           return {
             ...event,
-            image: `${this.baseUrl}/storage/events/${event.image}`
+            image: storageUrl(event.image)
           };
         }),
         catchError(error => {

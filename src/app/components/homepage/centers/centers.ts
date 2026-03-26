@@ -47,7 +47,4 @@ export class Centers {
     }
   }
 
-  canViewProfile(item: any): boolean {
-    return item?.status === 1;
-  }
 }

@@ -5,10 +5,11 @@ import { environment } from "../../../environments/environment.development";
 import { catchError, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
 import { RouterLink } from "@angular/router";
+import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: 'app-events',
-  imports: [CommonModule , RouterLink],
+  imports: [CommonModule, RouterLink],
   templateUrl: './events.html',
   styleUrl: './events.css'
 })
@@ -36,7 +37,7 @@ export class Events {
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
               ...member,
-              image: `${this.baseUrl}/storage/${member.image}`,
+              image: storageUrl(member.image),
             }))
           ),
           catchError((error) => {
@@ -58,7 +59,7 @@ export class Events {
           map((res: any) =>
             (res.response.data || []).map((member: any) => ({
               ...member,
-              image: `${this.baseUrl}/storage/${member.image}`,
+              image: storageUrl(member.image),
             }))
           ),
           catchError((error) => {

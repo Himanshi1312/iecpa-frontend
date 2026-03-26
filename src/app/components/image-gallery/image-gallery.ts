@@ -2,12 +2,11 @@ import { Component } from "@angular/core";
 import { MemberServices } from "../../services/member-services/member-services";
 import { CommonModule } from "@angular/common";
 import { Observable } from "rxjs";
-import { Pipe } from "@angular/core";
 import { catchError, map, shareReplay, tap } from "rxjs/operators";
 import { switchMap, BehaviorSubject, of } from "rxjs";
 import { environment } from "../../../environments/environment.development";
-import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
-
+import { DomSanitizer } from "@angular/platform-browser";
+import { storageUrl } from "../../shared/utils/asset-url";
 @Component({
   selector: 'app-image-gallery',
   imports: [CommonModule],
@@ -29,7 +28,7 @@ export class ImageGallery {
           map((res: any) =>
             (res.response.data || []).map((item: any) => ({
               ...item,
-              image: `${this.baseUrl}/storage/${item.image}`,
+              image: storageUrl(item.image),
             }))
           ),
           catchError((error) => {
