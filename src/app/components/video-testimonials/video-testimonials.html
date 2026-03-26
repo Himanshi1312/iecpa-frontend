@@ -41,79 +41,36 @@
   <div class="page-content">
     <div class="page-blog-archive">
       <div class="container px-4 my-3">
-      <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3">
-        <div *ngFor="let testimonial of (videoTestimonials$ | async) ?? []" class="col">
-            <div class="videoTestimonialItems">
-              <a [href]="sanitizeUrl(testimonial.video_url)" data-fancybox="video"
-                [attr.data-caption]="testimonial.name"
-                class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                data-widget_type="image.default">
-                <div class="elementor-widget-container">
-                  <div
-                    class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
-                    data-id="d533c9f" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-                    data-widget_type="elementskit-video.default">
-                    <div class="elementor-widget-container video-thumbnail-box rounded-4">
-                      <img [src]="getYoutubeThumbnail(testimonial.video_url)" [alt]="testimonial.name">
-                    </div>
+        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-4 g-3">
+          <div *ngFor="let testimonial of (videoTestimonials$ | async) ?? []" class="col">
+            <a [href]="sanitizeUrl(testimonial.video_url)" data-fancybox="video"
+              [attr.data-caption]="testimonial.name"
+              class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
+              data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+              data-widget_type="image.default">
+              <div class="elementor-widget-container">
+                <div
+                  class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
+                  data-id="d533c9f" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
+                  data-widget_type="elementskit-video.default">
+                  <div class="elementor-widget-container video-thumbnail-box rounded-4">
+                    <img [src]="getYoutubeThumbnail(testimonial.video_url)" [alt]="testimonial.name">
                   </div>
                 </div>
-                <div class="watch-video-btn text-center mt-2">
-               <i class="icon icon-play elementskit-submenu-indicator"></i>
-             Watch the Video 
-                <i class="icon icon-right-arrow elementskit-submenu-indicator"></i>
-                    </div>
-              </a>
-            </div>
-          
-          <!-- <div class="col-lg-4 col-md-6">
-                <div class="post-item">
-                  <div class="post-item-body">
-                    <div
-                      class="elementor-element elementor-element-ff49469 at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                      data-id="ff49469"
-                      data-element_type="widget"
-                      data-settings='{"ekit_we_effect_on":"none"}'
-                      data-widget_type="image.default"
-                    >
-                      <div class="elementor-widget-container">
-                        <div
-                          class="elementor-element elementor-element-d533c9f video-play-button elementor-widget elementor-widget-elementskit-video"
-                          data-id="d533c9f"
-                          data-element_type="widget"
-                          data-settings='{"ekit_we_effect_on":"none"}'
-                          data-widget_type="elementskit-video.default"
-                        >
-                          <div class="elementor-widget-container">
-                            <iframe
-                              width="560"
-                              height="315"
-                              [src]="sanitizeUrl(testimonial.video_url)"
-                              title="YouTube video player"
-                              frameborder="0"
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                              referrerpolicy="strict-origin-when-cross-origin"
-                              allowfullscreen
-                            ></iframe>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="post-item-content">
-                      <h2>
-                        <a href="#">{{ testimonial.name }}</a>
-                      </h2>
-                      <span>{{ testimonial.created_at | date }}</span>
-                    </div>
-                  </div>
-                </div>
-              </div> -->
               </div>
-        </div>
+              <div class="watch-video-btn">
+                <a [href]="sanitizeUrl(testimonial.video_url)" data-fancybox="video"
+                  [attr.data-caption]="testimonial.name"><i
+                    class="icon icon-play elementskit-submenu-indicator"></i>
+                  Watch the Video <i class="icon icon-right-arrow elementskit-submenu-indicator"></i>
+                </a>
+              </div>
+            </a>
+          </div>
 
-        <div *ngIf="(videoTestimonials$ | async)?.length === 0" class="no-results text-center text-danger fw-bold">
-          No Videos Found.
+          <div *ngIf="(videoTestimonials$ | async)?.length === 0" class="no-results">
+            No Videos Found.
+          </div>
         </div>
       </div>
     </div>

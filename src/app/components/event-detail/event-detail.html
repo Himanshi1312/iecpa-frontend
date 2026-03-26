@@ -30,7 +30,7 @@
                     </div>
                 </div>
                 <div class="col-md-12">
-                    <div class="post-content">
+                    <div class="post-content" *ngIf="event.description">
                         <div class="post-entry dispnsary-block-style" [innerHTML]="event.description"></div>
 
                         <!-- <div class="row align-items-center">
