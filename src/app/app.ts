@@ -1,16 +1,24 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, DestroyRef, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+import {
+  NavigationCancel,
+  NavigationEnd,
+  NavigationError,
+  NavigationStart,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
 import { HomeServices } from './services/home-services/home-services';
-import { Router, NavigationEnd } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
-import { filter } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { logoUrl } from './shared/utils/asset-url';
+import { GlobalLoaderComponent } from './shared/components/global-loader/global-loader.component';
+import { GlobalLoaderService } from './shared/services/global-loader.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, GlobalLoaderComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -23,15 +31,33 @@ export class App implements OnInit {
     private router: Router,
     private viewportScroller: ViewportScroller,
     private toastr: ToastrService,
+    private loaderService: GlobalLoaderService,
+    private destroyRef: DestroyRef,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 
   ngOnInit(): void {
     this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      this.viewportScroller.scrollToPosition([0, 0]);
-      this.showFlashMessage();
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        this.loaderService.show({
+          message: 'Loading page...',
+          subMessage: 'Please wait while we prepare your screen.',
+        });
+        return;
+      }
+
+      if (event instanceof NavigationEnd) {
+        this.loaderService.hide();
+        this.viewportScroller.scrollToPosition([0, 0]);
+        this.showFlashMessage();
+        return;
+      }
+
+      if (event instanceof NavigationCancel || event instanceof NavigationError) {
+        this.loaderService.hide();
+      }
     });
 
     if (!isPlatformBrowser(this.platformId)) {

@@ -24,6 +24,7 @@ import { environment } from "../../../../environments/environment.development";
 import { ToastrService } from "ngx-toastr";
 import { Router } from "@angular/router";
 import { storageUrl } from "../../../shared/utils/asset-url";
+import { GlobalLoaderService } from "../../../shared/services/global-loader.service";
 
 declare const paypal: any;
 
@@ -71,6 +72,8 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
   isMembershipValid = false;
 
   private isPayPalRendered = false;
+  private paypalLoadPromise?: Promise<void>;
+  private paypalLoadErrorShown = false;
   private orderSubmissionInProgress = false;
   private captureSubmissionInProgress = false;
 
@@ -79,7 +82,8 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
     private dashboardServices: Dashboard,
     private paymentService: PaymentService,
     private toastr: ToastrService,
-    private router: Router
+    private router: Router,
+    private loaderService: GlobalLoaderService
   ) {
     this.receiptForm = this.fb.group({
       receiptFile: [null, [Validators.required, this.receiptFileValidator.bind(this)]],
@@ -204,15 +208,26 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngAfterViewChecked(): void {
-    if (!this.isPayPalRendered && this.paypalContainer) {
+    if (!this.isPayPalRendered && this.paypalContainer && !this.paypalLoadPromise) {
+      this.loaderService.show({
+        message: "Loading PayPal...",
+        subMessage: "Preparing secure payment options.",
+      });
+
       this.loadPayPalScript()
         .then(() => this.renderPayPalButton())
         .catch((error) => {
-          console.error("PayPal SDK failed to load:", error);
-          this.toastr.error(
-            "Unable to load PayPal. Please try again later.",
-            "Load Error"
-          );
+          if (!this.paypalLoadErrorShown) {
+            this.paypalLoadErrorShown = true;
+            console.error("PayPal SDK failed to load:", error);
+            this.toastr.error(
+              "Unable to load PayPal. Please try again later.",
+              "Load Error"
+            );
+          }
+        })
+        .finally(() => {
+          this.loaderService.hide();
         });
     }
   }
@@ -321,6 +336,10 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
           }
 
           this.orderSubmissionInProgress = true;
+          this.loaderService.show({
+            message: "Creating order...",
+            subMessage: "Please wait while we prepare your payment.",
+          });
 
           try {
             const orderId = await actions.order.create({
@@ -361,6 +380,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
             this.toastr.error("Failed to create payment order.", "Order Error");
             throw error;
           } finally {
+            this.loaderService.hide();
             this.orderSubmissionInProgress = false;
           }
         },
@@ -371,6 +391,10 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
           }
 
           this.captureSubmissionInProgress = true;
+          this.loaderService.show({
+            message: "Completing payment...",
+            subMessage: "Please wait while we confirm your transaction.",
+          });
 
           try {
             const details = await actions.order.capture();
@@ -385,7 +409,9 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
 
             this.toastr.success(`Payment completed by ${payerName}`, "Payment Success");
             this.toastr.success("Payment data sent to backend!", "Backend Success");
-            this.router.navigate(["/thank-you"], {
+            sessionStorage.setItem("last_payment_id", String(details?.id || ""));
+            await this.router.navigate(["/thank-you"], {
+              queryParams: { paymentId: details?.id },
               state: { paymentId: details?.id },
             });
           } catch (error) {
@@ -395,6 +421,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
               "Approval Error"
             );
           } finally {
+            this.loaderService.hide();
             this.captureSubmissionInProgress = false;
           }
         },
@@ -421,7 +448,11 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   private loadPayPalScript(): Promise<void> {
-    return new Promise((resolve, reject) => {
+    if (this.paypalLoadPromise) {
+      return this.paypalLoadPromise;
+    }
+
+    this.paypalLoadPromise = new Promise((resolve, reject) => {
       if (typeof paypal !== "undefined") {
         resolve();
         return;
@@ -429,7 +460,17 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
 
       const existing = document.getElementById("paypal-sdk");
       if (existing) {
-        resolve();
+        const existingScript = existing as HTMLScriptElement;
+
+        if ((window as any).paypal) {
+          resolve();
+          return;
+        }
+
+        existingScript.addEventListener("load", () => resolve(), { once: true });
+        existingScript.addEventListener("error", (err) => reject(err), {
+          once: true,
+        });
         return;
       }
 
@@ -459,6 +500,14 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
       script.onerror = (err) => reject(err);
       document.body.appendChild(script);
     });
+
+    this.paypalLoadPromise.finally(() => {
+      if (!this.isPayPalRendered) {
+        this.paypalLoadPromise = undefined;
+      }
+    });
+
+    return this.paypalLoadPromise;
   }
 
   private getReceiptControlErrors(): string[] {

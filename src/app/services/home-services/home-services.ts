@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment.development';
 import { Observable } from 'rxjs';
 import { shareReplay } from 'rxjs/operators';
+import { SKIP_GLOBAL_LOADER } from '../../interceptors/loader-interceptor';
 
 @Injectable({
   providedIn: 'root'
@@ -18,6 +19,7 @@ export class HomeServices {
   getSettings(): Observable<any> {
     if (!this.settings$) {
       this.settings$ = this.http.get(`${environment.BACKEND_API_BASE_URL}/api/setting`, {
+        context: new HttpContext().set(SKIP_GLOBAL_LOADER, true),
       }).pipe(
         shareReplay(1)
       );

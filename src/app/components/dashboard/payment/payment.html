@@ -65,8 +65,8 @@
               <p class="fw-semibold">
                 {{ membershipStatus ? 'Status: ' + membershipStatus : 'Status: Not Available' }}
               </p>
-              <p class="mb-0">
-                {{ validityPeriod ? 'Validity: ' + validityPeriod.from + ' -> ' + validityPeriod.to : 'Validity: Not Available' }}
+              <p class="mb-0" [ngClass]="validityPeriod ? 'text-success' : 'text-danger'">
+                {{ validityPeriod ? 'Validity: From ' + validityPeriod.from + ' -> Till ' + validityPeriod.to : 'Validity: Not Available' }}
               </p>
             </div>
           </div>

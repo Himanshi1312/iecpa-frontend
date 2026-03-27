@@ -1,0 +1,56 @@
+.global-loader-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(13, 18, 28, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.global-loader-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(92vw, 22rem);
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+}
+
+.global-loader-image-wrap {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.1), rgba(59, 130, 246, 0.16));
+}
+
+.global-loader-image {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+
+.global-loader-text h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.global-loader-text p {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+@media (max-width: 640px) {
+  .global-loader-card {
+    width: 100%;
+  }
+}
