@@ -2,8 +2,7 @@ import { Component } from "@angular/core";
 import { MemberServices } from "../../services/member-services/member-services";
 import { CommonModule } from "@angular/common";
 import { Observable, of } from "rxjs";
-import { catchError, map, switchMap, tap } from "rxjs/operators";
-import { environment } from "../../../environments/environment.development";
+import { catchError, map, switchMap } from "rxjs/operators";
 import { ActivatedRoute } from '@angular/router';
 import { storageUrl } from "../../shared/utils/asset-url";
 
@@ -15,7 +14,6 @@ import { storageUrl } from "../../shared/utils/asset-url";
   styleUrl: './event-detail.css'
 })
 export class EventDetail {
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
   eventDetail$!: Observable<any>;
 
   constructor(private route: ActivatedRoute, private memberServices: MemberServices) {

@@ -1,7 +1,6 @@
 import { Component } from "@angular/core";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
-import { environment } from "../../../../environments/environment.development";
 import { catchError, map, shareReplay, tap, switchMap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject } from "rxjs";
 import { storageUrl } from "../../../shared/utils/asset-url";
@@ -14,8 +13,6 @@ import { storageUrl } from "../../../shared/utils/asset-url";
   styleUrl: "./payment-history.css",
 })
 export class PaymentHistory {
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-
   searchState$ = new BehaviorSubject<{ page: number; search: string }>({
     page: 1,
     search: "",
@@ -28,7 +25,7 @@ export class PaymentHistory {
     const userId = localStorage.getItem("userId");
     this.paymentHistory$ = this.searchState$.pipe(
       switchMap(({ page, search }) =>
-        this.dashboardServices.getPaymentHistoryData(userId, page).pipe(
+        this.dashboardServices.getPaymentHistoryData(userId, page, search).pipe(
           tap((res: any) => {
             // console.log("API Response:", res);
             this.totalPages = res.response.last_page;

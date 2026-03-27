@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, HostBinding } from "@angular/core";
+import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -6,7 +6,6 @@ import {
   AbstractControl,
   ValidationErrors,
 } from "@angular/forms";
-import { ActivatedRoute } from "@angular/router";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
 import { from, Observable, of } from "rxjs";
@@ -44,7 +43,6 @@ export class ProfileDetail implements OnInit {
   businessCardPreviewUrl: string | ArrayBuffer | null = null;
 
   constructor(
-    private route: ActivatedRoute,
     private profileService: Dashboard,
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
@@ -120,6 +118,8 @@ export class ProfileDetail implements OnInit {
       next: (res: any) => {
         this.profileData = res.response;
 
+        // Patch the primitive fields first, then hydrate country/state/city
+        // selects with their matching option objects once those lists arrive.
         this.profileForm.patchValue(
           {
             name: this.profileData.name,
@@ -334,8 +334,4 @@ export class ProfileDetail implements OnInit {
       },
     });
   }
-}
-
-function getProfileData(id: string | number | null): any {
-  throw new Error("Function not implemented.");
 }

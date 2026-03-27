@@ -1,18 +1,23 @@
 import {
-  Component,
-  OnInit,
-  AfterViewInit,
   AfterViewChecked,
-  Input,
-  ViewChild,
+  AfterViewInit,
+  Component,
   ElementRef,
-  inject,
+  Input,
+  OnInit,
+  ViewChild,
 } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { HttpClient } from "@angular/common/http";
-import { ActivatedRoute } from "@angular/router";
+import {
+  AbstractControl,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+  ValidationErrors,
+} from "@angular/forms";
 import { Observable, of } from "rxjs";
-import { map, switchMap, catchError, shareReplay, startWith, tap } from "rxjs/operators";
+import { catchError, map, shareReplay, startWith, tap } from "rxjs/operators";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { Payment as PaymentService } from "../../../services/payment-services/payment";
 import { environment } from "../../../../environments/environment.development";
@@ -25,91 +30,131 @@ declare const paypal: any;
 @Component({
   selector: "app-payment",
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: "./payment.html",
   styleUrls: ["./payment.css"],
 })
 export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
   private readonly clientId = environment.PAYPAL_CLIENT_ID;
-  private http = inject(HttpClient);
+  private readonly defaultAmount = "10.00";
+  private readonly maxReceiptSize = 5 * 1024 * 1024;
+  private readonly allowedReceiptTypes = [
+    "image/jpeg",
+    "image/png",
+    "application/pdf",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ];
 
-  @Input() amount: string = "10.00";
+  @Input() amount = this.defaultAmount;
   @Input() referenceId?: string;
 
   @ViewChild("paypalContainer", { static: false })
-  paypalContainer!: ElementRef;
+  paypalContainer!: ElementRef<HTMLDivElement>;
+
+  @ViewChild("receiptFileInput", { static: false })
+  receiptFileInput?: ElementRef<HTMLInputElement>;
 
   bankDetail$!: Observable<any>;
   amount$!: Observable<string>;
-  private isPayPalRendered = false;
+  receiptForm: FormGroup;
+  selectedReceiptName = "";
+  receiptValidationErrors: string[] = [];
+  receiptUploadSuccess = "";
+  receiptUploadError = "";
+  showReceiptUploadForm = false;
+  isReceiptUploading = false;
   isViewReady = false;
 
   membershipStatus: string | null = null;
   validityPeriod: { from: string; to: string } | null = null;
-  isMembershipValid: boolean = false;
+  isMembershipValid = false;
+
+  private isPayPalRendered = false;
+  private orderSubmissionInProgress = false;
+  private captureSubmissionInProgress = false;
 
   constructor(
-    private route: ActivatedRoute,
+    private fb: FormBuilder,
     private dashboardServices: Dashboard,
     private paymentService: PaymentService,
     private toastr: ToastrService,
     private router: Router
   ) {
-    this.bankDetail$ = this.route.queryParams.pipe(
-      map((params) => +params["id"]),
-      switchMap((id) =>
-        this.dashboardServices.getPaymentData().pipe(
-          map((res: any) => {
-            const blog = res?.response?.bankdetails;
-            return blog
-              ? {
-                ...blog,
-                image: storageUrl(blog.image),
-              }
-              : null;
-          }),
-          catchError((error) => {
-            console.error("Error fetching assistant detail:", error);
-            this.toastr.error("Failed to load bank details.", "Error");
-            return of(null);
-          })
-        )
-      )
+    this.receiptForm = this.fb.group({
+      receiptFile: [null, [Validators.required, this.receiptFileValidator.bind(this)]],
+    });
+
+    this.bankDetail$ = this.dashboardServices.getPaymentData().pipe(
+      map((res: any) => {
+        const bankDetail = res?.response?.bankdetails;
+        return bankDetail
+          ? {
+              ...bankDetail,
+              image: storageUrl(bankDetail.image),
+            }
+          : null;
+      }),
+      catchError((error) => {
+        console.error("Failed to load bank details:", error);
+        this.toastr.error("Failed to load bank details.", "Error");
+        return of(null);
+      })
     );
 
     this.amount$ = this.paymentService.plansDataShow().pipe(
       map((res: any) => {
-        if (!(res.success && res.data)) {
-          throw new Error("Failed to fetch plan data.");
+        if (!(res?.success && res?.data)) {
+          return this.defaultAmount;
         }
 
-        const userRole = localStorage.getItem("userRole");
         const data = res.data;
+        const userRole = localStorage.getItem("userRole");
 
         switch (userRole) {
           case "practitioner":
-            return data.practitioners_fee || "10.00";
+            return this.normalizeAmount(data.practitioners_fee);
           case "assistant":
-            return data.assistants_fee || "10.00";
+            return this.normalizeAmount(data.assistants_fee);
           case "manufacturer":
-            return data.manufacturers_fee || "10.00";
+            return this.normalizeAmount(data.manufacturers_fee);
           default:
-            return "10.00";
+            return this.defaultAmount;
         }
       }),
       tap((amount) => {
         this.amount = amount;
-        console.log("Amount set based on role:", this.amount);
       }),
       startWith(this.amount),
-      catchError((err) => {
-        console.error("Error fetching plan data", err);
+      catchError((error) => {
+        console.error("Error fetching plan data:", error);
         this.toastr.error("Failed to load membership fees.", "Error");
-        return of(this.amount);
+        return of(this.defaultAmount);
       }),
       shareReplay(1)
     );
+  }
+
+  private receiptFileValidator(control: AbstractControl): ValidationErrors | null {
+    const file = control.value as File | null;
+
+    if (!file) {
+      return { required: true };
+    }
+
+    if (!(file instanceof File)) {
+      return { invalidFile: true };
+    }
+
+    if (file.size > this.maxReceiptSize) {
+      return { maxSizeExceeded: true };
+    }
+
+    if (!this.allowedReceiptTypes.includes(file.type)) {
+      return { invalidType: true };
+    }
+
+    return null;
   }
 
   ngOnInit(): void {
@@ -122,28 +167,33 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
 
     this.dashboardServices.getMembershipData(userId).subscribe({
       next: (res: any) => {
-        if (res.success) {
-          const data = res.data;
-          this.membershipStatus = data.membership_status;
-          this.validityPeriod = data.validity_period;
+        if (!res?.success) {
+          return;
+        }
 
-          const today = new Date().toISOString().split("T")[0];
-          this.isMembershipValid =
-            data.membership_status === "Active" &&
-            data.validity_period.from <= today &&
-            data.validity_period.to >= today;
+        const data = res.data;
+        this.membershipStatus = data?.membership_status ?? null;
+        this.validityPeriod = data?.validity_period ?? null;
 
-          if (!this.isMembershipValid) {
-            this.toastr.warning(
-              "Your membership is not active or has expired.",
-              "Membership Inactive"
-            );
-          }
+        const today = new Date().toISOString().split("T")[0];
+        const from = data?.validity_period?.from;
+        const to = data?.validity_period?.to;
+        this.isMembershipValid =
+          data?.membership_status === "Active" &&
+          typeof from === "string" &&
+          typeof to === "string" &&
+          from <= today &&
+          to >= today;
 
+        if (!this.isMembershipValid) {
+          this.toastr.warning(
+            "Your membership is not active or has expired.",
+            "Membership Inactive"
+          );
         }
       },
-      error: (err) => {
-        console.error("Error fetching membership data", err);
+      error: (error) => {
+        console.error("Error fetching membership data:", error);
         this.toastr.error("Failed to fetch membership info.", "Error");
       },
     });
@@ -157,14 +207,100 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
     if (!this.isPayPalRendered && this.paypalContainer) {
       this.loadPayPalScript()
         .then(() => this.renderPayPalButton())
-        .catch((err) => {
-          console.error("PayPal SDK failed to load", err);
+        .catch((error) => {
+          console.error("PayPal SDK failed to load:", error);
           this.toastr.error(
             "Unable to load PayPal. Please try again later.",
             "Load Error"
           );
         });
     }
+  }
+
+  toggleReceiptUploadForm(): void {
+    this.showReceiptUploadForm = !this.showReceiptUploadForm;
+    if (!this.showReceiptUploadForm) {
+      this.resetReceiptState();
+    }
+  }
+
+  onReceiptFileChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+
+    this.clearReceiptMessages();
+
+    if (!file) {
+      this.receiptForm.patchValue({ receiptFile: null });
+      return;
+    }
+
+    this.selectedReceiptName = file.name;
+    this.receiptForm.patchValue({ receiptFile: file });
+    this.receiptForm.get("receiptFile")?.markAsTouched();
+    this.receiptForm.get("receiptFile")?.updateValueAndValidity();
+  }
+
+  submitReceipt(): void {
+    this.clearReceiptMessages();
+
+    if (this.receiptForm.invalid) {
+      this.receiptForm.markAllAsTouched();
+      this.receiptValidationErrors = this.getReceiptControlErrors();
+      this.toastr.error("Please upload a valid receipt file.", "Validation Error");
+      return;
+    }
+
+    const userId = localStorage.getItem("userId");
+    const receiptFile = this.receiptForm.get("receiptFile")?.value as File | null;
+
+    if (!userId || !receiptFile) {
+      this.toastr.error("Unable to submit the receipt right now.", "Error");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("receipt_file", receiptFile);
+    formData.append("amount", this.amount);
+    formData.append("user_id", userId);
+    formData.append("payment_mode", "offline");
+
+    if (this.referenceId) {
+      formData.append("reference_id", this.referenceId);
+    }
+
+    this.isReceiptUploading = true;
+
+    this.paymentService.uploadPaymentReceipt(formData, userId).subscribe({
+      next: (response: any) => {
+        this.isReceiptUploading = false;
+
+        if (response?.success || response?.status === "success") {
+          this.receiptUploadSuccess =
+            response?.message || "Receipt uploaded successfully.";
+          this.toastr.success(this.receiptUploadSuccess, "Success");
+          this.resetReceiptState();
+          return;
+        }
+
+        this.receiptUploadError = response?.message || "Receipt upload failed.";
+        this.toastr.error(this.receiptUploadError, "Error");
+      },
+      error: (error) => {
+        this.isReceiptUploading = false;
+        const apiErrors = this.extractApiErrors(error);
+
+        if (apiErrors.length) {
+          this.receiptValidationErrors = apiErrors;
+          apiErrors.forEach((message) => this.toastr.error(message, "Error"));
+          return;
+        }
+
+        this.receiptUploadError =
+          error?.error?.message || "Failed to upload receipt.";
+        this.toastr.error(this.receiptUploadError, "Error");
+      },
+    });
   }
 
   private renderPayPalButton(): void {
@@ -179,74 +315,87 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
           label: "paypal",
         },
 
-        createOrder: async (data: any, actions: any) => {
-          const orderId = await actions.order.create({
-            purchase_units: [
-              {
-                amount: {
-                  value: this.amount,
+        createOrder: async (_data: any, actions: any) => {
+          if (this.orderSubmissionInProgress) {
+            throw new Error("Payment order already in progress.");
+          }
+
+          this.orderSubmissionInProgress = true;
+
+          try {
+            const orderId = await actions.order.create({
+              purchase_units: [
+                {
+                  amount: {
+                    value: this.amount,
+                  },
+                  custom_id: this.referenceId || undefined,
                 },
-                custom_id: this.referenceId || undefined,
-              },
-            ],
-          });
-
-          const userId = localStorage.getItem("userId");
-
-          this.paymentService
-            .sendOrderData({ order_id: orderId, amount: this.amount }, userId)
-            .subscribe({
-              next: (res: any) => {
-                console.log("Order data sent:", res);
-                this.toastr.success(
-                  "Order created successfully!",
-                  "Order Success"
-                );
-              },
-              error: (err: any) => {
-                console.error("Failed to send order data", err);
-                this.toastr.error("Failed to send order data.", "Order Error");
-              },
+              ],
             });
 
-          return orderId;
+            const userId = localStorage.getItem("userId");
+            if (!userId) {
+              throw new Error("User not logged in.");
+            }
+
+            await new Promise<void>((resolve, reject) => {
+              this.paymentService
+                .sendOrderData(
+                  {
+                    order_id: orderId,
+                    amount: this.amount,
+                    reference_id: this.referenceId || "",
+                  },
+                  userId
+                )
+                .subscribe({
+                  next: () => resolve(),
+                  error: (err: any) => reject(err),
+                });
+            });
+
+            this.toastr.success("Order created successfully!", "Order Success");
+            return orderId;
+          } catch (error) {
+            this.toastr.error("Failed to create payment order.", "Order Error");
+            throw error;
+          } finally {
+            this.orderSubmissionInProgress = false;
+          }
         },
 
-        onApprove: async (data: any, actions: any) => {
+        onApprove: async (_data: any, actions: any) => {
+          if (this.captureSubmissionInProgress) {
+            return;
+          }
+
+          this.captureSubmissionInProgress = true;
+
           try {
             const details = await actions.order.capture();
+            const payerName = details?.payer?.name?.given_name || "user";
 
-            this.toastr.success(
-              `Payment completed by ${details?.payer?.name?.given_name || "user"
-              }`,
-              "Payment Success"
-            );
-
-            this.paymentService.sendPaymentData(details).subscribe({
-              next: (res: any) => {
-                console.log("Payment data sent to backend:", res);
-                this.toastr.success(
-                  "Payment data sent to backend!",
-                  "Backend Success"
-                );
-                this.router.navigate(["/thank-you"], {
-                  state: { paymentId: details?.id },
-                });
-              },
-              error: (err: any) => {
-                console.error("Failed to send payment data", err);
-                this.toastr.error(
-                  "Failed to send payment data.",
-                  "Backend Error"
-                );
-              },
+            await new Promise<void>((resolve, reject) => {
+              this.paymentService.sendPaymentData(details).subscribe({
+                next: () => resolve(),
+                error: (err: any) => reject(err),
+              });
             });
-          } catch (err) {
-            console.error("Error during payment approval", err);
+
+            this.toastr.success(`Payment completed by ${payerName}`, "Payment Success");
+            this.toastr.success("Payment data sent to backend!", "Backend Success");
+            this.router.navigate(["/thank-you"], {
+              state: { paymentId: details?.id },
+            });
+          } catch (error) {
+            console.error("Error during payment approval:", error);
             this.toastr.error(
               "Something went wrong after payment approval.",
               "Approval Error"
             );
+          } finally {
+            this.captureSubmissionInProgress = false;
           }
         },
 
@@ -258,8 +407,8 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
           );
         },
 
-        onError: (err: any) => {
-          console.error("PayPal error occurred:", err);
+        onError: (error: any) => {
+          console.error("PayPal error occurred:", error);
           this.toastr.error(
             "A PayPal error occurred. Please try again.",
             "PayPal Error"
@@ -274,11 +423,15 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
   private loadPayPalScript(): Promise<void> {
     return new Promise((resolve, reject) => {
       if (typeof paypal !== "undefined") {
-        return resolve();
+        resolve();
+        return;
       }
 
       const existing = document.getElementById("paypal-sdk");
-      if (existing) return resolve();
+      if (existing) {
+        resolve();
+        return;
+      }
 
       const existingBySrc = document.querySelector(
         'script[src*="paypal.com/sdk/js"]'
@@ -286,7 +439,8 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
 
       if (existingBySrc) {
         if ((window as any).paypal) {
-          return resolve();
+          resolve();
+          return;
         }
 
         existingBySrc.addEventListener("load", () => resolve(), { once: true });
@@ -298,10 +452,78 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
 
       const script = document.createElement("script");
       script.id = "paypal-sdk";
+      script.async = true;
+      script.defer = true;
       script.src = `https://www.paypal.com/sdk/js?client-id=${this.clientId}&currency=USD`;
       script.onload = () => resolve();
       script.onerror = (err) => reject(err);
       document.body.appendChild(script);
     });
+  }
+
+  private getReceiptControlErrors(): string[] {
+    const errors = this.receiptForm.get("receiptFile")?.errors || {};
+    const messages: string[] = [];
+
+    if (errors["required"]) {
+      messages.push("Please choose a receipt file.");
+    }
+    if (errors["invalidFile"]) {
+      messages.push("Selected file is not valid.");
+    }
+    if (errors["invalidType"]) {
+      messages.push("Only image, PDF, DOC, or DOCX files are allowed.");
+    }
+    if (errors["maxSizeExceeded"]) {
+      messages.push("Receipt file must be 5 MB or smaller.");
+    }
+
+    return messages;
+  }
+
+  private extractApiErrors(error: any): string[] {
+    const payload = error?.error;
+    const errors = payload?.errors || payload?.validation_errors || null;
+
+    if (!errors) {
+      return [];
+    }
+
+    if (Array.isArray(errors)) {
+      return errors.filter(Boolean);
+    }
+
+    return Object.values(errors).reduce<string[]>((acc, value: any) => {
+      if (Array.isArray(value)) {
+        return acc.concat(value.filter(Boolean));
+      }
+
+      if (value) {
+        acc.push(String(value));
+      }
+
+      return acc;
+    }, []);
+  }
+
+  private clearReceiptMessages(): void {
+    this.receiptValidationErrors = [];
+    this.receiptUploadError = "";
+    this.receiptUploadSuccess = "";
+  }
+
+  private resetReceiptState(): void {
+    this.receiptForm.reset();
+    this.selectedReceiptName = "";
+    this.clearReceiptMessages();
+
+    if (this.receiptFileInput) {
+      this.receiptFileInput.nativeElement.value = "";
+    }
+  }
+
+  private normalizeAmount(value: unknown): string {
+    const amount = typeof value === "string" || typeof value === "number" ? String(value) : "";
+    return /^[0-9]+(\.[0-9]{1,2})?$/.test(amount) ? amount : this.defaultAmount;
   }
 }

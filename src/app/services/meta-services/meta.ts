@@ -7,8 +7,6 @@ import { HomeServices } from "../home-services/home-services";
 
 @Injectable({ providedIn: "root" })
 export class Meta {
-  private apiUrl = `${environment.BACKEND_API_BASE_URL}/api/setting`;
-
   constructor(
     private http: HttpClient,
     private homeServices: HomeServices

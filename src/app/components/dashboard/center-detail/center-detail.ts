@@ -6,7 +6,6 @@ import {
   AbstractControl,
   ValidationErrors,
 } from "@angular/forms";
-import { ActivatedRoute } from "@angular/router";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
@@ -36,7 +35,6 @@ export class CenterDetailComponent implements OnInit {
   userId: string | number | null = localStorage.getItem("userId");
 
   constructor(
-    private route: ActivatedRoute,
     private profileService: Dashboard,
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,

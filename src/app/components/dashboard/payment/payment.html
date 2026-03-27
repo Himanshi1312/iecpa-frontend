@@ -1,33 +1,40 @@
 <div class="container" *ngIf="bankDetail$ | async as bankDetail">
-
   <div class="text-start mb-4">
     <h2 class="fw-bold">Choose Your Payment Method</h2>
-    <h5 class="text-muted">Plan Fee: <span class="text-primary fw-semibold">{{ amount$ | async }}</span></h5>
+    <h5 class="text-muted">
+      Plan Fee: <span class="text-primary fw-semibold">${{ amount$ | async }}</span>
+    </h5>
   </div>
 
-  <!-- Tabs Navigation -->
   <ul class="nav nav-tabs mb-4" id="paymentTabs" role="tablist">
     <li class="nav-item" role="presentation">
-      <button class="nav-link active fw-semibold" id="online-tab" data-bs-toggle="tab" data-bs-target="#online"
-        type="button" role="tab">
+      <button
+        class="nav-link active fw-semibold"
+        id="online-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#online"
+        type="button"
+        role="tab"
+      >
         💳 Online Payment
       </button>
     </li>
-
     <li class="nav-item" role="presentation">
-      <button class="nav-link fw-semibold" id="offline-tab" data-bs-toggle="tab" data-bs-target="#offline" type="button"
-        role="tab">
+      <button
+        class="nav-link fw-semibold"
+        id="offline-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#offline"
+        type="button"
+        role="tab"
+      >
         🏦 Offline Payment
       </button>
     </li>
   </ul>
 
-  <!-- Tabs Content -->
   <div class="tab-content" id="paymentTabsContent">
-
-    <!-- ONLINE TAB -->
     <div class="tab-pane fade show active" id="online" role="tabpanel">
-
       <ng-container *ngIf="!isMembershipValid; else membershipBlock">
         <div class="row">
           <div class="col-md-6">
@@ -36,53 +43,44 @@
                 <h5 class="mb-0">Pay via PayPal</h5>
               </div>
               <div class="card-body p-4">
-
                 <div class="payment-container text-center">
                   <div *ngIf="isViewReady">
-                    <p>Click below to proceed to secure online payment.</p>
+                    <p class="mb-0">Use the secure PayPal options from below to complete your payment.</p>
                     <div #paypalContainer id="paypal-button-container"></div>
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
         </div>
       </ng-container>
 
-      <!-- Membership Valid -->
       <ng-template #membershipBlock>
         <div class="card shadow rounded-4 border-0 mb-4">
           <div class="card-header bg-success text-white rounded-top-4">
             <h5 class="mb-0">Membership Details</h5>
           </div>
           <div class="card-body p-4">
-
             <div class="alert alert-light border">
               <p class="fw-semibold">
                 {{ membershipStatus ? 'Status: ' + membershipStatus : 'Status: Not Available' }}
               </p>
-
-              <p>
-                {{ validityPeriod ? 'Validity: ' + validityPeriod.from + ' → ' + validityPeriod.to : 'Validity: Not
-                Available' }}
+              <p class="mb-0">
+                {{ validityPeriod ? 'Validity: ' + validityPeriod.from + ' -> ' + validityPeriod.to : 'Validity: Not Available' }}
               </p>
             </div>
-
           </div>
         </div>
       </ng-template>
-
     </div>
-    <div class="tab-pane fade" id="offline" role="tabpanel">
 
+    <div class="tab-pane fade" id="offline" role="tabpanel">
       <div class="card shadow-sm rounded-4 border-0">
         <div class="card-header bg-dark text-white rounded-top-4">
           <h5 class="mb-0">Manual Bank Transfer</h5>
         </div>
 
         <div class="card-body p-4">
-
           <p class="mb-3">Transfer payment to the bank details below:</p>
 
           <ul class="list-group list-group-flush">
@@ -92,25 +90,58 @@
             <li class="list-group-item py-2"><strong>Account No:</strong> {{ bankDetail.account_no }}</li>
             <li class="list-group-item py-2"><strong>Type:</strong> {{ bankDetail.account_type }}</li>
             <li class="list-group-item py-2"><strong>IFSC:</strong> {{ bankDetail.ifsc_code }}</li>
-            <li class="list-group-item py-2" *ngIf="bankDetail.gst_no"><strong>GST No:</strong> {{ bankDetail.gst_no }}
-            </li>
-            <li class="list-group-item py-2" *ngIf="bankDetail.pan_no"><strong>PAN No:</strong> {{ bankDetail.pan_no }}
-            </li>
+            <li class="list-group-item py-2" *ngIf="bankDetail.gst_no"><strong>GST No:</strong> {{ bankDetail.gst_no }}</li>
+            <li class="list-group-item py-2" *ngIf="bankDetail.pan_no"><strong>PAN No:</strong> {{ bankDetail.pan_no }}</li>
             <li class="list-group-item py-2"><strong>Address:</strong> {{ bankDetail.address }}</li>
             <li class="list-group-item py-2"><strong>Contact:</strong> {{ bankDetail.telephone_no }}</li>
           </ul>
 
-          <div class="text-center mt-4 page-btn">
-            <button class="btn">
-              Upload Payment Receipt
+          <!-- <div class="text-center mt-4 page-btn">
+            <button class="btn" type="button" (click)="toggleReceiptUploadForm()">
+              {{ showReceiptUploadForm ? 'Close Receipt Upload' : 'Upload Payment Receipt' }}
             </button>
           </div>
 
+          <div *ngIf="showReceiptUploadForm" class="mt-4">
+            <div class="border rounded-4 p-4 bg-light">
+              <form [formGroup]="receiptForm" (ngSubmit)="submitReceipt()" enctype="multipart/form-data">
+                <div class="mb-3">
+                  <label for="receiptFile" class="form-label fw-semibold">Receipt File</label>
+                  <input
+                    #receiptFileInput
+                    id="receiptFile"
+                    type="file"
+                    class="form-control"
+                    accept="image/*,.pdf,.doc,.docx"
+                    (change)="onReceiptFileChange($event)"
+                  />
+                  <div class="form-text">Upload an image, PDF, DOC, or DOCX receipt up to 5 MB.</div>
+                </div>
+
+                <div *ngIf="selectedReceiptName" class="small text-muted mb-3">
+                  Selected file: {{ selectedReceiptName }}
+                </div>
+
+                <div *ngIf="receiptValidationErrors.length" class="alert alert-danger py-2">
+                  <div *ngFor="let error of receiptValidationErrors">{{ error }}</div>
+                </div>
+
+                <div *ngIf="receiptUploadSuccess" class="alert alert-success py-2">
+                  {{ receiptUploadSuccess }}
+                </div>
+
+                <div *ngIf="receiptUploadError" class="alert alert-danger py-2">
+                  {{ receiptUploadError }}
+                </div>
+
+                <button class="btn btn-primary" type="submit" [disabled]="isReceiptUploading">
+                  {{ isReceiptUploading ? 'Uploading...' : 'Submit Receipt' }}
+                </button>
+              </form>
+            </div>
+          </div> -->
         </div>
       </div>
-
     </div>
-
   </div>
-
 </div>

@@ -6,16 +6,15 @@ import {
   Router,
   UrlTree,
 } from "@angular/router";
-import { Auth } from "../services/auth-services/auth";
 
 @Injectable({
   providedIn: "root",
 })
 export class authenticateGuard implements CanActivate {
-  constructor(private authService: Auth, private router: Router) {}
+  constructor(private router: Router) {}
 
   canActivate(
-    next: ActivatedRouteSnapshot,
+    _next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean | UrlTree {
     const url: string = state.url.toLowerCase();

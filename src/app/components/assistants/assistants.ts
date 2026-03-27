@@ -1,7 +1,6 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
-import { environment } from "../../../environments/environment.development";
 import { catchError, map, shareReplay, tap, switchMap, debounceTime, distinctUntilChanged } from "rxjs/operators";
 import { Observable, of, BehaviorSubject } from "rxjs";
 import { RouterLink } from "@angular/router";
@@ -15,8 +14,6 @@ import { storageUrl } from "../../shared/utils/asset-url";
   styleUrl: "./assistants.css",
 })
 export class Assistants {
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-
   // Unified state for page and search term
   searchState$ = new BehaviorSubject<{ page: number; search: string }>({
     page: 1,

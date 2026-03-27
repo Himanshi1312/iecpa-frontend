@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component } from "@angular/core";
 import { isPlatformBrowser } from '@angular/common';
 import { Inject, PLATFORM_ID } from '@angular/core';
 import {
@@ -10,7 +10,7 @@ import {
 } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { Auth } from "../../../services/auth-services/auth";
-import { Router, RouterLink } from "@angular/router";
+import { Router } from "@angular/router";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { ToastrService } from "ngx-toastr";
 import { ChangeDetectorRef } from "@angular/core";
@@ -65,6 +65,8 @@ maxLengthOfContactFields(event : any){
   }
 
   ngOnInit(): void {
+    // Keep the registration form shape close to the backend payload so FormData
+    // assembly later can stay predictable.
     this.contactForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(400)]],
       email: ["", [Validators.required, Validators.email]],
@@ -212,7 +214,8 @@ maxLengthOfContactFields(event : any){
 
     const formData = new FormData();
 
-    // FIXED: SEND ONLY CLEANED mobile.number (REMOVE SPACES)
+    // The phone input emits a rich object; the API expects a flat mobile number
+    // plus dial code, so normalize that before appending the rest of the form.
     const mobile = this.contactForm.get("mobile")?.value;
     if (mobile && mobile.number) {
       const cleanNumber = mobile.number.replace(/\s+/g, ""); // REMOVE ALL SPACES
@@ -221,8 +224,7 @@ maxLengthOfContactFields(event : any){
     formData.append("country_code", mobile?.dialCode || "");
 
     Object.entries(this.contactForm.value).forEach(([key, value]) => {
-
-      if (key === "mobile") return; // skip mobile object, already handled
+      if (key === "mobile") return;
 
       if (["country_id", "state_id", "city_id"].includes(key)) {
         if (value && typeof value === "object" && "id" in value) {
@@ -279,5 +281,3 @@ maxLengthOfContactFields(event : any){
     });
   }
 }
-
-function openModal() {}

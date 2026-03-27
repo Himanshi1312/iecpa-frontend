@@ -3,7 +3,6 @@ import { MemberServices } from "../../services/member-services/member-services";
 import { CommonModule } from "@angular/common";
 import { BehaviorSubject, Observable, of } from "rxjs";
 import { catchError, map, switchMap, tap } from "rxjs/operators";
-import { environment } from "../../../environments/environment.development";
 import { ActivatedRoute } from '@angular/router';
 import { RouterLink } from "@angular/router";
 import { storageUrl } from "../../shared/utils/asset-url";
@@ -16,8 +15,6 @@ import { storageUrl } from "../../shared/utils/asset-url";
   styleUrls: ['./blog-detail.css']
 })
 export class BlogDetail {
-
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
   recentState$ = new BehaviorSubject<{ page: number }>({ page: 1 });
 
   blogDetail$!: Observable<any>;

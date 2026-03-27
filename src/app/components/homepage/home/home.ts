@@ -111,9 +111,7 @@ export class Home {
           image: storageUrl(item.image)
         }];
       }),
-      catchError((error) => {
-        return of([]);
-      }),
+      catchError((error) => of([])),
       shareReplay(1)
     );
   }

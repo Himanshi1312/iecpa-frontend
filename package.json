@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "start:cpanel": "node cpanel-startup.mjs",
     "build:ssr": "ng build --configuration production",
     "dev:ssr": "ng serve --configuration development",
     "serve:ssr": "node dist/iecpa-frontend/server/server.mjs",

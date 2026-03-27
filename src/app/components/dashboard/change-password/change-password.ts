@@ -7,7 +7,7 @@ import {
   AbstractControl,
 } from "@angular/forms";
 import { Auth } from "../../../services/auth-services/auth";
-import { Router, ActivatedRoute } from "@angular/router";
+import { ActivatedRoute } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ToastrService } from "ngx-toastr";
@@ -27,7 +27,6 @@ export class ChangePassword implements OnInit {
   constructor(
     private authService: Auth,
     private route: ActivatedRoute,
-    private router: Router,
     private toastr: ToastrService
   ) {}
 

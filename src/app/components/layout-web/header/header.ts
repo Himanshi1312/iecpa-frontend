@@ -1,14 +1,12 @@
-import { NavigationEnd, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, RouterLink } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, HostListener, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, OnInit, Inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { Auth } from '../../../services/auth-services/auth';
-import { environment } from '../../../../environments/environment.development';
 import { HomeServices } from '../../../services/home-services/home-services';
 import { Router } from '@angular/router';
 import { filter, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { Dashboard } from '../../../services/dashboard-services/dashboard';
-import { HttpClient } from '@angular/common/http';
 import { logoUrl, storageUrl } from '../../../shared/utils/asset-url';
 
 @Component({
@@ -29,7 +27,7 @@ export class Header implements OnInit {
     private router: Router,
     private homeService: HomeServices,
     private profileService: Dashboard,
-    private http: HttpClient
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -85,26 +83,24 @@ export class Header implements OnInit {
       )
       .subscribe((data: any | null) => {
         this.data = data;
+        this.cdr.detectChanges();
       });
-  }
-
-  getProfileData(id: string | number) {
-    return this.http.get(
-      `${environment.BACKEND_API_BASE_URL}/api/member-profile/${id}`
-    );
   }
 
   reloadProfileData(id?: string | null | number): void {
     console.log("Head Fetching profile data for ID:", id);
     if (!id) return; // Early exit if id is null or undefined
-    this.getProfileData(id).subscribe({
+    this.profileService.getProfileData(id).subscribe({
       next: (res: any) => {
-        console.log("Head Profile data response:", res);
-        this.profileData = res.response;
-        console.log("ID:", id, "Profile Data:", this.profileData, this.profileData?.image);
-        if (this.profileData?.image) {
-          this.profileData.image = storageUrl(this.profileData.image);
-        }
+        queueMicrotask(() => {
+          this.profileData = res?.response
+            ? {
+                ...res.response,
+                image: res.response.image ? storageUrl(res.response.image) : null,
+              }
+            : null;
+          this.cdr.detectChanges();
+        });
       },
       error: (err) => {
         console.error('Error fetching profile data:', err);

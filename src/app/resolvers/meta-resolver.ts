@@ -7,7 +7,7 @@ import { Meta } from '../services/meta-services/meta';
 export class MetaResolver implements Resolve<any> {
   constructor(private metaService: Meta) {}
 
-  resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<any> {
+  resolve(route: ActivatedRouteSnapshot, _state: RouterStateSnapshot): Observable<any> {
     const slug = route?.routeConfig?.path;
     console.log('MetaResolver slug:', slug);
     return this.metaService.getMetaSettings(slug?slug:"home");

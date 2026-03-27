@@ -1,42 +1,47 @@
 <div class="container">
-    <div class="table-responsive">
-        <table class="table table-bordered table-hover text-center align-middle">
-            <thead class="thead-dark">
-                <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Transaction ID</th>
-                    <th scope="col">Amount</th>
-                    <th scope="col">Payment Mode</th>
-                    <th scope="col">Payer Email</th>
-                    <th scope="col">Plan Start</th>
-                    <th scope="col">Plan Expiry</th>
-                    <th scope="col">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let record of paymentHistory$ | async; let i = index">
-                    <th scope="row">{{ i + 1 }}</th>
-                    <td>{{ record.transaction_id }}</td>
-                    <td>${{ record.amount }}</td>
-                    <td>{{ record.payment_mode | titlecase }}</td>
-                    <td>{{ record.payer_email || 'N/A' }}</td>
-                    <td>{{ record.plan_added | date: 'medium' }}</td>
-                    <td>{{ record.plan_expire | date: 'medium' }}</td>
-                    <td>
-                        <span class="badge" [ngClass]="{
+    <ng-container *ngIf="paymentHistory$ | async as paymentHistory">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Transaction ID</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Payment Mode</th>
+                        <th scope="col">Payer Email</th>
+                        <th scope="col">Plan Start</th>
+                        <th scope="col">Plan Expiry</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="!paymentHistory.length">
+                        <td colspan="8" class="py-4 text-muted">No records found.</td>
+                    </tr>
+                    <tr *ngFor="let record of paymentHistory; let i = index">
+                        <th scope="row">{{ i + 1 }}</th>
+                        <td>{{ record.transaction_id }}</td>
+                        <td>${{ record.amount }}</td>
+                        <td>{{ record.payment_mode | titlecase }}</td>
+                        <td>{{ record.payer_email || 'N/A' }}</td>
+                        <td>{{ record.plan_added | date: 'medium' }}</td>
+                        <td>{{ record.plan_expire | date: 'medium' }}</td>
+                        <td>
+                            <span class="badge" [ngClass]="{
                   'bg-success': record.status === '1',
                   'bg-secondary': record.status !== '1'
                 }">
-                            {{ record.status === '1' ? 'Active' : 'Inactive' }}
-                        </span>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+                                {{ record.status === '1' ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-    <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
-        <ul class="pagination justify-content-center">
+        <ng-container *ngIf="searchState$ | async as state">
+            <nav *ngIf="paymentHistory.length" aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
 
             <li class="page-item" [class.disabled]="state.page === 1">
                 <a class="page-link" href="#" (click)="goToPage(state.page - 1); $event.preventDefault()"
@@ -59,6 +64,8 @@
                 </a>
             </li>
 
-        </ul>
-    </nav>
+                </ul>
+            </nav>
+        </ng-container>
+    </ng-container>
 </div>

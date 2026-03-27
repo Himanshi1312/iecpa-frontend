@@ -1,13 +1,13 @@
 import { Component, ChangeDetectorRef } from "@angular/core";
 import { Payment } from "../../services/payment-services/payment";
 import { CommonModule } from "@angular/common";
-import { Router } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 
 @Component({
   selector: "app-thank-you",
   templateUrl: "./thank-you.html",
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
 })
 export class ThankYou {
   paymentId: string | null = null;
@@ -18,7 +18,7 @@ export class ThankYou {
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {
-    const nav = this.router.getCurrentNavigation();
+    const nav = this.router.currentNavigation();
     this.paymentId = nav?.extras?.state?.["paymentId"] || null;
 
     if (this.paymentId) {

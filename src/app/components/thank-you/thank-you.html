@@ -15,7 +15,7 @@
 
           <div class="d-flex justify-content-center gap-2 mb-4">
             <a href="/" class="btn btn-primary btn-lg">Back to Home</a>
-            <a href="/orders" class="btn btn-outline-secondary btn-lg">View Orders</a>
+            <a [routerLink]="['/dashboard/payment-history']" class="btn btn-outline-secondary btn-lg">View Payment History</a>
           </div>
 
           <div class="row g-3">
@@ -40,7 +40,7 @@
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                   <span class="text-muted">Amount</span>
-                  <strong>₹ {{ paymentData?.amount }}</strong>
+                  <strong>$ {{ paymentData?.amount }}</strong>
                 </li>
               </ul>
             </div>
@@ -56,7 +56,7 @@
       </div>
 
       <footer class="text-center mt-4">
-        <p class="small text-muted mb-0">© <span class="fw-bold">Your Company</span> — All rights reserved</p>
+        <p class="small text-muted mb-0">© <span class="fw-bold">Internation ECP Association</span> — All rights reserved</p>
       </footer>
 
     </div>

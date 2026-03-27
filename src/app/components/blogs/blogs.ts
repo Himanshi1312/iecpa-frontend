@@ -4,7 +4,6 @@ import { CommonModule } from "@angular/common";
 import { Observable } from "rxjs";
 import { catchError, map, shareReplay, tap } from "rxjs/operators";
 import { switchMap, BehaviorSubject, of } from "rxjs";
-import { environment } from "../../../environments/environment.development";
 import { RouterLink } from "@angular/router";
 import { storageUrl } from "../../shared/utils/asset-url";
 
@@ -15,8 +14,6 @@ import { storageUrl } from "../../shared/utils/asset-url";
   styleUrl: "./blogs.css",
 })
 export class Blogs {
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-
   searchState$ = new BehaviorSubject<{ page: number }>({ page: 1 });
   blogs$: Observable<any[]>;
   totalPages = 1;

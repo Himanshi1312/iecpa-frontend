@@ -2,7 +2,6 @@ import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HomeServices } from './services/home-services/home-services';
-import { environment } from '../environments/environment';
 import { Router, NavigationEnd } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { filter } from 'rxjs';
@@ -18,7 +17,6 @@ import { logoUrl } from './shared/utils/asset-url';
 
 export class App implements OnInit {
   protected title = 'iecpa-frontend';
-  faviconUrl: string | null = null;
 
   constructor(
     private homeService: HomeServices,
@@ -50,7 +48,6 @@ export class App implements OnInit {
       }
       faviconUrl = logoUrl(faviconUrl);
 
-      console.log('Final Favicon URL:', faviconUrl);
       console.log('Final Favicon URL:', faviconUrl);
       this.updateFavicon(faviconUrl);
     });

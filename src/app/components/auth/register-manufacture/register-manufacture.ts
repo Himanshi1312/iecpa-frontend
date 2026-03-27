@@ -6,11 +6,10 @@ import {
   FormGroup,
   Validators,
   ReactiveFormsModule,
-  FormControl,
 } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { Auth } from "../../../services/auth-services/auth";
-import { Router, RouterLink } from "@angular/router";
+import { Router } from "@angular/router";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { ToastrService } from "ngx-toastr";
 import { ChangeDetectorRef } from "@angular/core";
@@ -220,7 +219,8 @@ maxLengthOfContactFields(event : any){
 
     const formData = new FormData();
 
-    // FIXED: SEND ONLY CLEANED mobile.number (REMOVE SPACES)
+    // Normalize the phone control output into the primitive values expected by
+    // the registration endpoint.
     const mobile = this.contactForm.get("mobile")?.value;
     if (mobile && mobile.number) {
       const cleanNumber = mobile.number.replace(/\s+/g, ""); // REMOVE ALL SPACES
@@ -229,8 +229,7 @@ maxLengthOfContactFields(event : any){
     formData.append("country_code", mobile?.dialCode || "");
 
     Object.entries(this.contactForm.value).forEach(([key, value]) => {
-
-      if (key === "mobile") return; // skip mobile object, already handled
+      if (key === "mobile") return;
 
       if (["country_id", "state_id", "city_id"].includes(key)) {
         if (value && typeof value === "object" && "id" in value) {
@@ -287,5 +286,3 @@ maxLengthOfContactFields(event : any){
     });
   }
 }
-
-function openModal() {}

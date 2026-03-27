@@ -2,7 +2,6 @@ import { Component } from "@angular/core";
 import { MemberServices } from "../../services/member-services/member-services";
 import { CommonModule } from "@angular/common";
 import { Observable } from "rxjs";
-import { Pipe } from "@angular/core";
 import { catchError, debounceTime, distinctUntilChanged, map, shareReplay, tap } from "rxjs/operators";
 import { switchMap, BehaviorSubject, of } from "rxjs";
 import { RouterLink } from "@angular/router";

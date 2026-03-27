@@ -10,7 +10,7 @@ import {
 } from "@angular/forms";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { Auth } from "../../../services/auth-services/auth";
-import { Router, RouterLink } from "@angular/router";
+import { Router } from "@angular/router";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { ChangeDetectorRef } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
@@ -221,6 +221,7 @@ maxLengthOfContactFields(event : any){
     }
 
     const formData = new FormData();
+    // Normalize the phone widget payload before serializing the rest of the form.
     const mobile = this.contactForm.get("mobile")?.value;
     if (mobile && mobile.number) {
       const cleanNumber = mobile.number.replace(/\s+/g, ""); // REMOVE ALL SPACES

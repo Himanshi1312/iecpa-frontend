@@ -1,4 +1,4 @@
-import { RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterLinkActive } from '@angular/router';
 import { Auth } from '../../../services/auth-services/auth';
 import { ChangeDetectorRef, HostListener } from "@angular/core";
 import { Router } from '@angular/router';

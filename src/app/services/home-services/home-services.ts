@@ -8,10 +8,6 @@ import { shareReplay } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class HomeServices {
-  getHeaderData() {
-    throw new Error('Method not implemented.');
-  }
-  private countriesCache: any[] = [];
   private settings$?: Observable<any>;
   constructor(private http: HttpClient) { }
   getHomeData() {

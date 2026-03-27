@@ -3,7 +3,6 @@ import { Observable } from "rxjs";
 import { CommonModule } from "@angular/common";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
-import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 @Component({
   selector: 'app-video-testimonials',

@@ -1,7 +1,6 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
-import { environment } from "../../../environments/environment.development";
 import { catchError, debounceTime, distinctUntilChanged, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
 import { RouterLink } from "@angular/router";
@@ -16,8 +15,6 @@ import { storageUrl } from "../../shared/utils/asset-url";
   styleUrl: "./committee-members.css",
 })
 export class CommitteeMembers {
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
-
   // currentPage$ = new BehaviorSubject<number>(1);
   searchState$ = new BehaviorSubject<{ page: number; search: string }>({
     page: 1,

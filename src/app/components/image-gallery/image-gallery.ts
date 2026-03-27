@@ -4,8 +4,6 @@ import { CommonModule } from "@angular/common";
 import { Observable } from "rxjs";
 import { catchError, map, shareReplay, tap } from "rxjs/operators";
 import { switchMap, BehaviorSubject, of } from "rxjs";
-import { environment } from "../../../environments/environment.development";
-import { DomSanitizer } from "@angular/platform-browser";
 import { storageUrl } from "../../shared/utils/asset-url";
 @Component({
   selector: 'app-image-gallery',
@@ -14,11 +12,10 @@ import { storageUrl } from "../../shared/utils/asset-url";
   styleUrl: './image-gallery.css'
 })
 export class ImageGallery {
-  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
   searchState$ = new BehaviorSubject<{ page: number }>({ page: 1 });
   imageGallery$: Observable<any[]>;
   totalPages = 1;
-  constructor(private memberServices: MemberServices, private sanitizer: DomSanitizer) {
+  constructor(private memberServices: MemberServices) {
     this.imageGallery$ = this.searchState$.pipe(
       switchMap(({ page }) =>
         this.memberServices.getImageGalleryData(page).pipe(
