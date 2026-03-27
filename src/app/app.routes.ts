@@ -50,6 +50,7 @@ export const routes: Routes = [
     component: Layout,
     children: [
       { path: "", component: Home, resolve: { metaData: MetaResolver } },
+      { path: "home", component: Home, resolve: { metaData: MetaResolver } },
       { path: "our-team", component: OurTeam },
       { path: "video-gallery", component: VideoGallery },
       { path: "image-gallery", component: ImageGallery },
