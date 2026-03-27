@@ -42,8 +42,8 @@
                               [selectFirstCountry]="true" [phoneValidation]="true" formControlName="centre_contact"
                               (input)="maxLengthOfContactFields($event)">
                     </ngx-intl-tel-input>
-                    <small class="text-danger" *ngIf="f['centre_contact'].touched && f['centre_contact'].invalid">
-                        Valid contact number is required.
+                    <small class="text-danger" *ngIf="f['centre_contact'].dirty && f['centre_contact'].invalid">
+                        Contact number is incorrect
                     </small>
                 </div>
 

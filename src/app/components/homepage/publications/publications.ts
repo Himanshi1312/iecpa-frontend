@@ -3,7 +3,7 @@ import { Observable } from "rxjs";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
-
+import { environment } from "../../../../environments/environment.development";
 @Component({
   selector: 'app-publications',
   imports: [CommonModule, RouterLink, CarouselModule],
@@ -11,8 +11,18 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
   styleUrl: './publications.css'
 })
 export class Publications {
+  private readonly baseUrl = environment.BACKEND_API_BASE_URL;
+  
   @Input() data!: Observable<any[]>;
+getPdfUrl(path: string): string {
+  if (!path) return '';
 
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return path;
+  }
+
+  return `${this.baseUrl}/storage/${path}`;
+}
   publicationSlider: OwlOptions = {
     loop: true,
     margin: 20,
@@ -39,5 +49,5 @@ export class Publications {
       }
     }
   }
-
+ 
 }

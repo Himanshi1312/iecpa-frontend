@@ -52,10 +52,7 @@ export class CenterDetailComponent implements OnInit {
     this.profileForm = this.fb.group({
       centre: ["", Validators.required],
       centre_email: ["", [Validators.required, Validators.email]],
-      centre_contact: [
-        "",
-        [Validators.required, Validators.pattern(/^[0-9+\- ]*$/)],
-      ],
+      centre_contact:["", { validators: [this.phoneValidator,Validators.required], updateOn: 'change' }],
       centre_address: [""],
       link: [
         "",
@@ -106,6 +103,23 @@ export class CenterDetailComponent implements OnInit {
 
   get f() {
     return this.profileForm.controls;
+  }
+  //add phone validator
+  phoneValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+  
+    if (!value) return null;  
+    if (typeof value === 'object') {
+      if (!value.e164Number || !value.number) {
+        return { invalidPhone: true };
+      }
+      if(value.valid === false){
+        return { invalidPhone: true };
+      }
+  
+    }
+  
+    return null;
   }
 
   imageValidator(control: AbstractControl): ValidationErrors | null {

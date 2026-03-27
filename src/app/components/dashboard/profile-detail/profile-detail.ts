@@ -67,8 +67,8 @@ export class ProfileDetail implements OnInit {
         "",
         [Validators.required, Validators.email, Validators.maxLength(400)],
       ],
-      mobile: ["", [Validators.required, Validators.pattern(/^[0-9+\- ]*$/), Validators.maxLength(15)]],
-      whatsapp_no: ["", [Validators.pattern(/^[0-9+\- ]*$/), Validators.maxLength(15)]],
+      mobile: ["", { validators: [this.phoneValidator,Validators.required], updateOn: 'change' }],
+      whatsapp_no: ["", { validators: [this.phoneValidator,Validators.required], updateOn: 'change' }],
       gender: ["", Validators.required],
       country_id: ["", Validators.required],
       state_id: ["", Validators.required],
@@ -247,6 +247,26 @@ export class ProfileDetail implements OnInit {
   get f() {
     return this.profileForm.controls;
   }
+
+  // add phone validator
+  phoneValidator(control: AbstractControl): ValidationErrors | null {
+  const value = control.value;
+
+  if (!value) return null;
+
+  if (typeof value === 'object') {
+    if (!value.e164Number || !value.number) {
+      return { invalidPhone: true };
+    }
+    if(value.valid === false){
+      return { invalidPhone: true };
+    }
+
+  }
+
+  return null;
+}
+
 
   imageValidator(control: AbstractControl): ValidationErrors | null {
     const file = control.value;

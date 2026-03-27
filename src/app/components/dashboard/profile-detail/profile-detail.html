@@ -99,8 +99,8 @@
                               [selectFirstCountry]="true" [phoneValidation]="true" formControlName="mobile"
                               (input)="maxLengthOfContactFields($event)">
                     </ngx-intl-tel-input>
-                    <small class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].invalid">
-                      Valid mobile number required.
+                    <small class="text-danger" *ngIf="f['mobile'].dirty && f['mobile'].invalid">
+                       Mobile number is incorrect
                     </small>
                   </div>
 
@@ -115,8 +115,8 @@
                               [selectFirstCountry]="true" [phoneValidation]="true" formControlName="whatsapp_no"
                               (input)="maxLengthOfContactFields($event)">
                     </ngx-intl-tel-input>
-                    <small class="text-danger" *ngIf="f['whatsapp_no'].touched && f['whatsapp_no'].invalid">
-                      Valid whatsapp number required.
+                    <small class="text-danger" *ngIf="f['whatsapp_no'].dirty && f['whatsapp_no'].invalid">
+                       Whatsapp number is incorrect
                     </small>
         
                   </div>
