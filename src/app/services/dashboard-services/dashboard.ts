@@ -1,7 +1,6 @@
 import { environment } from "../../../environments/environment.development";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { tap, delay, map } from "rxjs/operators";
 import { HttpClient } from "@angular/common/http";
 
 @Injectable({
@@ -21,19 +20,10 @@ export class Dashboard {
     formData: any,
     id: string | number | null
   ): Observable<any> {
-    return this.http
-      .post<any>(
-        `${environment.BACKEND_API_BASE_URL}/api/member-profile-update/${id}`,
-        formData
-      )
-      .pipe(
-        map((response) => {
-          console.log("Response from register API: ", response);
-          return response.success;
-        }),
-        tap((val) => console.log("Is User Authentication successful: " + val)),
-        delay(1000)
-      );
+    return this.http.post<any>(
+      `${environment.BACKEND_API_BASE_URL}/api/member-profile-update/${id}`,
+      formData
+    );
   }
 
   getCenterData(id: string | number | null) {
@@ -45,19 +35,10 @@ export class Dashboard {
     );
   }
   updateCenterData(formData: any, id: string | number | null): Observable<any> {
-    return this.http
-      .post<any>(
-        `${environment.BACKEND_API_BASE_URL}/api/member-centre/update/${id}`,
-        formData
-      )
-      .pipe(
-        map((response) => {
-          console.log("Response from register API: ", response);
-          return response;
-        }),
-        tap((val) => console.log("Is User Authentication successful: " + val)),
-        delay(1000)
-      );
+    return this.http.post<any>(
+      `${environment.BACKEND_API_BASE_URL}/api/member-centre/update/${id}`,
+      formData
+    );
   }
   getPaymentData() {
     return this.http.get(

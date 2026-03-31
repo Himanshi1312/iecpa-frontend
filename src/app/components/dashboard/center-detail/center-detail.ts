@@ -1,24 +1,31 @@
-import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
+﻿import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
   Validators,
   AbstractControl,
   ValidationErrors,
+  ReactiveFormsModule,
+  FormsModule,
 } from "@angular/forms";
-import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
-import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { NgSelectModule } from "@ng-select/ng-select";
-import { environment } from "../../../../environments/environment.development";
 import { ToastrService } from "ngx-toastr";
+import { NgxIntlTelInputModule, SearchCountryField, CountryISO } from "ngx-intl-tel-input";
+import { Dashboard } from "../../../services/dashboard-services/dashboard";
+import { environment } from "../../../../environments/environment.development";
 import { storageUrl } from "../../../shared/utils/asset-url";
-import { NgxIntlTelInputModule } from "ngx-intl-tel-input";
-import { SearchCountryField, CountryISO, PhoneNumberFormat } from "ngx-intl-tel-input";
-
+import {
+  applyPhoneValidationState,
+  extractPhoneParts,
+  getCountryISOFromCountryCode,
+  normalizeCountryCodeValue,
+  syncPhoneCountryCode,
+} from "../../../shared/utils/phone-utils";
 
 @Component({
   selector: "app-center-detail",
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule, NgxIntlTelInputModule],
   templateUrl: "./center-detail.html",
   styleUrls: ["./center-detail.css"],
@@ -29,7 +36,7 @@ export class CenterDetailComponent implements OnInit {
   profileData: any = null;
   SearchCountryField = SearchCountryField;
   CountryISO = CountryISO;
-  PhoneNumberFormat = PhoneNumberFormat;
+  centreSelectedCountryISO: CountryISO = CountryISO.India;
   imagePreviewUrl: string | ArrayBuffer | null = null;
   loading = true;
   userId: string | number | null = localStorage.getItem("userId");
@@ -40,19 +47,21 @@ export class CenterDetailComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private toastr: ToastrService
   ) {}
-   
-  // max length of contact fields 
-  maxLengthOfContactFields(event : any){
-        const input = event.target.value;
-        if(input.length > 15){
-          event.target.value = input.slice(0, 15);
-        }
+
+  private resolveCountryISO(value: any): CountryISO {
+    const iso = getCountryISOFromCountryCode(value);
+    return Object.values(CountryISO).includes(iso as CountryISO)
+      ? (iso as CountryISO)
+      : CountryISO.India;
   }
+
   ngOnInit(): void {
     this.profileForm = this.fb.group({
       centre: ["", Validators.required],
       centre_email: ["", [Validators.required, Validators.email]],
-      centre_contact:["", { validators: [this.phoneValidator,Validators.required], updateOn: 'change' }],
+      centre_contact: [""],
+      centre_country_code: [null],
+      centre_country_code_meta: [null],
       centre_address: [""],
       link: [
         "",
@@ -64,6 +73,20 @@ export class CenterDetailComponent implements OnInit {
       centre_image: [null, [Validators.required, this.imageValidator]],
     });
 
+    this.profileForm.get("centre_contact")?.valueChanges.subscribe(() => {
+      syncPhoneCountryCode(
+        this.profileForm,
+        "centre_contact",
+        "centre_country_code",
+        "centre_country_code_meta"
+      );
+      this.centreSelectedCountryISO = this.resolveCountryISO(
+        this.profileForm.get("centre_country_code_meta")?.value
+      );
+      applyPhoneValidationState(this.profileForm.get("centre_contact"), { required: true });
+    });
+
+    applyPhoneValidationState(this.profileForm.get("centre_contact"), { required: true });
     this.reloadProfileData(this.userId);
   }
 
@@ -78,13 +101,20 @@ export class CenterDetailComponent implements OnInit {
           {
             centre: this.profileData.name,
             centre_email: this.profileData.email,
-            centre_contact: this.profileData.contact,
+            centre_contact: this.profileData.contact ?? "",
+            centre_country_code: this.profileData.country_code ?? "",
+            centre_country_code_meta: this.profileData.country_code_meta ?? null,
             centre_address: this.profileData.address,
             centre_image: this.profileData.image,
             link: this.profileData.link,
           },
           { emitEvent: false }
         );
+
+        this.centreSelectedCountryISO = this.resolveCountryISO(
+          this.profileForm.get("centre_country_code_meta")?.value
+        );
+        applyPhoneValidationState(this.profileForm.get("centre_contact"), { required: true });
 
         this.imagePreviewUrl = this.profileData.image
           ? storageUrl(this.profileData.image)
@@ -103,23 +133,6 @@ export class CenterDetailComponent implements OnInit {
 
   get f() {
     return this.profileForm.controls;
-  }
-  //add phone validator
-  phoneValidator(control: AbstractControl): ValidationErrors | null {
-    const value = control.value;
-  
-    if (!value) return null;  
-    if (typeof value === 'object') {
-      if (!value.e164Number || !value.number) {
-        return { invalidPhone: true };
-      }
-      if(value.valid === false){
-        return { invalidPhone: true };
-      }
-  
-    }
-  
-    return null;
   }
 
   imageValidator(control: AbstractControl): ValidationErrors | null {
@@ -156,6 +169,7 @@ export class CenterDetailComponent implements OnInit {
 
     this.profileForm.patchValue({ [controlName]: file });
     this.profileForm.get(controlName)?.markAsTouched();
+    this.profileForm.get(controlName)?.updateValueAndValidity();
 
     this.imagePreviewUrl = null;
     const reader = new FileReader();
@@ -167,6 +181,17 @@ export class CenterDetailComponent implements OnInit {
   }
 
   onSubmit(): void {
+    syncPhoneCountryCode(
+      this.profileForm,
+      "centre_contact",
+      "centre_country_code",
+      "centre_country_code_meta"
+    );
+    this.centreSelectedCountryISO = this.resolveCountryISO(
+      this.profileForm.get("centre_country_code_meta")?.value
+    );
+    applyPhoneValidationState(this.profileForm.get("centre_contact"), { required: true });
+
     if (this.profileForm.invalid) {
       this.profileForm.markAllAsTouched();
       return;
@@ -180,7 +205,34 @@ export class CenterDetailComponent implements OnInit {
         if (value instanceof File) {
           formData.append(key, value);
         }
-      } else {
+        return;
+      }
+
+      if (key === "centre_contact") {
+        const { digits, dialCode } = extractPhoneParts(value);
+        formData.append(key, digits);
+        formData.append(
+          "centre_country_code",
+          String(this.profileForm.get("centre_country_code")?.value || dialCode || "")
+        );
+        formData.append(
+          "centre_country_code_meta",
+          JSON.stringify(
+            normalizeCountryCodeValue(this.profileForm.get("centre_country_code_meta")?.value) || {
+              dialCode,
+            }
+          )
+        );
+        return;
+      }
+
+      if (key === "centre_country_code" || key === "centre_country_code_meta") {
+        return;
+      }
+
+      if (value instanceof File) {
+        formData.append(key, value);
+      } else if (value !== null && value !== undefined) {
         formData.append(key, String(value));
       }
     });

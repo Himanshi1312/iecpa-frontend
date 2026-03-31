@@ -52,6 +52,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 1. The default child route shows profile details.
 1. Additional child routes expose center detail, password change, payment, and payment history.
 1. Logout returns the user to the public flow.
+1. Profile and center detail screens keep phone number, dial code, and country meta separate so the selected flag can be restored from backend data.
 
 ## Screen Flow Summary
 
@@ -59,6 +60,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 - Registration starts from the public site and ends in payment.
 - Payment activates membership when successful.
 - Dashboard is the authenticated member area.
+- Profile and center phone inputs should be updated with backend `*_country_code_meta` payloads when the flag must reflect the saved country.
 
 ## Document-to-Code Mapping
 

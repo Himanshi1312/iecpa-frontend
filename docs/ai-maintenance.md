@@ -56,6 +56,13 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Reuse dashboard services for member/payment data.
 - Preserve auth and payment checks before showing sensitive content.
 
+### Phone inputs
+
+- When a screen uses `ngx-intl-tel-input`, keep the raw number, dial code, and meta object separate in the form model.
+- Use the backend `*_country_code_meta` object to restore the selected country flag.
+- Submit digits only for the phone value and serialize the meta object separately when the API expects it.
+- Prefer a shared helper in `src/app/shared/utils/phone-utils.ts` for syncing, validation, and country resolution.
+
 ## Behavioral Rules
 
 - Keep public pages readable without login.

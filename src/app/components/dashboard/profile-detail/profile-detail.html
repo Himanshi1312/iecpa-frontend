@@ -92,15 +92,18 @@
                     <label class="form-label small text-secondary">Mobile Number <span
                         class="text-danger">*</span></label>
                         <!-- add country code with phone number field-->
-                         <ngx-intl-tel-input [cssClass]="'form-control custom'"
+                    <ngx-intl-tel-input [cssClass]="'form-control custom'"
                               [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
                               [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
                               [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
-                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="mobile"
-                              (input)="maxLengthOfContactFields($event)">
+                              [enableAutoCountrySelect]="true" [selectFirstCountry]="false" [phoneValidation]="false"
+                              [selectedCountryISO]="mobileSelectedCountryISO" formControlName="mobile">
                     </ngx-intl-tel-input>
-                    <small class="text-danger" *ngIf="f['mobile'].dirty && f['mobile'].invalid">
-                       Mobile number is incorrect
+                    <small class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].hasError('required')">
+                       Mobile number is required.
+                    </small>
+                    <small class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].hasError('phoneLength')">
+                       Mobile number must contain 7 to 15 digits.
                     </small>
                   </div>
 
@@ -112,11 +115,11 @@
                               [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
                               [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
                               [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
-                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="whatsapp_no"
-                              (input)="maxLengthOfContactFields($event)">
+                              [enableAutoCountrySelect]="true" [selectFirstCountry]="false" [phoneValidation]="false"
+                              [selectedCountryISO]="whatsappSelectedCountryISO" formControlName="whatsapp_no">
                     </ngx-intl-tel-input>
-                    <small class="text-danger" *ngIf="f['whatsapp_no'].dirty && f['whatsapp_no'].invalid">
-                       Whatsapp number is incorrect
+                    <small class="text-danger" *ngIf="f['whatsapp_no'].touched && f['whatsapp_no'].hasError('phoneLength')">
+                       WhatsApp number must contain 7 to 15 digits.
                     </small>
         
                   </div>
@@ -239,3 +242,4 @@
 
   </div>
 </main>
+

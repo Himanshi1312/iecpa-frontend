@@ -8,7 +8,7 @@ import {
 } from "@angular/forms";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
-import { from, Observable, of } from "rxjs";
+import { Observable, of } from "rxjs";
 import { catchError, map } from "rxjs/operators";
 import { environment } from "../../../../environments/environment.development";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
@@ -17,19 +17,24 @@ import { HomeServices } from "../../../services/home-services/home-services";
 import { ToastrService } from "ngx-toastr";
 import { storageUrl } from "../../../shared/utils/asset-url";
 import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
-import { SearchCountryField, CountryISO, PhoneNumberFormat } from 'ngx-intl-tel-input';
-
-
+import { SearchCountryField, CountryISO } from 'ngx-intl-tel-input';
+import {
+  applyPhoneValidationState,
+  extractPhoneParts,
+  getCountryISOFromCountryCode,
+  normalizeCountryCodeValue,
+  syncPhoneCountryCode,
+} from "../../../shared/utils/phone-utils";
 
 @Component({
   selector: "app-profile-detail",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule , NgxIntlTelInputModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, NgSelectModule, NgxIntlTelInputModule],
   templateUrl: "./profile-detail.html",
   styleUrls: ["./profile-detail.css"],
 })
-export class ProfileDetail implements OnInit {
 
+export class ProfileDetail implements OnInit {
   baseUrl = environment.BACKEND_API_BASE_URL;
   profileForm!: FormGroup;
   countries: any[] = [];
@@ -37,7 +42,8 @@ export class ProfileDetail implements OnInit {
   cities: any[] = [];
   SearchCountryField = SearchCountryField;
   CountryISO = CountryISO;
-  PhoneNumberFormat = PhoneNumberFormat;
+  mobileSelectedCountryISO: CountryISO = CountryISO.India;
+  whatsappSelectedCountryISO: CountryISO = CountryISO.India;
   profileData: any = null;
   imagePreviewUrl: string | ArrayBuffer | null = null;
   businessCardPreviewUrl: string | ArrayBuffer | null = null;
@@ -49,13 +55,13 @@ export class ProfileDetail implements OnInit {
     private homeService: HomeServices,
     private toastr: ToastrService
   ) { }
-    // max length of contact fields 
-    maxLengthOfContactFields(event: any){
-      const input = event.target.value;
-      if (input.length > 15) {
-        event.target.value = input.slice(0, 15);
-      }
-    }
+
+  private resolveCountryISO(value: any): CountryISO {
+    const iso = getCountryISOFromCountryCode(value);
+    return Object.values(CountryISO).includes(iso as CountryISO)
+      ? (iso as CountryISO)
+      : CountryISO.India;
+  }
 
   ngOnInit(): void {
     this.profileForm = this.fb.group({
@@ -67,8 +73,12 @@ export class ProfileDetail implements OnInit {
         "",
         [Validators.required, Validators.email, Validators.maxLength(400)],
       ],
-      mobile: ["", { validators: [this.phoneValidator,Validators.required], updateOn: 'change' }],
-      whatsapp_no: ["", { validators: [this.phoneValidator,Validators.required], updateOn: 'change' }],
+      mobile: [""],
+      country_code: [null],
+      country_code_meta: [null],
+      whatsapp_no: [""],
+      whatsapp_country_code: [null],
+      whatsapp_country_code_meta: [null],
       gender: ["", Validators.required],
       country_id: ["", Validators.required],
       state_id: ["", Validators.required],
@@ -76,6 +86,25 @@ export class ProfileDetail implements OnInit {
       address: [""],
       image: [null, [this.imageValidator]],
     });
+
+    this.profileForm.get("mobile")?.valueChanges.subscribe(() => {
+      syncPhoneCountryCode(this.profileForm, "mobile", "country_code", "country_code_meta");
+      this.mobileSelectedCountryISO = this.resolveCountryISO(
+        this.profileForm.get("country_code_meta")?.value
+      );
+      applyPhoneValidationState(this.profileForm.get("mobile"), { required: true });
+    });
+
+    this.profileForm.get("whatsapp_no")?.valueChanges.subscribe(() => {
+      syncPhoneCountryCode(this.profileForm, "whatsapp_no", "whatsapp_country_code", "whatsapp_country_code_meta");
+      this.whatsappSelectedCountryISO = this.resolveCountryISO(
+        this.profileForm.get("whatsapp_country_code_meta")?.value
+      );
+      applyPhoneValidationState(this.profileForm.get("whatsapp_no"), { required: false });
+    });
+
+    applyPhoneValidationState(this.profileForm.get("mobile"), { required: true });
+    applyPhoneValidationState(this.profileForm.get("whatsapp_no"), { required: false });
 
     this.loadCountries().subscribe(() => {
       const id = localStorage.getItem("userId");
@@ -126,13 +155,26 @@ export class ProfileDetail implements OnInit {
             doctorProfile: this.profileData.brief_profile,
             contact_person_name: this.profileData.contact_person_name,
             email: this.profileData.email,
-            mobile: this.profileData.mobile,
+            mobile: this.profileData.mobile || "",
+            country_code: this.profileData.country_code || "",
+            country_code_meta: this.profileData.country_code_meta || null,
             whatsapp_no: this.profileData.whatsapp_no,
+            whatsapp_country_code: this.profileData.whatsapp_country_code || "",
+            whatsapp_country_code_meta: this.profileData.whatsapp_country_code_meta || null,
             gender: this.profileData.gender,
             address: this.profileData.address,
           },
           { emitEvent: false }
         );
+
+        this.mobileSelectedCountryISO = this.resolveCountryISO(
+          this.profileData.country_code_meta
+        );
+        this.whatsappSelectedCountryISO = this.resolveCountryISO(
+          this.profileData.whatsapp_country_code_meta
+        );
+        applyPhoneValidationState(this.profileForm.get("mobile"), { required: true });
+        applyPhoneValidationState(this.profileForm.get("whatsapp_no"), { required: false });
 
         this.businessCardPreviewUrl = this.profileData
           .business_card_advertisement
@@ -248,26 +290,6 @@ export class ProfileDetail implements OnInit {
     return this.profileForm.controls;
   }
 
-  // add phone validator
-  phoneValidator(control: AbstractControl): ValidationErrors | null {
-  const value = control.value;
-
-  if (!value) return null;
-
-  if (typeof value === 'object') {
-    if (!value.e164Number || !value.number) {
-      return { invalidPhone: true };
-    }
-    if(value.valid === false){
-      return { invalidPhone: true };
-    }
-
-  }
-
-  return null;
-}
-
-
   imageValidator(control: AbstractControl): ValidationErrors | null {
     const file = control.value;
     if (!file) return null;
@@ -302,6 +324,7 @@ export class ProfileDetail implements OnInit {
 
     this.profileForm.patchValue({ [controlName]: file });
     this.profileForm.get(controlName)?.markAsTouched();
+    this.profileForm.get(controlName)?.updateValueAndValidity();
 
     this.imagePreviewUrl = null;
     this.businessCardPreviewUrl = null;
@@ -316,6 +339,17 @@ export class ProfileDetail implements OnInit {
   }
 
   onSubmit(): void {
+    syncPhoneCountryCode(this.profileForm, "mobile", "country_code", "country_code_meta");
+    syncPhoneCountryCode(this.profileForm, "whatsapp_no", "whatsapp_country_code", "whatsapp_country_code_meta");
+    this.mobileSelectedCountryISO = this.resolveCountryISO(
+      this.profileForm.get("country_code_meta")?.value
+    );
+    this.whatsappSelectedCountryISO = this.resolveCountryISO(
+      this.profileForm.get("whatsapp_country_code_meta")?.value
+    );
+    applyPhoneValidationState(this.profileForm.get("mobile"), { required: true });
+    applyPhoneValidationState(this.profileForm.get("whatsapp_no"), { required: false });
+
     if (this.profileForm.invalid) {
       this.profileForm.markAllAsTouched();
       return;
@@ -325,6 +359,38 @@ export class ProfileDetail implements OnInit {
     formData.append("user_type", this.profileData.user_type);
 
     Object.entries(this.profileForm.value).forEach(([key, value]) => {
+      if (key === "doctorProfile") {
+        formData.append("brief_profile", String(value ?? ""));
+        return;
+      }
+
+      if (key === "mobile" || key === "whatsapp_no") {
+        const { digits, dialCode } = extractPhoneParts(value);
+        formData.append(key, digits);
+        if (key === "mobile") {
+          formData.append("country_code", String(this.profileForm.get("country_code")?.value || dialCode || ""));
+          formData.append(
+            "country_code_meta",
+            JSON.stringify(
+              normalizeCountryCodeValue(this.profileForm.get("country_code_meta")?.value) || {
+                dialCode,
+              }
+            )
+          );
+        } else {
+          formData.append("whatsapp_country_code", String(this.profileForm.get("whatsapp_country_code")?.value || dialCode || ""));
+          formData.append(
+            "whatsapp_country_code_meta",
+            JSON.stringify(
+              normalizeCountryCodeValue(this.profileForm.get("whatsapp_country_code_meta")?.value) || {
+                dialCode,
+              }
+            )
+          );
+        }
+        return;
+      }
+
       if (value instanceof File) {
         formData.append(key, value);
       } else if (["country_id", "state_id", "city_id"].includes(key)) {
@@ -334,6 +400,14 @@ export class ProfileDetail implements OnInit {
           formData.append(key, "");
         }
       } else if (value !== null && value !== undefined) {
+        if (
+          key === "country_code" ||
+          key === "country_code_meta" ||
+          key === "whatsapp_country_code" ||
+          key === "whatsapp_country_code_meta"
+        ) {
+          return;
+        }
         formData.append(key, String(value));
       }
     });

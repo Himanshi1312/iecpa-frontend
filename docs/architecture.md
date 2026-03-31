@@ -98,6 +98,7 @@
 - `GlobalLoaderService`
 - `src/app/shared/utils/asset-url.ts`
 - `src/app/shared/utils/protected-detail-page.ts`
+- `src/app/shared/utils/phone-utils.ts` for sync, validation, and country-code/meta handling on phone inputs
 
 ## Scope Alignment
 

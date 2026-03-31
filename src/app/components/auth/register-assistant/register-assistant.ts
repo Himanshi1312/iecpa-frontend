@@ -21,8 +21,15 @@ import { FormsModule } from "@angular/forms";
 import {
   SearchCountryField,
   CountryISO,
-  PhoneNumberFormat
 } from 'ngx-intl-tel-input';
+import {
+  applyPhoneValidationState,
+  extractPhoneParts,
+  getMissingPhoneCountryCodeMessage,
+  normalizeCountryCodeValue,
+  syncPhoneCountryCode,
+} from "../../../shared/utils/phone-utils";
+import { getValidationIssues } from "../../../shared/utils/validation-utils";
 
 @Component({
   selector: "app-register-assistant",
@@ -39,7 +46,6 @@ export class RegisterAssistant {
   cities: any[] = [];
   SearchCountryField = SearchCountryField;
   CountryISO = CountryISO;
-  PhoneNumberFormat = PhoneNumberFormat;
 
   constructor(
     private fb: FormBuilder,
@@ -51,12 +57,6 @@ export class RegisterAssistant {
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 //  max length of contact fields 
-maxLengthOfContactFields(event : any){
-  const input = event.target.value;
-  if(input.length > 15){
-    event.target.value = input.slice(0, 15);
-  }
-}
   formatFieldName(field: string): string {
     return field
       .split('_')
@@ -72,35 +72,47 @@ maxLengthOfContactFields(event : any){
       email: ["", [Validators.required, Validators.email]],
       password: ["", Validators.required],
       mobile: [null],
-      country_code: ["", Validators.required],
-      whatsapp_no: ["", Validators.pattern(/^[0-9+\- ]*$/)],
+      country_code: [null],
+      country_code_meta: [null],
+      whatsapp_no: ["", []],
+      whatsapp_country_code: [null],
+      whatsapp_country_code_meta: [null],
       country_id: ["", Validators.required],
       state_id: ["", Validators.required],
       city_id: ["", Validators.required],
-      gender: ["", Validators.required],
+      gender: ["Male", Validators.required],
       address: [""],
-      image: [null, [this.imageValidator]],
+      image: [null, [Validators.required, this.imageValidator]],
       centre: ["", Validators.required],
       link: ["", Validators.required],
       centre_email: ["", [Validators.required, Validators.email]],
-      centre_contact: ["", Validators.required],
+      centre_contact: [""],
+      centre_country_code: [null],
+      centre_country_code_meta: [null],
       centre_address: [""],
-      centre_image: [null],
+      centre_image: [null, [Validators.required, this.imageValidator]],
       doctorProfile: [""],
       otherInfo: [""],
     });
 
-    this.contactForm.get("mobile")?.valueChanges.subscribe(value => {
-      if (value) {
-        this.contactForm.patchValue({
-          country_code: value.dialCode || "",
-          mobile_number: value.number || ""
-        }, { emitEvent: false });
-
-        console.log("Extracted Code:", value.dialCode);
-        console.log("Extracted Number:", value.number);
-      }
+    this.contactForm.get("mobile")?.valueChanges.subscribe(() => {
+      syncPhoneCountryCode(this.contactForm, "mobile", "country_code", "country_code_meta");
+      applyPhoneValidationState(this.contactForm.get("mobile"), { required: true });
     });
+
+    this.contactForm.get("whatsapp_no")?.valueChanges.subscribe(() => {
+      syncPhoneCountryCode(this.contactForm, "whatsapp_no", "whatsapp_country_code", "whatsapp_country_code_meta");
+      applyPhoneValidationState(this.contactForm.get("whatsapp_no"), { required: false });
+    });
+
+    this.contactForm.get("centre_contact")?.valueChanges.subscribe(() => {
+      syncPhoneCountryCode(this.contactForm, "centre_contact", "centre_country_code", "centre_country_code_meta");
+      applyPhoneValidationState(this.contactForm.get("centre_contact"), { required: true });
+    });
+
+    applyPhoneValidationState(this.contactForm.get("mobile"), { required: true });
+    applyPhoneValidationState(this.contactForm.get("whatsapp_no"), { required: false });
+    applyPhoneValidationState(this.contactForm.get("centre_contact"), { required: true });
 
     this.loadCountries();
 
@@ -201,30 +213,75 @@ maxLengthOfContactFields(event : any){
     if (groupName) {
       const group = this.contactForm.get(groupName) as FormGroup;
       group.patchValue({ [controlName]: file });
+      group.get(controlName)?.markAsTouched();
+      group.get(controlName)?.updateValueAndValidity();
     } else {
       this.contactForm.patchValue({ [controlName]: file });
+      const control = this.contactForm.get(controlName);
+      control?.markAsTouched();
+      control?.updateValueAndValidity();
     }
   }
 
   submitForm() {
+    syncPhoneCountryCode(this.contactForm, "mobile", "country_code", "country_code_meta");
+    syncPhoneCountryCode(this.contactForm, "whatsapp_no", "whatsapp_country_code", "whatsapp_country_code_meta");
+    syncPhoneCountryCode(this.contactForm, "centre_contact", "centre_country_code", "centre_country_code_meta");
+    applyPhoneValidationState(this.contactForm.get("mobile"), { required: true });
+    applyPhoneValidationState(this.contactForm.get("whatsapp_no"), { required: false });
+    applyPhoneValidationState(this.contactForm.get("centre_contact"), { required: true });
+
+    const countryCodeError = getMissingPhoneCountryCodeMessage(this.contactForm, [
+      { phoneControlName: "mobile", codeControlName: "country_code", label: "Mobile number" },
+      { phoneControlName: "whatsapp_no", codeControlName: "whatsapp_country_code", label: "WhatsApp number" },
+      { phoneControlName: "centre_contact", codeControlName: "centre_country_code", label: "Centre contact number" },
+    ]);
+
+    if (countryCodeError) {
+      this.toastr.error(countryCodeError, "Error");
+      return;
+    }
+
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
+      const invalidIssues = getValidationIssues(this.contactForm);
+      if (invalidIssues.length > 0) {
+        const message = invalidIssues
+          .map(({ field, errorKey, reason }) => `${field}: ${errorKey} (${reason})`)
+          .join(" | ");
+        this.toastr.error(message, "Error");
+      } else {
+        this.toastr.error("Please correct the highlighted fields.", "Error");
+      }
       return;
     }
 
     const formData = new FormData();
+    const appendPhoneField = (controlName: string, valueKey: string, codeKey: string, metaKey: string) => {
+      const { digits, dialCode } = extractPhoneParts(this.contactForm.get(controlName)?.value);
+      formData.append(valueKey, digits);
+      formData.append(codeKey, String(this.contactForm.get(codeKey)?.value || dialCode || ""));
+      formData.append(
+        metaKey,
+        JSON.stringify(
+          normalizeCountryCodeValue(this.contactForm.get(metaKey)?.value) || {
+            dialCode,
+          }
+        )
+      );
+    };
 
-    // The phone input emits a rich object; the API expects a flat mobile number
-    // plus dial code, so normalize that before appending the rest of the form.
-    const mobile = this.contactForm.get("mobile")?.value;
-    if (mobile && mobile.number) {
-      const cleanNumber = mobile.number.replace(/\s+/g, ""); // REMOVE ALL SPACES
-      formData.append("mobile", cleanNumber);
-    }
-    formData.append("country_code", mobile?.dialCode || "");
+    appendPhoneField("mobile", "mobile", "country_code", "country_code_meta");
+    appendPhoneField("whatsapp_no", "whatsapp_no", "whatsapp_country_code", "whatsapp_country_code_meta");
+    appendPhoneField("centre_contact", "centre_contact", "centre_country_code", "centre_country_code_meta");
 
     Object.entries(this.contactForm.value).forEach(([key, value]) => {
-      if (key === "mobile") return;
+      if (
+        ["mobile", "country_code", "whatsapp_no", "whatsapp_country_code", "centre_contact", "centre_country_code"].includes(key)
+        || ["country_code_meta", "whatsapp_country_code_meta", "centre_country_code_meta"].includes(key)
+      ) {
+        return;
+      }
 
       if (["country_id", "state_id", "city_id"].includes(key)) {
         if (value && typeof value === "object" && "id" in value) {
@@ -248,15 +305,8 @@ maxLengthOfContactFields(event : any){
 
     formData.append("user_type", "assistant");
 
-    console.log("------ FormData Start ------");
-    formData.forEach((val, key) => {
-      console.log(key, val, "{{{{{{{{{{}}}}}}}}}}}}");
-    });
-
     this.authService.register(formData).subscribe({
       next: (response: any) => {
-        console.log("Register API response:", response);
-
         if (response?.status === "success") {
           this.toastr.success("Registration successful!", "Success");
           this.router.navigate(['/dashboard']);

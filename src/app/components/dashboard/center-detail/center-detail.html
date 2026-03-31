@@ -1,4 +1,4 @@
-<div *ngIf="loading" class="loading-indicator py-4 fw-bold text-center">
+﻿<div *ngIf="loading" class="loading-indicator py-4 fw-bold text-center">
     Loading profile data...
 </div>
 
@@ -32,18 +32,26 @@
                 </div>
 
                 <!-- Centre Contact -->
-                <div class="col-md-4">
-                    <label class="form-label fw-semibold">ECP Centre Contact Number <span
-                            class="text-danger">*</span></label>
-                   <ngx-intl-tel-input [cssClass]="'form-control custom'"
-                              [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
-                              [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
-                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
-                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="centre_contact"
-                              (input)="maxLengthOfContactFields($event)">
+                <div class="col-md-4 text-start">
+                    <label class="form-label fw-semibold">ECP Centre Contact Number <span class="text-danger">*</span></label>
+                    <ngx-intl-tel-input
+                        [cssClass]="'form-control custom'"
+                        [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                        [separateDialCode]="true"
+                        [enablePlaceholder]="true"
+                        [searchCountryFlag]="true"
+                        [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                        [enableAutoCountrySelect]="true"
+                        [selectFirstCountry]="false"
+                        [phoneValidation]="false"
+                        [selectedCountryISO]="centreSelectedCountryISO"
+                        formControlName="centre_contact">
                     </ngx-intl-tel-input>
-                    <small class="text-danger" *ngIf="f['centre_contact'].dirty && f['centre_contact'].invalid">
-                        Contact number is incorrect
+                    <small class="text-danger" *ngIf="f['centre_contact'].touched && f['centre_contact'].hasError('required')">
+                        Contact number is required.
+                    </small>
+                    <small class="text-danger" *ngIf="f['centre_contact'].touched && f['centre_contact'].hasError('phoneLength')">
+                        Contact number must contain 7 to 15 digits.
                     </small>
                 </div>
 

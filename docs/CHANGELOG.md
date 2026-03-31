@@ -27,3 +27,11 @@ Use a simple entry format:
 - Impact: Establishes docs structure for architecture, flows, routes, and safe change patterns
 - Docs updated: Yes
 
+### 2026-03-31
+
+- Summary: Reworked dashboard phone inputs to use `ngx-intl-tel-input` with dial-code and meta-object mapping
+- Type: Feature / Frontend mapping
+- Files: `src/app/components/dashboard/profile-detail/profile-detail.ts`, `src/app/components/dashboard/profile-detail/profile-detail.html`, `src/app/components/dashboard/center-detail/center-detail.ts`, `src/app/components/dashboard/center-detail/center-detail.html`, `src/app/shared/utils/phone-utils.ts`
+- Why: Keep phone fields aligned with backend responses that provide `country_code` plus `country_code_meta`
+- Impact: Profile and center screens now preserve the selected country flag, submit raw digits separately, and serialize meta objects for backend compatibility
+- Docs updated: Yes
