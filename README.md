@@ -1,93 +1,118 @@
-# iecpa-frontend
+# IECPA Frontend
 
+Angular frontend for the IECPA public site and member dashboard.
 
+## Entry Point
 
-## Getting started
+Use this README as the first stop for setup and orientation.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- If you are a human, read this file first, then open `docs/README.md`
+- If you are an AI tool, read this file first, then follow the docs entry flow
+- If you are changing code, use the docs folder as the working guide for architecture, flows, routes, and maintenance
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Overview
 
-## Add your files
+- Public IECPA website
+- Member registration and authentication
+- Member dashboard and payment flow
+- SSR-enabled Angular application
+- Separate backend API for data and business logic
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Requirements
 
+- Node.js `20.x` or newer
+- npm `10.x` or newer
+- Angular CLI available through `npm install`
+- A running backend API configured through the environment files
+- Access to the project scope PDF and docs folder for reference
+
+## Environment Setup
+
+This project uses environment files to point the frontend at the backend API and configure runtime values.
+
+1. Review `src/environments/environment.development.ts`
+1. Review `src/environments/environment.ts`
+1. Update `BACKEND_API_BASE_URL` for local or production backend access
+1. Confirm `STORAGE_PATH`, `LOGO_PATH`, and `PAYPAL_CLIENT_ID`
+1. Keep browser-safe logic behind Angular guards when using environment values in components
+
+Common environment values used by the app:
+
+- `BACKEND_API_BASE_URL`
+- `STORAGE_PATH`
+- `LOGO_PATH`
+- `PAYPAL_CLIENT_ID`
+
+## Documentation
+
+Start with the docs entry page:
+
+- [docs/README.md](./docs/README.md)
+
+Key docs:
+
+- [docs/architecture.md](./docs/architecture.md)
+- [docs/flows.md](./docs/flows.md)
+- [docs/routes.md](./docs/routes.md)
+- [docs/ai-maintenance.md](./docs/ai-maintenance.md)
+- [docs/AI_PROJECT_REFERENCE.md](./docs/AI_PROJECT_REFERENCE.md)
+- [docs/CHANGELOG.md](./docs/CHANGELOG.md)
+- [docs/DECISIONS.md](./docs/DECISIONS.md)
+
+## Quick Start
+
+```bash
+npm install
+npm run start
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/mayankmd23/iecpa-frontend.git
-git branch -M main
-git push -uf origin main
+
+The app runs at `http://localhost:4200/`.
+
+If the backend API is not running or the environment base URL is incorrect, the frontend will load but data-driven pages will fail to populate correctly.
+
+## Useful Commands
+
+```bash
+npm run build
+npm run dev:ssr
+npm run serve:ssr
+npm run test
 ```
 
-## Integrate with your tools
+## Project Notes
 
-- [ ] [Set up project integrations](https://gitlab.com/mayankmd23/iecpa-frontend/-/settings/integrations)
+- SSR is enabled.
+- Public pages use a shared layout.
+- Dashboard pages use a protected layout.
+- Route protection is handled by `authenticateGuard`.
+- Metadata for selected public pages is loaded with `MetaResolver`.
+- The docs folder contains the project scope PDF and the split AI-friendly documentation set.
+- The docs folder also tracks notable changes and architecture decisions.
 
-## Collaborate with your team
+## Change Guidance
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Before making a change, read the docs in this order:
 
-## Test and Deploy
+1. `docs/README.md`
+2. `docs/architecture.md`
+3. `docs/flows.md`
+4. `docs/routes.md`
+5. `docs/ai-maintenance.md`
 
-Use the built-in continuous integration in GitLab.
+## Source of Truth
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- If the docs and the live app disagree, prefer the live app and codebase first.
+- If the scope PDF and the live app disagree, record the mismatch in the docs after verifying the code.
+- Keep `README.md` as the project entry and guide file.
+- Keep `docs/README.md` as the documentation hub.
 
-***
+## Project Credits
 
-# Editing this README
+- Project developed by: Kadam Technologies Pvt. Ltd.
+- Website: [kadamtech.com](https://www.kadamtech.com/)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Contributors
 
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Saurabh Sharma - TL - [LinkedIn](https://www.linkedin.com/in/coder0011/)
+- Mayank Dadich
+- Himanshi Bhatt

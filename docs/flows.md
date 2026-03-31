@@ -1,0 +1,82 @@
+# IECPA Frontend Flows
+
+## Purpose
+
+This file describes the main user journeys and how the scope PDF maps to the current frontend.
+
+## Homepage Flow
+
+1. User opens `/` or `/home`.
+1. `Layout` renders the shared public shell.
+1. `Home` loads backend-driven collections for committees, assistants, manufacturers, events, blogs, centers, publications, testimonials, and galleries.
+1. The page shows a hero area, category shortcuts, membership cards, and content sections.
+1. The homepage also embeds the contact form entry point.
+
+## Browse Flow
+
+1. User navigates to content pages like about, team, blogs, publications, events, testimonials, gallery, media coverage, and interviews.
+1. User explores member directories such as centers, committee members, practitioners, assistants, and manufacturers.
+1. Detail pages open from the selected item.
+1. Some detail experiences may use access control logic when active membership is required.
+
+## Authentication Flow
+
+1. User opens `/login`, `/register-*`, `/forgot-password`, or `/reset-password`.
+1. `authenticateGuard` checks `localStorage.isUserLoggedIn`.
+1. Logged-out users can reach auth pages.
+1. Logged-in users are redirected away from auth pages.
+1. Successful login stores auth state and routes the user to `/dashboard`.
+
+## Registration Flow
+
+1. User selects practitioner, assistant, or manufacturer registration.
+1. The selected route opens the member-specific registration form.
+1. The frontend validates the form and submits it to the backend API.
+1. The backend is expected to create the record in a pending-payment state.
+1. The user is directed to payment and a success message confirms the next step.
+
+## Payment Flow
+
+1. User opens `/dashboard/payment`.
+1. The page loads membership data and payment configuration.
+1. The payable amount depends on the member role.
+1. PayPal is initialized after the view becomes ready.
+1. Receipt upload is available when manual verification is part of the flow.
+1. Membership status and validity are checked before showing active state.
+1. Manual payment paths are completed by admin-side verification.
+
+## Dashboard Flow
+
+1. Logged-in user opens `/dashboard`.
+1. `SidebarLayout` renders the dashboard shell and navigation.
+1. The default child route shows profile details.
+1. Additional child routes expose center detail, password change, payment, and payment history.
+1. Logout returns the user to the public flow.
+
+## Screen Flow Summary
+
+- Homepage is the main content hub.
+- Registration starts from the public site and ends in payment.
+- Payment activates membership when successful.
+- Dashboard is the authenticated member area.
+
+## Document-to-Code Mapping
+
+| Scope area | Frontend mapping | Status |
+| --- | --- | --- |
+| Home page and sections | `Layout` + `Home` + homepage subcomponents | Implemented |
+| About / team / leadership | `AboutUs`, `OurTeam`, `CommitteeMembers` | Implemented |
+| Member directories | `Practitioners`, `Assistants`, `Manufacturers`, `Centers` | Implemented |
+| Events, blogs, publications, galleries, media | Corresponding public components | Implemented |
+| Contact form | `ContactUs` + `HomeServices.contactForm()` | Implemented |
+| Login / forgot / reset / register | Auth components + `authenticateGuard` | Implemented |
+| Payment and PayPal flow | `Payment` | Implemented |
+| Dashboard pages | `SidebarLayout` + dashboard child routes | Implemented |
+| FAQ | No dedicated route found | Not present |
+| Admin panel / mail templates / import tools | Backend/admin scope | Not part of this repo |
+
+## Gap Notes
+
+- FAQ exists in the scope PDF but has no dedicated frontend route.
+- Admin workflows are not implemented in this frontend repo.
+- Search/filter behavior for directory pages should be verified per component before extending.
