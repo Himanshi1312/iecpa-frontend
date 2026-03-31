@@ -31,6 +31,7 @@ Use these sources in this order when reasoning about the project:
 
 - Public content pages, directories, registration, auth, dashboard, payment, and contact flows are represented in the frontend
 - Dashboard profile and center phone inputs use `ngx-intl-tel-input` with separate dial-code and meta-object handling so the selected country flag can be restored from backend payloads
+- Unauthorized API responses now clear expired sessions and redirect users back to `/login`
 - Admin panel, email templates, migrations, and import tools are backend/admin scope
 - FAQ and some deferred pages are documented in the scope PDF but are not present as dedicated frontend routes in this repo
 - Important changes should be logged in `CHANGELOG.md`

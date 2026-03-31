@@ -22,9 +22,9 @@ export class authenticateGuard implements CanActivate {
   }
 
   checkLogin(url: string): true | UrlTree {
-    console.log("Url:", url);
-
     const isLoggedIn = localStorage.getItem("isUserLoggedIn") === "true";
+    const authToken = localStorage.getItem("accessToken");
+    const hasValidSession = isLoggedIn && !!authToken;
 
     const isAuthPage =
       url === "/login" ||
@@ -34,13 +34,14 @@ export class authenticateGuard implements CanActivate {
       url === "/forgot-password" ||
       url.startsWith("/reset-password");
 
-    if (isLoggedIn) {
+    if (hasValidSession) {
       // If already logged in, prevent access to login or register or forgot/reset password
       if (isAuthPage) {
         return this.router.parseUrl("/");
       }
       return true;
     } else {
+      localStorage.removeItem("isUserLoggedIn");
       // If not logged in, allow access to login, register, forgot/reset password
       if (isAuthPage) {
         return true;

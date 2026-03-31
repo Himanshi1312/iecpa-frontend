@@ -63,6 +63,13 @@ export class ProfileDetail implements OnInit {
       : CountryISO.India;
   }
 
+  private findById<T extends { id: string | number }>(
+    items: T[],
+    id: string | number | null | undefined
+  ): T | undefined {
+    return items.find((item) => String(item.id) === String(id ?? ""));
+  }
+
   ngOnInit(): void {
     this.profileForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(400)]],
@@ -181,8 +188,9 @@ export class ProfileDetail implements OnInit {
           ? storageUrl(this.profileData.business_card_advertisement)
           : null;
 
-        const selectedCountry = this.countries.find(
-          (c) => c.id === this.profileData.country_id
+        const selectedCountry = this.findById(
+          this.countries,
+          this.profileData.country_id
         );
 
         if (selectedCountry) {
@@ -191,8 +199,9 @@ export class ProfileDetail implements OnInit {
             { emitEvent: false }
           );
           this.loadStates(selectedCountry.id).subscribe(() => {
-            const selectedState = this.states.find(
-              (s) => s.id === this.profileData.state_id
+            const selectedState = this.findById(
+              this.states,
+              this.profileData.state_id
             );
             if (selectedState) {
               this.profileForm.patchValue(
@@ -200,8 +209,9 @@ export class ProfileDetail implements OnInit {
                 { emitEvent: false }
               );
               this.loadCities(selectedState.id).subscribe(() => {
-                const selectedCity = this.cities.find(
-                  (city) => city.id === this.profileData.city_id
+                const selectedCity = this.findById(
+                  this.cities,
+                  this.profileData.city_id
                 );
                 if (selectedCity) {
                   this.profileForm.patchValue(

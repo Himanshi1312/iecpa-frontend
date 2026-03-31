@@ -5,6 +5,7 @@
 - Public content routes are open unless a resolver or guard is attached.
 - `authenticateGuard` protects login and registration routes from logged-in users.
 - `authenticateGuard` protects the dashboard routes from anonymous users.
+- `authenticateGuard` now also treats stale auth state as unauthenticated when the access token is missing.
 - `MetaResolver` is attached to selected public routes to preload SEO metadata.
 
 ## Route Table
@@ -66,3 +67,4 @@
 - The dashboard route uses `SidebarLayout`.
 - Selected public routes use `MetaResolver` for SEO metadata.
 - `authenticateGuard` relies on browser storage, so guard behavior must stay browser-safe.
+- Session-expiry handling lives in the HTTP interceptor, which clears auth state and redirects to `/login` on 401/403 responses.

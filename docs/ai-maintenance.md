@@ -48,6 +48,9 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Keep storage writes in one place.
 - Keep auth routes under `authenticateGuard`.
 - Route the user to the dashboard after success.
+- Treat 401/403 API responses as session expiry events when the request is not part of the login/reset flow.
+- Clear auth state, set a flash message, and redirect to `/login` when the interceptor detects an expired session.
+- Keep the guard in sync with both the stored login flag and the access token.
 
 ### Dashboard
 
@@ -71,6 +74,7 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Preserve SSR-safe code paths and browser checks.
 - Avoid duplicating API calls inside components when a service already exists.
 - Preserve loading and toast feedback patterns.
+- Do not rely on `isUserLoggedIn` alone for protected routes; access token presence must also be checked.
 
 ## Regression Checklist
 

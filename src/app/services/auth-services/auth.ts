@@ -21,6 +21,19 @@ export class Auth {
     }
   }
 
+  clearSessionState(): void {
+    if (typeof window === "undefined") {
+      this.isUserLoggedInSubject.next(false);
+      return;
+    }
+
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("isUserLoggedIn");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userRole");
+    this.isUserLoggedInSubject.next(false);
+  }
+
   register(formData: any): Observable<any> {
     return this.http
       .post<any>(`${this.baseUrl}/api/store-member`, formData)
@@ -86,10 +99,7 @@ export class Auth {
 
     return this.http.get<void>(`${this.baseUrl}/api/logout`, { headers }).pipe(
       tap(() => {
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("isUserLoggedIn");
-        localStorage.removeItem("userId");
-        this.isUserLoggedInSubject.next(false);
+        this.clearSessionState();
       }),
       map(() => true),
       delay(1000),

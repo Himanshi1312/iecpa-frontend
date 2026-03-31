@@ -26,6 +26,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 1. Logged-out users can reach auth pages.
 1. Logged-in users are redirected away from auth pages.
 1. Successful login stores auth state and routes the user to `/dashboard`.
+1. If an API call returns `401` or `403`, the interceptor clears the session, sets a flash message, and redirects the user to `/login`.
 
 ## Registration Flow
 
@@ -61,6 +62,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 - Payment activates membership when successful.
 - Dashboard is the authenticated member area.
 - Profile and center phone inputs should be updated with backend `*_country_code_meta` payloads when the flag must reflect the saved country.
+- Session expiry should always end in a fresh login state, not a stale dashboard shell.
 
 ## Document-to-Code Mapping
 

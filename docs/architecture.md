@@ -49,6 +49,7 @@
 - Interceptors:
   - `loaderInterceptor`
   - `authInterceptor`
+- `authInterceptor` injects `Auth` and `Router` to clear expired sessions and redirect unauthorized users to `/login`.
 - Toasts use `ngx-toastr`.
 - Browser-only code is guarded with `isPlatformBrowser(...)`.
 
@@ -74,6 +75,7 @@
 
 - Handles login, logout, registration, forgot password, reset password, and change password
 - Stores auth state in browser storage
+- Exposes a session-clearing helper used by the auth interceptor and guard
 
 ### Dashboard
 

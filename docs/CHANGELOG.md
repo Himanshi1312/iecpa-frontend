@@ -35,3 +35,12 @@ Use a simple entry format:
 - Why: Keep phone fields aligned with backend responses that provide `country_code` plus `country_code_meta`
 - Impact: Profile and center screens now preserve the selected country flag, submit raw digits separately, and serialize meta objects for backend compatibility
 - Docs updated: Yes
+
+### 2026-03-31
+
+- Summary: Added session-expiry handling for unauthorized API responses
+- Type: Security / UX
+- Files: `src/app/interceptors/auth-interceptor.ts`, `src/app/services/auth-services/auth.ts`, `src/app/guard/authenticate-guard.ts`
+- Why: Redirect users cleanly to login when the token expires or becomes invalid
+- Impact: 401/403 API responses now clear auth state, set a flash message, and send the user to `/login`
+- Docs updated: Yes
