@@ -17,7 +17,12 @@ import { loaderInterceptor } from "./interceptors/loader-interceptor";
 import { ngrokInterceptor } from "./interceptors/ngrok-interceptor";
 import { environment } from "../environments/environment.development";
 
-const httpInterceptors = environment.NGROK_SKIP_BROWSER_WARNING
+const isNgrokWarningEnabled = Boolean(
+  (environment as { NGROK_SKIP_BROWSER_WARNING?: boolean })
+    ?.NGROK_SKIP_BROWSER_WARNING
+);
+
+const httpInterceptors = isNgrokWarningEnabled
   ? [loaderInterceptor, ngrokInterceptor, authInterceptor]
   : [loaderInterceptor, authInterceptor];
 

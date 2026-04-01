@@ -15,6 +15,7 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Dashboard: `src/app/components/dashboard`
 - Payment: `src/app/components/dashboard/payment`, `src/app/services/payment-services`
 - Contact form: `src/app/components/contact-us`, `src/app/services/home-services`
+- Shared detail access: `src/app/shared/guards/detail-access.guard.ts`
 - SEO/meta: `src/app/resolvers/meta-resolver.ts`
 
 ## Safe Change Workflow
@@ -38,9 +39,11 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 ### Listing/detail
 
 - Listing pages show items in a card/grid/list form.
-- Detail pages show one item and may use `DetailAccessGuard`.
+- Detail pages show one item and may use `DetailAccessGuard` from `src/app/shared/guards/detail-access.guard.ts`.
 - Keep route names explicit and easy to trace.
 - Normalize asset URLs through shared helpers.
+- For practitioner, assistant, and manufacturer listings, use `Number(paymentStatus) === 1` with active `status` when deciding whether a detail route should be enabled.
+- The shared detail guard should also use `Number(paymentStatus) === 1` with active `status` so listing and detail access stay in sync.
 - For `Centers`, keep the search state, pagination state, and profile-status gating aligned between the component and the template.
 - If a center entry is hidden behind status checks, keep the card visible but disable the detail action consistently.
 
@@ -100,6 +103,8 @@ Before shipping a change, verify:
 - No duplicate or broken route exists in `app.routes.ts`.
 - Header navigation highlighting remains readable for both parent and child menu items.
 - Directory pages such as `Centers` still support search, pagination, and detail gating after UI edits.
+- Practitioner, assistant, and manufacturer listing cards still honor `Number(paymentStatus) === 1` and active status.
+- Practitioner, assistant, and manufacturer detail pages still honor `Number(paymentStatus) === 1` and active status through the shared guard.
 
 ## Glossary
 

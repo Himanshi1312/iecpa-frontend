@@ -20,6 +20,33 @@ Use a simple entry format:
 
 ### 2026-04-01
 
+- Summary: Moved shared detail access logic into a dedicated guard folder
+- Type: Refactor / Architecture
+- Files: `src/app/shared/guards/detail-access.guard.ts`, `src/app/shared/utils/protected-detail-page.ts`, `docs/ai-maintenance.md`
+- Why: Keep shared access logic under a dedicated guard path instead of the services folder
+- Impact: Detail access remains unchanged, but the folder structure is cleaner and easier to navigate
+- Docs updated: Yes
+
+### 2026-04-01
+
+- Summary: Updated shared detail access to use normalized `paymentStatus`
+- Type: Frontend / Data gating
+- Files: `src/app/shared/services/detail-access-guard.ts`, `docs/flows.md`, `docs/ai-maintenance.md`
+- Why: Keep detail pages aligned with the updated listing-card payment check while handling string values safely
+- Impact: Practitioner, assistant, and manufacturer detail pages now require `Number(paymentStatus) === 1` and active status through the shared guard
+- Docs updated: Yes
+
+### 2026-04-01
+
+- Summary: Switched member listing access checks to use `paymentStatus`
+- Type: Frontend / Data gating
+- Files: `src/app/components/practitioners/practitioners.ts`, `src/app/components/assistants/assistants.ts`, `src/app/components/manufacturers/manufacturers.ts`, `docs/flows.md`, `docs/ai-maintenance.md`
+- Why: Use the direct payment state field instead of inferring access from the `payments` array
+- Impact: Practitioner, assistant, and manufacturer cards now enable profile access only when `paymentStatus` and active status both pass
+- Docs updated: Yes
+
+### 2026-04-01
+
 - Summary: Documented centers listing search, pagination, and detail gating behavior
 - Type: Documentation
 - Files: `docs/flows.md`, `docs/ai-maintenance.md`

@@ -1,5 +1,5 @@
 import { inject } from "@angular/core";
-import { DetailAccessGuard } from "../services/detail-access-guard";
+import { DetailAccessGuard } from "../guards/detail-access.guard";
 
 export abstract class ProtectedDetailPage {
   protected readonly detailAccessGuard = inject(DetailAccessGuard);

@@ -2,7 +2,12 @@ import { HttpInterceptorFn } from "@angular/common/http";
 import { environment } from "../../environments/environment.development";
 
 export const ngrokInterceptor: HttpInterceptorFn = (req, next) => {
-  if (!environment.NGROK_SKIP_BROWSER_WARNING) {
+  const isNgrokWarningEnabled = Boolean(
+    (environment as { NGROK_SKIP_BROWSER_WARNING?: boolean })
+      ?.NGROK_SKIP_BROWSER_WARNING
+  );
+
+  if (!isNgrokWarningEnabled) {
     return next(req);
   }
 

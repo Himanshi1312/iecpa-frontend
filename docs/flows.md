@@ -18,6 +18,8 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 1. User explores member directories such as centers, committee members, practitioners, assistants, and manufacturers.
 1. Detail pages open from the selected item.
 1. Some detail experiences may use access control logic when active membership is required.
+1. Detail pages for practitioners, assistants, and manufacturers now honor `Number(paymentStatus) === 1` plus active status through the shared detail guard.
+1. Practitioner, assistant, and manufacturer cards now use `Number(paymentStatus) === 1` plus active status to decide whether the detail action is available.
 1. The centers directory supports debounced search, pagination, and backend image URL normalization before rendering.
 1. Only centers with an allowed profile status expose the detail action; locked entries remain visible but non-clickable.
 
@@ -64,6 +66,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 - Payment activates membership when successful.
 - Dashboard is the authenticated member area.
 - Profile and center phone inputs should be updated with backend `*_country_code_meta` payloads when the flag must reflect the saved country.
+- Practitioner, assistant, and manufacturer profile gating should use `Number(paymentStatus) === 1` instead of inferring payment from the `payments` array.
 - Centers should preserve their search and pagination behavior when extending the listing UI.
 - Session expiry should always end in a fresh login state, not a stale dashboard shell.
 

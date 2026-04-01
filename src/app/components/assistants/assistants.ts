@@ -59,6 +59,6 @@ export class Assistants {
   }
 
   canViewProfile(member: any): boolean {
-    return !!member?.payments?.length && member?.status == 1;
+    return Number(member?.paymentStatus) === 1 && Number(member?.status) === 1;
   }
 }

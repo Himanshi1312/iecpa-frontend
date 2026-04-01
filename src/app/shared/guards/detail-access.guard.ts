@@ -14,8 +14,9 @@ export class DetailAccessGuard {
     options: { requirePayment?: boolean } = {}
   ): boolean {
     const { requirePayment = true } = options;
-    const hasActiveStatus = item?.status == 1;
-    const hasPaymentAccess = !requirePayment || !!item?.payments?.length;
+    const hasActiveStatus = Number(item?.status) === 1;
+    const paymentStatus = Number(item?.paymentStatus);
+    const hasPaymentAccess = !requirePayment || paymentStatus === 1;
 
     return hasActiveStatus && hasPaymentAccess;
   }
