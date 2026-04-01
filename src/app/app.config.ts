@@ -14,13 +14,19 @@ import { provideToastr } from "ngx-toastr";
 import { provideAnimations } from "@angular/platform-browser/animations";
 import { authInterceptor } from "./interceptors/auth-interceptor";
 import { loaderInterceptor } from "./interceptors/loader-interceptor";
+import { ngrokInterceptor } from "./interceptors/ngrok-interceptor";
+import { environment } from "../environments/environment.development";
+
+const httpInterceptors = environment.NGROK_SKIP_BROWSER_WARNING
+  ? [loaderInterceptor, ngrokInterceptor, authInterceptor]
+  : [loaderInterceptor, authInterceptor];
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes),
-    provideHttpClient(withFetch(), withInterceptors([loaderInterceptor, authInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors(httpInterceptors)),
     provideToastr(),
     provideAnimations(),
   ],
