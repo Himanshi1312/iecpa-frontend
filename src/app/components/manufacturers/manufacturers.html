@@ -102,10 +102,9 @@
                         </div>
                     </div>
                 </div>
-                <ng-container *ngIf="(manufacturers$ | async)?.length === 0"
-                    class="no-results text-center text-danger fw-bold">
+                <div *ngIf="(manufacturers$ | async)?.length === 0" class="no-results text-center text-danger fw-bold">
                     No Team Members Found.
-                </ng-container>
+                </div>
             </div>
         </div>
     </div>
