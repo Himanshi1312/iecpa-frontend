@@ -68,3 +68,6 @@
 - Selected public routes use `MetaResolver` for SEO metadata.
 - `authenticateGuard` relies on browser storage, so guard behavior must stay browser-safe.
 - Session-expiry handling lives in the HTTP interceptor, which clears auth state and redirects to `/login` on 401/403 responses.
+- The public header navigation uses `routerLinkActive` to highlight the current route.
+- Top-level dropdown parents use `routerLinkActive` with non-exact matching so the parent stays highlighted when any child route is active.
+- Dropdown child items use a high-contrast active style so the selected item does not blend into the menu background.

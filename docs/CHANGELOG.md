@@ -18,6 +18,24 @@ Use a simple entry format:
 
 ## Entries
 
+### 2026-04-01
+
+- Summary: Documented centers listing search, pagination, and detail gating behavior
+- Type: Documentation
+- Files: `docs/flows.md`, `docs/ai-maintenance.md`
+- Why: Capture the current `Centers` component behavior so future edits keep the directory interaction consistent
+- Impact: The docs now note debounced search, pagination, image normalization, and status-based detail access
+- Docs updated: Yes
+
+### 2026-04-01
+
+- Summary: Added route-aware active highlighting to the public header navigation
+- Type: Frontend / UI behavior
+- Files: `src/app/components/layout-web/header/header.ts`, `src/app/components/layout-web/header/header.html`, `src/app/components/layout-web/header/header.css`, `docs/routes.md`, `docs/ai-maintenance.md`
+- Why: Make the current route visible in the top navigation without the child active state blending into the dropdown background
+- Impact: Header links now highlight the active route, dropdown parents stay active for nested pages, and child items use a higher-contrast active style
+- Docs updated: Yes
+
 ### 2026-03-31
 
 - Summary: Created AI-friendly split documentation and maintenance index

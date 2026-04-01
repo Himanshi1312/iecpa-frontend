@@ -78,7 +78,7 @@ export class Centers {
   }
 
   canViewProfile(item: any): boolean {
-    return item?.status === 1;
+    return item?.status?.toString() === "1";
   }
 
   search(term: string) {

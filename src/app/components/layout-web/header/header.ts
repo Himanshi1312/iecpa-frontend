@@ -1,4 +1,4 @@
-import { NavigationEnd, RouterLink } from '@angular/router';
+import { NavigationEnd, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, HostListener, OnInit, Inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
 import { Auth } from '../../../services/auth-services/auth';
@@ -12,7 +12,7 @@ import { logoUrl, storageUrl } from '../../../shared/utils/asset-url';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, RouterLinkActive, CommonModule],
   templateUrl: './header.html',
   styleUrls: ['./header.css']
 })

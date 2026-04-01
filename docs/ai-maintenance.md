@@ -41,6 +41,8 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Detail pages show one item and may use `DetailAccessGuard`.
 - Keep route names explicit and easy to trace.
 - Normalize asset URLs through shared helpers.
+- For `Centers`, keep the search state, pagination state, and profile-status gating aligned between the component and the template.
+- If a center entry is hidden behind status checks, keep the card visible but disable the detail action consistently.
 
 ### Auth
 
@@ -58,6 +60,13 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Keep `SidebarLayout` as the shared dashboard shell.
 - Reuse dashboard services for member/payment data.
 - Preserve auth and payment checks before showing sensitive content.
+
+### Header navigation
+
+- Use `routerLinkActive` for route highlighting in the public header.
+- Use exact matching for simple links like `Home`, `Blogs`, and `About Us`.
+- Use non-exact matching for dropdown parents so nested routes keep the parent highlighted.
+- Keep dropdown child active styles high-contrast so the selected item remains visible against the menu background.
 
 ### Phone inputs
 
@@ -89,6 +98,8 @@ Before shipping a change, verify:
 - SSR pages still render without browser-only errors.
 - Mobile layout and navigation still work.
 - No duplicate or broken route exists in `app.routes.ts`.
+- Header navigation highlighting remains readable for both parent and child menu items.
+- Directory pages such as `Centers` still support search, pagination, and detail gating after UI edits.
 
 ## Glossary
 
