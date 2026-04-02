@@ -9,6 +9,7 @@ import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 
 @Component({
   selector: 'app-video-gallery',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './video-gallery.html',
   styleUrl: './video-gallery.css'

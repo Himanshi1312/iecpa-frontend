@@ -8,6 +8,7 @@ import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 
 @Component({
   selector: 'app-expert-interview',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './expert-interview.html',
   styleUrl: './expert-interview.css'

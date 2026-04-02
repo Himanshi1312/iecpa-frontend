@@ -1,13 +1,14 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
-import { catchError, map, shareReplay, tap } from "rxjs/operators";
+import { catchError, finalize, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: 'app-events',
+  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './events.html',
   styleUrl: './events.css'
@@ -22,9 +23,14 @@ export class Events {
   pastevents$: Observable<any[]>;
   upcomingTotalPages = 1;
   pastTotalPages = 1;
+  isLoadingUpcoming = true;
+  isLoadingPast = true;
 
   constructor(private memberServices: MemberServices) {
     this.upcomingevents$ = this.searchState$.pipe(
+      tap(() => {
+        this.isLoadingUpcoming = true;
+      }),
       switchMap(({ upcomingpage, search }) =>
         this.memberServices.getUpcomingEventsData(upcomingpage, search).pipe(
           tap((res: any) => {
@@ -40,6 +46,9 @@ export class Events {
           catchError((error) => {
             console.error("Error:", error);
             return of([]);
+          }),
+          finalize(() => {
+            this.isLoadingUpcoming = false;
           })
         )
       ),
@@ -47,6 +56,9 @@ export class Events {
     );
 
     this.pastevents$ = this.searchState$.pipe(
+      tap(() => {
+        this.isLoadingPast = true;
+      }),
       switchMap(({ pastpage, search }) =>
         this.memberServices.getPastEventsData(pastpage, search).pipe(
           tap((res: any) => {
@@ -62,6 +74,9 @@ export class Events {
           catchError((error) => {
             console.error("Error:", error);
             return of([]);
+          }),
+          finalize(() => {
+            this.isLoadingPast = false;
           })
         )
       ),

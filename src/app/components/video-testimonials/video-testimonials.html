@@ -54,7 +54,8 @@
                   data-id="d533c9f" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                   data-widget_type="elementskit-video.default">
                   <div class="elementor-widget-container video-thumbnail-box rounded-4">
-                    <img [src]="getYoutubeThumbnail(testimonial.video_url)" [alt]="testimonial.name">
+                    <img [src]="getYoutubeThumbnail(testimonial.video_url)" [alt]="testimonial.name"
+                      loading="lazy" decoding="async">
                   </div>
                 </div>
               </div>

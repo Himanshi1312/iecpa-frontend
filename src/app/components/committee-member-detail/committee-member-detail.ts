@@ -8,6 +8,7 @@ import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: 'app-committee-member-detail',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './committee-member-detail.html',
   styleUrl: './committee-member-detail.css'

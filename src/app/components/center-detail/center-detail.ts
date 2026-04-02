@@ -10,6 +10,7 @@ import { DetailPageState } from "../../shared/components/detail-page-state/detai
 
 @Component({
   selector: "app-center-detail",
+  standalone: true,
   imports: [CommonModule, DetailPageState],
   templateUrl: "./center-detail.html",
   styleUrl: "./center-detail.css",

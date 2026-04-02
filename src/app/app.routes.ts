@@ -1,145 +1,342 @@
 import { Routes } from "@angular/router";
-import { Layout } from "./components/layout-web/layout/layout";
-import { Home } from "./components/homepage/home/home";
-import { PageNotFound } from "./components/page-not-found/page-not-found";
-import { OurTeam } from "./components/our-team/our-team";
-import { VideoGallery } from "./components/video-gallery/video-gallery";
-import { AboutUs } from "./components/about-us/about-us";
-import { ContactUs } from "./components/contact-us/contact-us";
-import { Assistants } from "./components/assistants/assistants";
-import { CommitteeMembers } from "./components/committee-members/committee-members";
-import { Manufacturers } from "./components/manufacturers/manufacturers";
-import { Practitioners } from "./components/practitioners/practitioners";
-import { Blogs } from "./components/blogs/blogs";
-import { BlogDetail } from "./components/blog-detail/blog-detail";
-import { Publications } from "./components/publications/publications";
-import { Centers } from "./components/centers/centers";
-import { PractitionerDetail } from "./components/practitioner-detail/practitioner-detail";
-import { CommitteeMemberDetail } from "./components/committee-member-detail/committee-member-detail";
-import { ManufacturerDetail } from "./components/manufacturer-detail/manufacturer-detail";
-import { AssistantDetail } from "./components/assistant-detail/assistant-detail";
-import { CenterDetail } from "./components/center-detail/center-detail";
-import { Events } from "./components/events/events";
-import { EventDetail } from "./components/event-detail/event-detail";
-import { Testimonials } from "./components/testimonials/testimonials";
-import { VideoTestimonials } from "./components/video-testimonials/video-testimonials";
-import { ImageGallery } from "./components/image-gallery/image-gallery";
-import { ForgotPassword } from "./components/auth/forgot-password/forgot-password";
-import { ResetPassword } from "./components/auth/reset-password/reset-password";
-import { ExpertInterview } from "./components/expert-interview/expert-interview";
-import { SuccessArticle } from "./components/success-article/success-article";
-import { MediaCoverage } from "./components/media-coverage/media-coverage";
-import { RegisterPractitionerComponent } from "./components/auth/register-practitioner/register-practitioner";
-import { RegisterAssistant } from "./components/auth/register-assistant/register-assistant";
-import { RegisterManufacture } from "./components/auth/register-manufacture/register-manufacture";
-import { LoginComponent } from "./components/auth/login/login";
-import { Logout } from "./components/auth/logout/logout";
-import { ProfileDetail } from "./components/dashboard/profile-detail/profile-detail";
-import { CenterDetailComponent } from "./components/dashboard/center-detail/center-detail";
-import { ChangePassword } from "./components/dashboard/change-password/change-password";
-import { SidebarLayout } from "./components/dashboard/sidebar-layout/sidebar-layout";
 import { authenticateGuard } from "./guard/authenticate-guard";
-import { Payment } from "./components/dashboard/payment/payment";
-import { ThankYou } from "./components/thank-you/thank-you";
-import { PaymentHistory } from "./components/dashboard/payment-history/payment-history";
 import { MetaResolver } from "./resolvers/meta-resolver";
+
+const load = <T>(importer: () => Promise<T>) => importer;
 
 export const routes: Routes = [
   {
     path: "",
-    component: Layout,
+    loadComponent: load(() =>
+      import("./components/layout-web/layout/layout").then((m) => m.Layout)
+    ),
     children: [
-      { path: "", component: Home, resolve: { metaData: MetaResolver } },
-      { path: "home", component: Home, resolve: { metaData: MetaResolver } },
-      { path: "our-team", component: OurTeam },
-      { path: "video-gallery", component: VideoGallery },
-      { path: "image-gallery", component: ImageGallery },
-      { path: "about-us", component: AboutUs },
-      { path: "blogs", component: Blogs },
       {
-        path: "login",
-        component: LoginComponent,
-        canActivate: [authenticateGuard],
+        path: "",
+        loadComponent: load(() =>
+          import("./components/homepage/home/home").then((m) => m.Home)
+        ),
+        resolve: { metaData: MetaResolver },
       },
-      { path: "logout", component: Logout },
+      {
+        path: "home",
+        loadComponent: load(() =>
+          import("./components/homepage/home/home").then((m) => m.Home)
+        ),
+        resolve: { metaData: MetaResolver },
+      },
+      {
+        path: "our-team",
+        loadComponent: load(() =>
+          import("./components/our-team/our-team").then((m) => m.OurTeam)
+        ),
+      },
+      {
+        path: "about-us",
+        loadComponent: load(() =>
+          import("./components/about-us/about-us").then((m) => m.AboutUs)
+        ),
+      },
+      {
+        path: "contact-us",
+        loadComponent: load(() =>
+          import("./components/contact-us/contact-us").then((m) => m.ContactUs)
+        ),
+      },
+      {
+        path: "blogs",
+        loadComponent: load(() =>
+          import("./components/blogs/blogs").then((m) => m.Blogs)
+        ),
+      },
+      {
+        path: "blog-detail",
+        loadComponent: load(() =>
+          import("./components/blog-detail/blog-detail").then(
+            (m) => m.BlogDetail
+          )
+        ),
+      },
+      {
+        path: "publications",
+        loadComponent: load(() =>
+          import("./components/publications/publications").then(
+            (m) => m.Publications
+          )
+        ),
+      },
       {
         path: "centers",
-        component: Centers,
+        loadComponent: load(() =>
+          import("./components/centers/centers").then((m) => m.Centers)
+        ),
         resolve: { metaData: MetaResolver },
       },
-      { path: "publications", component: Publications },
-      { path: "blog-detail", component: BlogDetail },
-      { path: "practitioner-detail", component: PractitionerDetail },
       {
-        path: "committee-member-detail",
-        component: CommitteeMemberDetail,
+        path: "center-detail",
+        loadComponent: load(() =>
+          import("./components/center-detail/center-detail").then(
+            (m) => m.CenterDetail
+          )
+        ),
       },
-      { path: "manufacturer-detail", component: ManufacturerDetail },
-      { path: "assistant-detail", component: AssistantDetail },
-      { path: "events", component: Events },
-      { path: "event-detail", component: EventDetail },
-      { path: "center-detail", component: CenterDetail },
-      { path: "testimonials", component: Testimonials },
-      { path: "video-testimonials", component: VideoTestimonials },
-      { path: "contact-us", component: ContactUs },
-      { path: "assistants", component: Assistants },
+      {
+        path: "practitioners",
+        loadComponent: load(() =>
+          import("./components/practitioners/practitioners").then(
+            (m) => m.Practitioners
+          )
+        ),
+      },
+      {
+        path: "practitioner-detail",
+        loadComponent: load(() =>
+          import("./components/practitioner-detail/practitioner-detail").then(
+            (m) => m.PractitionerDetail
+          )
+        ),
+      },
+      {
+        path: "assistants",
+        loadComponent: load(() =>
+          import("./components/assistants/assistants").then((m) => m.Assistants)
+        ),
+      },
+      {
+        path: "assistant-detail",
+        loadComponent: load(() =>
+          import("./components/assistant-detail/assistant-detail").then(
+            (m) => m.AssistantDetail
+          )
+        ),
+      },
+      {
+        path: "manufacturers",
+        loadComponent: load(() =>
+          import("./components/manufacturers/manufacturers").then(
+            (m) => m.Manufacturers
+          )
+        ),
+      },
+      {
+        path: "manufacturer-detail",
+        loadComponent: load(() =>
+          import("./components/manufacturer-detail/manufacturer-detail").then(
+            (m) => m.ManufacturerDetail
+          )
+        ),
+      },
       {
         path: "committee-members",
-        component: CommitteeMembers,
+        loadComponent: load(() =>
+          import("./components/committee-members/committee-members").then(
+            (m) => m.CommitteeMembers
+          )
+        ),
         resolve: { metaData: MetaResolver },
       },
-      { path: "manufacturers", component: Manufacturers },
-      { path: "practitioners", component: Practitioners },
-
+      {
+        path: "committee-member-detail",
+        loadComponent: load(() =>
+          import(
+            "./components/committee-member-detail/committee-member-detail"
+          ).then((m) => m.CommitteeMemberDetail)
+        ),
+      },
+      {
+        path: "events",
+        loadComponent: load(() =>
+          import("./components/events/events").then((m) => m.Events)
+        ),
+      },
+      {
+        path: "event-detail",
+        loadComponent: load(() =>
+          import("./components/event-detail/event-detail").then(
+            (m) => m.EventDetail
+          )
+        ),
+      },
+      {
+        path: "testimonials",
+        loadComponent: load(() =>
+          import("./components/testimonials/testimonials").then(
+            (m) => m.Testimonials
+          )
+        ),
+      },
+      {
+        path: "video-testimonials",
+        loadComponent: load(() =>
+          import("./components/video-testimonials/video-testimonials").then(
+            (m) => m.VideoTestimonials
+          )
+        ),
+      },
+      {
+        path: "video-gallery",
+        loadComponent: load(() =>
+          import("./components/video-gallery/video-gallery").then(
+            (m) => m.VideoGallery
+          )
+        ),
+      },
+      {
+        path: "image-gallery",
+        loadComponent: load(() =>
+          import("./components/image-gallery/image-gallery").then(
+            (m) => m.ImageGallery
+          )
+        ),
+      },
+      {
+        path: "expert-interview-video",
+        loadComponent: load(() =>
+          import("./components/expert-interview/expert-interview").then(
+            (m) => m.ExpertInterview
+          )
+        ),
+      },
+      {
+        path: "patient-success-article",
+        loadComponent: load(() =>
+          import("./components/success-article/success-article").then(
+            (m) => m.SuccessArticle
+          )
+        ),
+      },
+      {
+        path: "media-coverage-video",
+        loadComponent: load(() =>
+          import("./components/media-coverage/media-coverage").then(
+            (m) => m.MediaCoverage
+          )
+        ),
+      },
+      {
+        path: "login",
+        loadComponent: load(() =>
+          import("./components/auth/login/login").then((m) => m.LoginComponent)
+        ),
+        canActivate: [authenticateGuard],
+      },
+      {
+        path: "logout",
+        loadComponent: load(() =>
+          import("./components/auth/logout/logout").then((m) => m.Logout)
+        ),
+      },
       {
         path: "register-practitioner",
-        component: RegisterPractitionerComponent,
+        loadComponent: load(() =>
+          import("./components/auth/register-practitioner/register-practitioner").then(
+            (m) => m.RegisterPractitionerComponent
+          )
+        ),
         canActivate: [authenticateGuard],
       },
       {
         path: "register-assistant",
-        component: RegisterAssistant,
+        loadComponent: load(() =>
+          import("./components/auth/register-assistant/register-assistant").then(
+            (m) => m.RegisterAssistant
+          )
+        ),
         canActivate: [authenticateGuard],
       },
       {
         path: "register-manufacturer",
-        component: RegisterManufacture,
-        canActivate: [authenticateGuard],
-      },
-
-      {
-        path: "reset-password",
-        component: ResetPassword,
+        loadComponent: load(() =>
+          import("./components/auth/register-manufacture/register-manufacture").then(
+            (m) => m.RegisterManufacture
+          )
+        ),
         canActivate: [authenticateGuard],
       },
       {
         path: "forgot-password",
-        component: ForgotPassword,
+        loadComponent: load(() =>
+          import("./components/auth/forgot-password/forgot-password").then(
+            (m) => m.ForgotPassword
+          )
+        ),
+        canActivate: [authenticateGuard],
+      },
+      {
+        path: "reset-password",
+        loadComponent: load(() =>
+          import("./components/auth/reset-password/reset-password").then(
+            (m) => m.ResetPassword
+          )
+        ),
         canActivate: [authenticateGuard],
       },
       {
         path: "thank-you",
-        component: ThankYou,
+        loadComponent: load(() =>
+          import("./components/thank-you/thank-you").then((m) => m.ThankYou)
+        ),
         canActivate: [authenticateGuard],
       },
-      { path: "expert-interview-video", component: ExpertInterview },
-      { path: "patient-success-article", component: SuccessArticle },
-      { path: "media-coverage-video", component: MediaCoverage },
-
       {
         path: "dashboard",
-        component: SidebarLayout,
+        loadComponent: load(() =>
+          import("./components/dashboard/sidebar-layout/sidebar-layout").then(
+            (m) => m.SidebarLayout
+          )
+        ),
         canActivate: [authenticateGuard],
         children: [
-          { path: "", component: ProfileDetail },
-          { path: "centers", component: CenterDetailComponent },
-          { path: "change-password", component: ChangePassword },
-          { path: "payment", component: Payment },
-          { path: "payment-history", component: PaymentHistory },
+          {
+            path: "",
+            loadComponent: load(() =>
+              import("./components/dashboard/profile-detail/profile-detail").then(
+                (m) => m.ProfileDetail
+              )
+            ),
+          },
+          {
+            path: "centers",
+            loadComponent: load(() =>
+              import("./components/dashboard/center-detail/center-detail").then(
+                (m) => m.CenterDetailComponent
+              )
+            ),
+          },
+          {
+            path: "change-password",
+            loadComponent: load(() =>
+              import("./components/dashboard/change-password/change-password").then(
+                (m) => m.ChangePassword
+              )
+            ),
+          },
+          {
+            path: "payment",
+            loadComponent: load(() =>
+              import("./components/dashboard/payment/payment").then(
+                (m) => m.Payment
+              )
+            ),
+          },
+          {
+            path: "payment-history",
+            loadComponent: load(() =>
+              import("./components/dashboard/payment-history/payment-history").then(
+                (m) => m.PaymentHistory
+              )
+            ),
+          },
         ],
       },
-
-      { path: "**", component: PageNotFound },
+      {
+        path: "**",
+        loadComponent: load(() =>
+          import("./components/page-not-found/page-not-found").then(
+            (m) => m.PageNotFound
+          )
+        ),
+      },
     ],
   },
 ];

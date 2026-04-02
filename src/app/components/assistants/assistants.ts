@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
-import { catchError, map, shareReplay, tap, switchMap, debounceTime, distinctUntilChanged } from "rxjs/operators";
+import { catchError, finalize, map, shareReplay, tap, switchMap, debounceTime, distinctUntilChanged } from "rxjs/operators";
 import { Observable, of, BehaviorSubject } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { storageUrl } from "../../shared/utils/asset-url";
@@ -22,11 +22,17 @@ export class Assistants {
 
   totalPages = 1;
   assistants$: Observable<any[]>;
+  isLoading = true;
 
   constructor(private memberServices: MemberServices) {
     this.assistants$ = this.searchState$.pipe(
       debounceTime(200),
-      distinctUntilChanged((prev, curr) => prev.search === curr.search),
+      distinctUntilChanged((prev, curr) => {
+        return prev.search === curr.search && prev.page === curr.page;
+      }),
+      tap(() => {
+        this.isLoading = true;
+      }),
       switchMap(({ page, search }) =>
         this.memberServices.getAssistentsData(page, search).pipe(
           tap((res: any) => {
@@ -42,6 +48,9 @@ export class Assistants {
           catchError((error) => {
             console.error("Error:", error);
             return of([]);
+          }),
+          finalize(() => {
+            this.isLoading = false;
           })
         )
       ),

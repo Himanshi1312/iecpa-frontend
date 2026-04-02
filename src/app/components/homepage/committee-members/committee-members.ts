@@ -7,6 +7,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 
 @Component({
   selector: "app-committee-members",
+  standalone: true,
   imports: [CommonModule, RouterLink, CarouselModule],
   templateUrl: "./committee-members.html",
   styleUrl: "./committee-members.css",

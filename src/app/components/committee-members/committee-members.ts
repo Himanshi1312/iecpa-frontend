@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
-import { catchError, debounceTime, distinctUntilChanged, map, shareReplay, tap } from "rxjs/operators";
+import { catchError, debounceTime, distinctUntilChanged, finalize, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { ActivatedRoute } from "@angular/router";
@@ -10,6 +10,7 @@ import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: "app-committee-members",
+  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: "./committee-members.html",
   styleUrl: "./committee-members.css",
@@ -22,6 +23,7 @@ export class CommitteeMembers {
   });
   committeeMembers$: Observable<any[]>;
   totalPages = 1;
+  isLoading = true;
 
   constructor(
     private memberServices: MemberServices,
@@ -52,6 +54,9 @@ export class CommitteeMembers {
       distinctUntilChanged((prev, curr) => {
         return prev.search === curr.search && prev.page === curr.page;
       }),
+      tap(() => {
+        this.isLoading = true;
+      }),
 
       switchMap(({ page, search }) =>
         this.memberServices.getCommitteeMembersData(page, search).pipe(
@@ -68,6 +73,9 @@ export class CommitteeMembers {
           catchError((error) => {
             console.error("Error:", error);
             return of([]);
+          }),
+          finalize(() => {
+            this.isLoading = false;
           })
         )
       ),

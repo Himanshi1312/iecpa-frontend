@@ -7,6 +7,7 @@ import { logoUrl } from "../../../shared/utils/asset-url";
 
 @Component({
   selector: "app-footer",
+  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: "./footer.html",
   styleUrls: ["./footer.css"]

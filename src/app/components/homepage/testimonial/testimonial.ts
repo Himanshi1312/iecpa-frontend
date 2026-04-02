@@ -5,6 +5,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 
 @Component({
   selector: 'app-testimonial',
+  standalone: true,
   imports: [CommonModule,CarouselModule],
   templateUrl: './testimonial.html',
   styleUrl: './testimonial.css'

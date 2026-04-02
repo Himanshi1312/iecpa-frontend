@@ -11,6 +11,7 @@ import { Inject, PLATFORM_ID } from '@angular/core';
 
 @Component({
   selector: 'app-sidebar',
+  standalone: true,
   imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css'

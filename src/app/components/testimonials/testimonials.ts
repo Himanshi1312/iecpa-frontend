@@ -7,6 +7,7 @@ import { switchMap, BehaviorSubject, of } from "rxjs";
 
 @Component({
   selector: "app-testimonials",
+  standalone: true,
   imports: [CommonModule],
   templateUrl: "./testimonials.html",
   styleUrl: "./testimonials.css",

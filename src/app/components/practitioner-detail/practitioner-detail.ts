@@ -10,6 +10,7 @@ import { DetailPageState } from "../../shared/components/detail-page-state/detai
 
 @Component({
   selector: "app-practitioner-detail",
+  standalone: true,
   imports: [CommonModule, DetailPageState],
   templateUrl: "./practitioner-detail.html",
   styleUrl: "./practitioner-detail.css",

@@ -6,6 +6,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 import { environment } from "../../../../environments/environment.development";
 @Component({
   selector: 'app-publications',
+  standalone: true,
   imports: [CommonModule, RouterLink, CarouselModule],
   templateUrl: './publications.html',
   styleUrl: './publications.css'

@@ -7,6 +7,7 @@ import { switchMap, BehaviorSubject, of } from "rxjs";
 import { storageUrl } from "../../shared/utils/asset-url";
 @Component({
   selector: 'app-image-gallery',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './image-gallery.html',
   styleUrl: './image-gallery.css'

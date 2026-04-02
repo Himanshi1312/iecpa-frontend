@@ -8,6 +8,7 @@ import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 
 @Component({
   selector: 'app-video-testimonials',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './video-testimonials.html',
   styleUrl: './video-testimonials.css'

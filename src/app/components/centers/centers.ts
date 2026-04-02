@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { MemberServices } from "../../services/member-services/member-services";
 import { CommonModule } from "@angular/common";
 import { Observable } from "rxjs";
-import { catchError, debounceTime, distinctUntilChanged, map, shareReplay, tap } from "rxjs/operators";
+import { catchError, debounceTime, distinctUntilChanged, finalize, map, shareReplay, tap } from "rxjs/operators";
 import { switchMap, BehaviorSubject, of } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { ActivatedRoute } from "@angular/router";
@@ -11,6 +11,7 @@ import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: "app-centers",
+  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: "./centers.html",
   styleUrl: "./centers.css",
@@ -22,6 +23,7 @@ export class Centers {
   });
   centers$: Observable<any[]>;
   totalPages = 1;
+  isLoading = true;
   constructor(
     private memberServices: MemberServices,
     private route: ActivatedRoute,
@@ -51,6 +53,10 @@ export class Centers {
         return prev.search === curr.search && prev.page === curr.page;
       }),
 
+      tap(() => {
+        this.isLoading = true;
+      }),
+
       switchMap(({ page, search }) =>
         this.memberServices.getCentersData(page, search).pipe(
           tap((res: any) => {
@@ -66,6 +72,9 @@ export class Centers {
           catchError((error) => {
             console.log("Error:", error);
             return of([]);
+          }),
+          finalize(() => {
+            this.isLoading = false;
           })
         )
       ),

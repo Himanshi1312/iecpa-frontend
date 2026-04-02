@@ -8,6 +8,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 
 @Component({
   selector: 'app-videos',
+  standalone: true,
   imports: [CommonModule, CarouselModule],
   templateUrl: './videos.html',
   styleUrl: './videos.css'

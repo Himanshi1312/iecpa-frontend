@@ -9,6 +9,7 @@ import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: 'app-event-detail',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './event-detail.html',
   styleUrl: './event-detail.css'

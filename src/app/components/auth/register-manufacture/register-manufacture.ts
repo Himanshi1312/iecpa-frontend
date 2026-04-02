@@ -247,14 +247,15 @@ export class RegisterManufacture implements OnInit {
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       const invalidIssues = getValidationIssues(this.contactForm);
-      if (invalidIssues.length > 0) {
-        const message = invalidIssues
-          .map(({ field, errorKey, reason }) => `${field}: ${errorKey} (${reason})`)
-          .join(" | ");
-        this.toastr.error(message, "Error");
-      } else {
-        this.toastr.error("Please correct the highlighted fields.", "Error");
-      }
+      console.log("Validation issues:", invalidIssues);
+      // if (invalidIssues.length > 0) {
+      //   const message = invalidIssues
+      //     .map(({ field, errorKey, reason }) => `${field}: ${errorKey} (${reason})`)
+      //     .join(" | ");
+      //   this.toastr.error(message, "Error");
+      // } else {
+      //   this.toastr.error("Please correct the highlighted fields.", "Error");
+      // }
       return;
     }
 

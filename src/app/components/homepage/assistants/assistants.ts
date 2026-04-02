@@ -6,6 +6,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 
 @Component({
   selector: 'app-assistants',
+  standalone: true,
   imports: [CommonModule, RouterLink, CarouselModule],
   templateUrl: './assistants.html',
   styleUrl: './assistants.css'

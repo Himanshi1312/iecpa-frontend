@@ -18,6 +18,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet, GlobalLoaderComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'

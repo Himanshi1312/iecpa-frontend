@@ -128,7 +128,8 @@
                                     </div>
                                 </div>
                                 <!-- Pagination section -->
-                                <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
+                                <nav *ngIf="!isLoadingUpcoming && (searchState$ | async) as state"
+                                    aria-label="Page navigation">
                                     <ul class="pagination justify-content-center">
 
 
@@ -222,7 +223,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <nav *ngIf="searchState$ | async as state" aria-label="Page navigation">
+                                <nav *ngIf="!isLoadingPast && (searchState$ | async) as state"
+                                    aria-label="Page navigation">
                                     <ul class="pagination justify-content-center">
 
 

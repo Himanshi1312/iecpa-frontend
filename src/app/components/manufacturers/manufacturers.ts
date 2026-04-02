@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { MemberServices } from '../../services/member-services/member-services';
-import { catchError, map, shareReplay, tap, debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { catchError, finalize, map, shareReplay, tap, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Observable, of, BehaviorSubject, switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { storageUrl } from '../../shared/utils/asset-url';
 
 @Component({
   selector: 'app-manufacturers',
+  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './manufacturers.html',
   styleUrl: './manufacturers.css'
@@ -19,11 +20,17 @@ export class Manufacturers {
   });
   manufacturers$: Observable<any[]> = of([]);
   totalPages = 1;
+  isLoading = true;
 
   constructor(private memberServices: MemberServices) {
     this.manufacturers$ = this.searchState$.pipe(
       debounceTime(200),
-      distinctUntilChanged((prev, curr) => prev.search === curr.search),
+      distinctUntilChanged((prev, curr) => {
+        return prev.search === curr.search && prev.page === curr.page;
+      }),
+      tap(() => {
+        this.isLoading = true;
+      }),
 
       switchMap(({ page, search }) =>
         this.memberServices.getManufacturersData(page, search).pipe(
@@ -37,7 +44,10 @@ export class Manufacturers {
               image: storageUrl(member.image),
             }))
           ),
-          catchError((error) => of([]))
+          catchError((error) => of([])),
+          finalize(() => {
+            this.isLoading = false;
+          })
         )
       ),
       shareReplay(1)

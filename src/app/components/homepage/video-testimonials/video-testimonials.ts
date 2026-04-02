@@ -6,6 +6,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 @Component({
   selector: 'app-video-testimonials',
+  standalone: true,
   imports: [CommonModule, CarouselModule],
   templateUrl: './video-testimonials.html',
   styleUrl: './video-testimonials.css'

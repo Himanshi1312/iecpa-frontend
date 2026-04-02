@@ -46,7 +46,8 @@
                       data-id="d533c9f" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                       data-widget_type="elementskit-video.default">
                       <div class="elementor-widget-container video-thumbnail-box">
-                        <img [src]="getYoutubeThumbnail(video.image)" [alt]="video.name">
+                        <img [src]="getYoutubeThumbnail(video.image)" [alt]="video.name"
+                          loading="lazy" decoding="async">
                       </div>
                     </div>
                   </div>

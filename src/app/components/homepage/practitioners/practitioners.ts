@@ -6,6 +6,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 
 @Component({
   selector: 'app-practitioners',
+  standalone: true,
   imports: [CommonModule, RouterLink, CarouselModule],
   templateUrl: './practitioners.html',
   styleUrl: './practitioners.css'

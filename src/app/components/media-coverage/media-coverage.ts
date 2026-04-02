@@ -8,6 +8,7 @@ import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 
 @Component({
   selector: 'app-media-coverage',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './media-coverage.html',
   styleUrl: './media-coverage.css'

@@ -8,6 +8,7 @@ import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: 'app-success-article',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './success-article.html',
   styleUrl: './success-article.css'

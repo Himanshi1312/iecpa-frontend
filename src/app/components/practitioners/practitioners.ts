@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
-import { catchError, map, shareReplay, tap } from "rxjs/operators";
+import { catchError, finalize, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
@@ -9,6 +9,7 @@ import { storageUrl } from "../../shared/utils/asset-url";
 
 @Component({
   selector: "app-practitioners",
+  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: "./practitioners.html",
   styleUrl: "./practitioners.css",
@@ -20,6 +21,7 @@ export class Practitioners {
   });
   practitioners$: Observable<any[]> = of([]);
   totalPages = 1;
+  isLoading = true;
 
   constructor(private memberServices: MemberServices) {
     this.practitioners$ = this.searchState$.pipe(
@@ -28,7 +30,9 @@ export class Practitioners {
       distinctUntilChanged((prev, curr) => {
          return prev.search === curr.search && prev.page === curr.page;
       }),
-
+      tap(() => {
+        this.isLoading = true;
+      }),
 
       switchMap(({ page, search }) =>
         this.memberServices.getPractitionersData(page, search).pipe(
@@ -41,7 +45,10 @@ export class Practitioners {
               image: storageUrl(member.image),
             }))
           ),
-          catchError(() => of([]))
+          catchError(() => of([])),
+          finalize(() => {
+            this.isLoading = false;
+          })
         )
       ),
 

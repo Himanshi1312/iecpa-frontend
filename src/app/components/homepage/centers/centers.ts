@@ -6,6 +6,7 @@ import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
 
 @Component({
   selector: 'app-centers',
+  standalone: true,
   imports: [CommonModule, RouterLink, CarouselModule],
   templateUrl: './centers.html',
   styleUrl: './centers.css'

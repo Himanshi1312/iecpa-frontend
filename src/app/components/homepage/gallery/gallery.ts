@@ -5,6 +5,7 @@ import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-gallery',
+  standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './gallery.html',
   styleUrl: './gallery.css'

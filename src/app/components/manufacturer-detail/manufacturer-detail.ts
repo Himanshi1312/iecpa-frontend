@@ -10,6 +10,7 @@ import { DetailPageState } from "../../shared/components/detail-page-state/detai
 
 @Component({
   selector: "app-manufacturer-detail",
+  standalone: true,
   imports: [CommonModule, DetailPageState],
   templateUrl: "./manufacturer-detail.html",
   styleUrl: "./manufacturer-detail.css",
