@@ -26,9 +26,7 @@
         <div class="col-lg-4 col-md-6" *ngIf="data$ | async as footerData">
           <img class="ata-site-logo-img elementor-animation-" [src]="footerData?.image" width="80" alt="default-logo" />
           <p class="mt-3">
-            The International External Counterpulsation Association (IECPA) was foundered by Dr Rakesh Mohanlall (Doctor
-            of Technology in Cardiovascular Perfusion) of South Africa in 2019. The first part of the venture was to
-            unite the ECP practitioners from all parts of the world in a common goal
+           The International External Counterpulsation Association (IECPA) was founded in 2019 to unite ECP professionals worldwide. We are committed to advancing EECP therapy through education, certification, and global collaboration in non-invasive cardiac care.
           </p>
         </div>
         <div class="col-lg-8 ps-md-5">
@@ -58,13 +56,14 @@
           </div>
           <div class="row">
             <div class="col-lg-3 col-md-6">
-              <h5 class="fw-bold mb-3 text-white">Useful Link</h5>
+              <h5 class="fw-bold mb-3 text-white">Quick Link</h5>
               <ul class="list-unstyled footer-links d-flex flex-column gap-2">
-                <li><a routerLink="/about-us">About</a></li>
-                <li><a routerLink="/publications">Publication</a></li>
+                <li><a routerLink="/">Home</a></li>
+                <li><a routerLink="/about-us">About IECPA</a></li>
+                <li><a routerLink="/publications">Publications</a></li>
                 <li><a routerLink="/video-gallery">Video Gallery</a></li>
-                <li><a routerLink="/blogs">Blogs</a></li>
-                <li><a routerLink="/contact-us">Contact</a></li>
+                <li><a routerLink="/blogs">Blogs & Articles</a></li>
+                <li><a routerLink="/contact-us">Contact Us</a></li>
               </ul>
             </div>
             <div class="col-lg-3 col-md-6">
@@ -73,10 +72,11 @@
                 <li><a routerLink="/practitioners">IECPA Practitioners</a></li>
                 <li><a routerLink="/assistants">IECPA Assistants</a></li>
                 <li><a routerLink="/manufacturers">IECPA Manufacturers</a></li>
+                <li><a href="#" data-bs-toggle="modal" data-bs-target="#joinnow">Become a Member</a></li>
               </ul>
             </div>
             <div class="col-lg-6 col-md-6">
-              <h5 class="fw-bold mb-3 text-white">Contact Us</h5>
+              <h5 class="fw-bold mb-3 text-white">Contact Information</h5>
               <div class="d-flex align-items-center mb-3 gap-2" *ngIf="data$ | async as footerData">
                 <i aria-hidden="true" class="elementkit-infobox-icon fas fa-envelope"></i>
                 <div>
@@ -86,7 +86,7 @@
               <div class="d-flex align-items-center mb-3 gap-2" *ngIf="data$ | async as footerData">
                 <i class="fas fa-phone"></i>
                 <div>
-                  <h6 class="mb-0 text-white"><a [href]="'tel:' + footerData?.mobile">{{footerData?.mobile}}</a></h6>
+                  <h6 class="mb-0 text-white"><a [href]="'tel:' + footerData?.mobile">{{footerData?.country_code}} {{footerData?.mobile}}</a></h6>
                 </div>
               </div>
               <div class="d-flex align-items-center mb-3 gap-2" *ngIf="data$ | async as footerData">

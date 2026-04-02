@@ -12,7 +12,7 @@
             data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
             <div class="elementor-widget-container">
               <h3 class="elementor-heading-title elementor-size-default"><img width="24" height="24"
-                  src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt="" class="me-3">Need some help?</h3>
+                  src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt="" class="me-3">Get in Touch</h3>
             </div>
           </div>
           <div
@@ -21,8 +21,9 @@
             data-widget_type="heading.default">
             <div class="elementor-widget-container">
               <h2 class="elementor-heading-title elementor-size-default">
-                Send us your query, we’ll Reply soon
+                Have a Query? We’re Here to Help
               </h2>
+              <p>Reach out to IECPA for membership, collaboration, or general enquiries. Our team will get back to you as soon as possible.</p>
             </div>
           </div>
         </div>
@@ -40,8 +41,8 @@
                       <div class="row justify-content-md-end justify-content-start">
                         <div class="col-3"> <i aria-hidden="true"
                             class="icon icon-user elementskit-submenu-indicator"></i> </div>
-                        <div class="col-9 ms-md-5"> <span> Call Now</span> <a [href]="'tel:' + (data?.mobile || '')">{{
-                            data?.mobile }}</a> </div>
+                        <div class="col-9 ms-md-5"> <span> Call Us</span> <a [href]="'tel:' + (data?.mobile || '')">
+                          {{data?.country_code}} {{data?.mobile }}</a> </div>
                       </div>
                     </li>
                     <li>
@@ -55,7 +56,7 @@
                     <li>
                       <div class="row justify-content-md-end justify-content-start">
                         <div class="col-3"> <i class="icon icon-map elementskit-submenu-indicator"></i> </div>
-                        <div class="col-9 ms-md-5"> <span> Address Here</span> <a
+                        <div class="col-9 ms-md-5"> <span> Address</span> <a
                             href="https://maps.app.goo.gl/zynVUCbCSp67twNH9">
                             {{ data?.address }}
                           </a>
@@ -84,43 +85,50 @@
       </div>
       <div class="col-md-4">
         <div class="contact-form">
-          <h4 class="mb-3">Book An Appointment</h4>
+          <h4 class="mb-3">Send Your Enquiry</h4>
           <form #contactForm="ngForm" (ngSubmit)="submitForm(contactForm)" novalidate>
             <div class="row">
               <div class="form-group col-md-12 mb-4">
                 <input type="text" name="name" [(ngModel)]="contact.name" class="form-control"
-                  placeholder="Enter Your Name" required maxlength="50" #name="ngModel" />
-                <div class="text-danger" *ngIf="name.invalid && name.touched">
+                  placeholder="Full Name" required maxlength="50" #name="ngModel" />
+                <div class="text-danger" *ngIf="name.invalid && (name.touched || name.dirty || contactForm.submitted)">
                   Name is required
                 </div>
               </div>
               <div class="form-group col-md-12 mb-4">
                 <input type="email" name="email" [(ngModel)]="contact.email" class="form-control"
-                  placeholder="Enter Your Email" required maxlength="50" email #email="ngModel"
+                  placeholder="Email Address" required maxlength="50" email #email="ngModel"
                   pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" />
-                <div class="text-danger" *ngIf="email.invalid && email.touched">
+                <div class="text-danger" *ngIf="email.invalid && (email.touched || email.dirty || contactForm.submitted)">
                   Enter a valid email address.
                 </div>
               </div>
-              <div class="form-group col-md-12 mb-4">
-                <input type="text" name="phone" [(ngModel)]="contact.mobile" class="form-control"
-                  placeholder="Enter Your Number" required maxlength="20"
-                  pattern="^\+?(\d{1,3})?[-.\s]?(\(?\d{3}\)?[-.\s]?)?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$"
-                  #phone="ngModel" />
-                <div class="text-danger" *ngIf="phone.invalid && phone.touched">
-                  Phone is required and must be a valid number.
-                </div>
+              <div class="form-group col-md-12 mb-4" [formGroup]="formData">
+                <ngx-intl-tel-input [cssClass]="'form-control custom'"
+                              [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                              [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                              [selectFirstCountry]="true" [phoneValidation]="true" formControlName="mobile">
+                            </ngx-intl-tel-input>
+               <div class="text-danger mt-1"
+                  *ngIf="formData.get('mobile')?.errors?.['required'] && (formData.get('mobile')?.touched || contactForm.submitted)">
+                           Mobile number is required
+                        </div>
+                        <div class="text-danger mt-1"
+                  *ngIf="formData.get('mobile')?.errors?.['validatePhoneNumber'] && (formData.get('mobile')?.dirty || formData.get('mobile')?.touched)">
+                           Mobile number must contain 7 to 15 digits
+                        </div>
               </div>
               <div class="form-group col-md-12 mb-4">
                 <textarea name="msg" [(ngModel)]="contact.message" class="form-control" rows="5" maxlength="200"
-                  placeholder="Write Message.." required #msg="ngModel"></textarea>
-                <div class="text-danger" *ngIf="msg.invalid && msg.touched">
+                  placeholder="Your Message" required #msg="ngModel"></textarea>
+                <div class="text-danger" *ngIf="msg.invalid && (msg.touched || msg.dirty || contactForm.submitted)">
                   Message is required (max 2000 characters).
                 </div>
               </div>
               <div class="col-md-12 form-btn page-btn">
                 <button type="submit" class="btn w-100">
-                  Submit Now
+                  Submit Enquiry
                 </button>
               </div>
             </div>

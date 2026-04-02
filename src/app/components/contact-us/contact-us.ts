@@ -4,17 +4,22 @@ import { HomeServices } from "../../services/home-services/home-services";
 import { catchError, map } from "rxjs/operators";
 import { of } from "rxjs";
 import { ToastrService } from "ngx-toastr";
-import { FormsModule, NgForm } from '@angular/forms';
-
+import { FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NgxIntlTelInputModule } from "ngx-intl-tel-input";
+import { CountryISO, SearchCountryField } from "ngx-intl-tel-input";
+import { FormControl } from "@angular/forms";
+import { FormGroup } from "@angular/forms";
 @Component({
   selector: 'app-contact-us',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, NgxIntlTelInputModule],
   templateUrl: './contact-us.html',
   styleUrl: './contact-us.css'
 })
 export class ContactUs {
   data: any = null;
+  SearchCountryField = SearchCountryField;
+  CountryISO = CountryISO;
 
   constructor(
     private homeServices: HomeServices,
@@ -22,12 +27,20 @@ export class ContactUs {
   ) {
     this.fetchData();
   }
+  formData = new FormGroup({
+    mobile : new FormControl(null , [Validators.required]),
+    name : new FormControl(null, [Validators.required]),
+    email : new FormControl(null, [Validators.required, Validators.email]),
+    message : new FormControl(null, [Validators.required]),
+    country_code : new FormControl(null)
+  });
 
   contact = {
-    name: "",
-    email: "",
-    mobile: "",
-    message: ""
+    name: this.formData.get('name')?.value || '',
+    email: this.formData.get('email')?.value || '',
+    mobile: this.formData.get('mobile')?.value || '',
+    message: this.formData.get('message')?.value || '',
+    country_code: this.formData.get('country_code')?.value || '',
   };
 
   fetchData(): void {
@@ -48,11 +61,27 @@ export class ContactUs {
   }
 
   submitForm(form: NgForm): void {
+    const mobileValue : any = this.formData.get('mobile')?.value;
+
+   if (mobileValue) {
+    this.contact.mobile = mobileValue?.number || '';
+    this.contact.country_code = mobileValue?.dialCode || '';
+  }
+
+    console.log(mobileValue);
+    if(form.invalid) {
+       this.formData.markAllAsTouched();
+       return;
+    }
+
     if (form.valid) {
       this.homeServices.contactForm(this.contact).subscribe({
         next: (res) => {
           this.toastr.success("Your message has been sent!", "Success");
           form.resetForm();
+          this.formData.patchValue({ mobile: null});
+          this.formData.get('mobile')?.markAsUntouched();
+          this.formData.get('mobile')?.markAsPristine();
         },
         error: (err) => {
           console.error("Contact form error:", err);
