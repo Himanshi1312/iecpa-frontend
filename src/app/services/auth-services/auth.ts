@@ -4,7 +4,7 @@ import { tap, delay, map } from "rxjs/operators";
 import { HttpClient } from "@angular/common/http";
 import { HttpHeaders } from "@angular/common/http";
 import { catchError } from "rxjs/operators";
-import { environment } from "../../../environments/environment.development";
+import { environment } from "../../../environments/environment";
 
 @Injectable({
   providedIn: "root",

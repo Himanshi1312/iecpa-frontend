@@ -2,8 +2,8 @@ import { Component } from "@angular/core";
 import { MemberServices } from "../../services/member-services/member-services";
 import { CommonModule } from "@angular/common";
 import { Observable } from "rxjs";
-import { catchError, debounceTime, distinctUntilChanged, finalize, map, shareReplay, tap } from "rxjs/operators";
-import { switchMap, BehaviorSubject, of } from "rxjs";
+import { catchError, debounceTime, distinctUntilChanged, finalize, map, shareReplay, tap, skip, take } from "rxjs/operators";
+import { switchMap, BehaviorSubject, of, merge } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { ActivatedRoute } from "@angular/router";
 import { Meta, Title } from "@angular/platform-browser";
@@ -32,8 +32,7 @@ export class Centers {
   ) {
     // SEO metadata setup
     this.route.data.subscribe(({ metaData }) => {
-      const data = metaData.response;
-      console.log("centers", data);
+      const data = metaData?.response ?? {};
       this.titleService.setTitle(data.meta_title || "Default Title");
 
       this.meta.addTags([
@@ -45,8 +44,10 @@ export class Centers {
       ]);
     });
 
-    this.centers$ = this.searchState$.pipe(
-      debounceTime(200),
+    this.centers$ = merge(
+      this.searchState$.pipe(take(1)),
+      this.searchState$.pipe(skip(1), debounceTime(200))
+    ).pipe(
 
       distinctUntilChanged((prev, curr) => {
         if (curr.search === "") return false;

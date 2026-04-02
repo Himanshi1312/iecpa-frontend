@@ -20,7 +20,7 @@ import { Observable, of } from "rxjs";
 import { catchError, map, shareReplay, startWith, tap } from "rxjs/operators";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { Payment as PaymentService } from "../../../services/payment-services/payment";
-import { environment } from "../../../../environments/environment.development";
+import { environment } from "../../../../environments/environment";
 import { ToastrService } from "ngx-toastr";
 import { Router } from "@angular/router";
 import { storageUrl } from "../../../shared/utils/asset-url";

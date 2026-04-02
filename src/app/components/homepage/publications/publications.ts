@@ -3,7 +3,7 @@ import { Observable } from "rxjs";
 import { CommonModule } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { OwlOptions, CarouselModule } from 'ngx-owl-carousel-o';
-import { environment } from "../../../../environments/environment.development";
+import { environment } from "../../../../environments/environment";
 @Component({
   selector: 'app-publications',
   standalone: true,

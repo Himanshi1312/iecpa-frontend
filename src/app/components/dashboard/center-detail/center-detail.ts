@@ -13,7 +13,7 @@ import { NgSelectModule } from "@ng-select/ng-select";
 import { ToastrService } from "ngx-toastr";
 import { NgxIntlTelInputModule, SearchCountryField, CountryISO } from "ngx-intl-tel-input";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
-import { environment } from "../../../../environments/environment.development";
+import { environment } from "../../../../environments/environment";
 import { storageUrl } from "../../../shared/utils/asset-url";
 import {
   applyPhoneValidationState,

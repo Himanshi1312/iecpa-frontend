@@ -10,7 +10,7 @@ import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
 import { Observable, of } from "rxjs";
 import { catchError, map } from "rxjs/operators";
-import { environment } from "../../../../environments/environment.development";
+import { environment } from "../../../../environments/environment";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { NgSelectModule } from "@ng-select/ng-select";
 import { HomeServices } from "../../../services/home-services/home-services";

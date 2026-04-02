@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { MemberServices } from '../../services/member-services/member-services';
-import { catchError, finalize, map, shareReplay, tap, debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { Observable, of, BehaviorSubject, switchMap } from 'rxjs';
+import { catchError, finalize, map, shareReplay, tap, debounceTime, distinctUntilChanged, skip, take } from 'rxjs/operators';
+import { Observable, of, BehaviorSubject, switchMap, merge } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { storageUrl } from '../../shared/utils/asset-url';
 
@@ -23,8 +23,10 @@ export class Manufacturers {
   isLoading = true;
 
   constructor(private memberServices: MemberServices) {
-    this.manufacturers$ = this.searchState$.pipe(
-      debounceTime(200),
+    this.manufacturers$ = merge(
+      this.searchState$.pipe(take(1)),
+      this.searchState$.pipe(skip(1), debounceTime(200))
+    ).pipe(
       distinctUntilChanged((prev, curr) => {
         return prev.search === curr.search && prev.page === curr.page;
       }),

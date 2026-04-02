@@ -2,7 +2,7 @@ import { HttpInterceptorFn, HttpRequest, HttpResponse } from '@angular/common/ht
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { ngrokInterceptor } from './ngrok-interceptor';
 
 describe('ngrokInterceptor', () => {
