@@ -342,55 +342,176 @@
     }
 }
 
-/* Fix icon + content alignment */
-.about-info-item .elementskit-infobox,
-.our-facility-item .elementskit-infobox {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+/* --- Vision / Mission / Value Tabs Section Fix --- */
+
+/* 1. Tab Content Visibility - Use standard Elementor behavior without !important if possible */
+.e-n-tabs-content > [role="tabpanel"]:not(.e-active) {
+    display: none;
 }
 
-/* Icon container */
+.e-n-tabs-content > [role="tabpanel"].e-active {
+    display: block !important;
+    padding: 20px 0 !important;
+}
+
+/* 2. Pair Container (Image + List) - Side-by-Side */
+.elementor-element-544b31e, 
+.elementor-element-189e6c0, 
+.elementor-element-2fbf6cf {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 40px !important;
+    width: 100% !important;
+}
+
+/* 3. Column Sizing */
+.elementor-element-dfeff71, .elementor-element-bbb3d42, .elementor-element-c691897 {
+    width: 40% !important;
+    flex: 0 0 40% !important;
+}
+
+.elementor-element-cb1d974, .elementor-element-fe99c2b, .elementor-element-3788ffb {
+    width: 55% !important;
+    flex: 0 0 55% !important;
+}
+
+/* 4. Icon List Fixes (Icons alignment) */
+.elementor-icon-list-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 15px !important;
+}
+
+/* 
+ * Check icon alignment fix:
+ * The SVG already contains a circle and a checkmark.
+ * We just need to color it and center it perfectly.
+ */
+.elementor-icon-list-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    width: 26px !important; /* Slightly larger container to prevent clipping */
+    height: 26px !important;
+    margin-top: 2px !important;
+    background: transparent !important;
+    overflow: visible !important; /* Ensure SVG edges aren't cut */
+}
+
+.elementor-icon-list-icon svg {
+    width: 24px !important; /* Size the SVG correctly */
+    height: 24px !important;
+    color: #3A56DB !important; 
+    fill: #3A56DB !important;
+    overflow: visible !important;
+}
+
+/* Ensure the checkmark hole inside the SVG shows as white */
+.elementor-icon-list-icon svg path {
+    fill: currentColor !important;
+}
+
+.elementor-icon-list-text {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    color: #444 !important;
+}
+
+/* 6. Mobile Responsiveness */
+@media (max-width: 768px) {
+    .elementor-element-544b31e, 
+    .elementor-element-189e6c0, 
+    .elementor-element-2fbf6cf {
+        flex-direction: column !important; /* Stack on mobile */
+        gap: 30px !important;
+    }
+
+    .elementor-element-dfeff71, .elementor-element-bbb3d42, .elementor-element-c691897,
+    .elementor-element-cb1d974, .elementor-element-fe99c2b, .elementor-element-3788ffb {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+}
+
+/* Tab Heading Styling Fix */
+.e-n-tabs-heading {
+    margin-bottom: 20px !important;
+}
+
+.e-n-tab-title {
+    font-weight: 600 !important;
+}
+/* Target the icon container specifically within icon boxes to ensure perfect centering */
 .about-info-item .elementskit-info-box-icon,
 .our-facility-item .elementskit-info-box-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-
-    flex-shrink: 0; /* Prevent shrinking */
-    padding: 0;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important; /* Remove padding that causes off-center icons */
+    margin: 0 auto 15px !important; /* Center horizontally and add space below */
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
 }
 
-/* Icon inside */
+/* Desktop sizing */
+.about-info-item .elementskit-info-box-icon {
+    width: 80px !important;
+    height: 80px !important;
+}
+
+.our-facility-item .elementskit-info-box-icon {
+    width: 60px !important;
+    height: 60px !important;
+}
+
+/* Ensure icons (SVG or FontAwesome) inside the container are perfectly centered */
 .about-info-item .elementskit-info-box-icon svg,
-.our-facility-item .elementskit-info-box-icon svg {
-    width: 32px;
-    height: 32px;
-    display: block;
+.about-info-item .elementskit-info-box-icon i,
+.our-facility-item .elementskit-info-box-icon svg,
+.our-facility-item .elementskit-info-box-icon i {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    line-height: 1 !important;
+    width: auto !important; /* Let them size naturally or by font-size */
+    height: auto !important;
 }
 
-/* Mobile layout */
+/* Mobile layout overrides (max-width: 767px) */
 @media (max-width: 767px) {
     .about-info-item .elementskit-infobox,
     .our-facility-item .elementskit-infobox {
-        flex-direction: column;
-        text-align: center;
-        align-items: center;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
     }
 
-    .about-info-item .elementskit-info-box-icon,
-    .our-facility-item .elementskit-info-box-icon {
-        margin-bottom: 10px;
+    .about-info-item .elementskit-info-box-icon {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 28px !important;
+        margin-bottom: 10px !important;
     }
-}
-@media (max-width: 767px) {
-   .about-info-item .elementskit-info-box-icon {
-    font-size: 28px;
-    padding: 16px 9px 16px 14px;
-    width: 60px;
-  }
+    
+    .our-facility-item .elementskit-info-box-icon {
+        width: 50px !important;
+        height: 50px !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* Ensure the header container doesn't force left alignment */
+    .about-info-item .elementskit-box-header,
+    .our-facility-item .elementskit-box-header {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
 }

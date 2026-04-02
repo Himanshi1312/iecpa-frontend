@@ -10,5 +10,9 @@ import { PartnerSliderComponent } from "../shared/partner-slider/partner-slider"
   styleUrl: './about-us.css'
 })
 export class AboutUs {
+  activeTab: number = 1;
 
+  setActiveTab(tabIndex: number) {
+    this.activeTab = tabIndex;
+  }
 }
