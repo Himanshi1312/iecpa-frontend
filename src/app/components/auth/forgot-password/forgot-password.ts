@@ -6,9 +6,10 @@ import {
   ReactiveFormsModule,
 } from "@angular/forms";
 import { Auth } from "../../../services/auth-services/auth";
-import { Router , RouterLink} from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { CommonModule } from "@angular/common";
+import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
 
 @Component({
   selector: "app-forgot-password",
@@ -26,7 +27,7 @@ export class ForgotPassword implements OnInit {
     private router: Router,
     private cdr: ChangeDetectorRef,
     private toastr: ToastrService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.formData = new FormGroup({
@@ -59,19 +60,12 @@ export class ForgotPassword implements OnInit {
           this.router.navigate(["/login"]);
         },
         error: (error) => {
-          const errors = error.error.errors;
-
-          if (errors && typeof errors === "object") {
-            for (const field in errors) {
-              if (Array.isArray(errors[field])) {
-                errors[field].forEach((msg: string) => {
-                  this.toastr.error(msg, "Error");
-                });
-              }
-            }
-          } else {
-            this.toastr.error("Failed to send reset link.", "Error");
-          }
+          showApiValidationErrors(
+            this.toastr,
+            error,
+            "Failed to send reset link.",
+            "Error"
+          );
         },
       });
     } else {

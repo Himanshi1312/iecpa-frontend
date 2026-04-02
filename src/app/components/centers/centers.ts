@@ -52,7 +52,6 @@ export class Centers {
         if (curr.search === "") return false;
         return prev.search === curr.search && prev.page === curr.page;
       }),
-
       tap(() => {
         this.isLoading = true;
       }),

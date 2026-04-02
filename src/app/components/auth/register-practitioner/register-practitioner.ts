@@ -30,6 +30,7 @@ import {
   syncPhoneCountryCode,
 } from "../../../shared/utils/phone-utils";
 import { getValidationIssues } from "../../../shared/utils/validation-utils";
+import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
 
 
 @Component({
@@ -59,7 +60,7 @@ export class RegisterPractitionerComponent implements OnInit {
     private toastr: ToastrService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
-   
+
   formatFieldName(field: string): string {
     return field
       .split('_')
@@ -106,8 +107,8 @@ export class RegisterPractitionerComponent implements OnInit {
       centre_country_code_meta: [null],
       centre_address: ["", Validators.required],
       centre_image: [null, [Validators.required, this.imageValidator]],
-      doctorProfile: ["", Validators.required],
-      otherInfo: [""],
+      doctor_profile: ["", Validators.required],
+      other_info: [""],
     });
 
     this.contactForm.get("mobile")?.valueChanges.subscribe(() => {
@@ -290,6 +291,15 @@ export class RegisterPractitionerComponent implements OnInit {
     appendPhoneField("centre_contact", "centre_contact", "centre_country_code", "centre_country_code_meta");
 
     Object.entries(this.contactForm.value).forEach(([key, value]) => {
+      if (key === "doctor_profile") {
+        if (typeof value === "string" || value instanceof Blob) {
+          formData.append("brief_profile", value);
+        } else if (value !== null && value !== undefined) {
+          formData.append("brief_profile", JSON.stringify(value));
+        }
+        return;
+      }
+
       if (
         ["mobile", "country_code", "whatsapp_no", "whatsapp_country_code", "centre_contact", "centre_country_code"].includes(key)
         || ["country_code_meta", "whatsapp_country_code_meta", "centre_country_code_meta"].includes(key)
@@ -330,15 +340,12 @@ export class RegisterPractitionerComponent implements OnInit {
             }, 200);
           }
         } else {
-          const errors = response?.error?.error?.errors;
-          if (errors) {
-            Object.keys(errors).forEach((field) => {
-              const cleanFieldName = this.formatFieldName(field); // <-- FIX APPLIED
-              this.toastr.error(errors[field][0], cleanFieldName);
-            });
-          } else {
-            this.toastr.error("Unknown error occurred", "Error");
-          }
+          showApiValidationErrors(
+            this.toastr,
+            response,
+            "Unknown error occurred",
+            "Error"
+          );
         }
       }
     });

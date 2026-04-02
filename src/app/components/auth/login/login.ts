@@ -9,6 +9,7 @@ import { Auth } from "../../../services/auth-services/auth";
 import { Router, RouterLink } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { CommonModule } from "@angular/common";
+import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
 
 @Component({
   selector: "app-login",
@@ -75,38 +76,12 @@ export class LoginComponent implements OnInit {
         },
         error: (error) => {
           console.log("Login error:", error);
-
-          const apiErrors = error?.error?.errors;
-
-          // Case A: Laravel/.NET model validation errors
-          if (apiErrors && typeof apiErrors === "object") {
-            for (const field in apiErrors) {
-              if (Array.isArray(apiErrors[field])) {
-                apiErrors[field].forEach((msg: string) => {
-                  this.toastr.error("Please fill all required fields correctly.", "Error");
-                  console.log(msg);
-                });
-              }
-            }
-            return;
-          }
-
-          // Case B: error.error contains a simple string message
-          if (typeof error?.error === "string") {
-            this.toastr.error("Please fill all required fields correctly.", "Error");
-            console.log(error.error);
-            return;
-          }
-
-          // Case C: error.message available
-          if (error?.message) {
-            this.toastr.error("Please enter valid information", "Error");
-            console.log(error.message);
-            return;
-          }
-
-          // Default fallback
-          this.toastr.error("Invalid Credentials", "Error");
+          showApiValidationErrors(
+            this.toastr,
+            error,
+            "Invalid Credentials",
+            "Error"
+          );
         },
       });
     } else {

@@ -1,0 +1,50 @@
+<div class="profile-shell">
+  <aside class="profile-card">
+    <div class="profile-card-media">
+      <img *ngIf="activeImage" [src]="activeImage" [alt]="activeImageAlt" class="profile-avatar" />
+      <div *ngIf="!activeImage" class="profile-avatar profile-avatar-empty">
+        No image available
+      </div>
+    </div>
+  </aside>
+
+  <section class="details-card">
+    <div class="details-card-header">
+      <p class="eyebrow" *ngIf="heading">{{ heading }}</p>
+      <h1>{{ title }}</h1>
+      <p class="details-intro" *ngIf="subtitle">{{ subtitle }}</p>
+    </div>
+
+    <div class="tab-bar" role="tablist" aria-label="Profile tabs">
+      <button *ngFor="let tab of tabs; trackBy: trackByTabId" type="button" class="tab-button" role="tab"
+        [class.active]="tab.id === activeTabId" [attr.aria-selected]="tab.id === activeTabId"
+        (click)="setActiveTab(tab.id)">
+        {{ tab.label }}
+      </button>
+    </div>
+
+    <div class="tab-panel" role="tabpanel">
+      <ng-container *ngIf="activeTab as tab">
+        <div class="detail-table" *ngIf="tab.fields.length; else emptyTabState">
+          <div class="detail-section-title">{{ tab.label }}</div>
+          <div class="detail-row" *ngFor="let field of tab.fields; trackBy: trackByField">
+            <div class="detail-label">{{ field.label }}</div>
+            <div class="detail-value" [ngSwitch]="field.kind || 'text'">
+              <span *ngSwitchCase="'text'">{{ field.value }}</span>
+              <a *ngSwitchCase="'link'" [href]="field.value" target="_blank" rel="noopener noreferrer">
+                Click here to open link in map
+              </a>
+              <a *ngSwitchCase="'image'" [href]="field.value" target="_blank" rel="noopener noreferrer">
+                <img [src]="field.value" [alt]="field.label" class="detail-image-preview" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #emptyTabState>
+          <div class="empty-state">{{ tab.emptyMessage || "No details available for this tab." }}</div>
+        </ng-template>
+      </ng-container>
+    </div>
+  </section>
+</div>

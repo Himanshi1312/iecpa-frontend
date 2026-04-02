@@ -11,6 +11,7 @@ import { ActivatedRoute } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ToastrService } from "ngx-toastr";
+import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
 
 @Component({
   selector: "app-change-password",
@@ -28,7 +29,7 @@ export class ChangePassword implements OnInit {
     private authService: Auth,
     private route: ActivatedRoute,
     private toastr: ToastrService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.formData = new FormGroup(
@@ -78,7 +79,9 @@ export class ChangePassword implements OnInit {
           );
           this.formData.reset();
         } else {
-          this.toastr.error(
+          showApiValidationErrors(
+            this.toastr,
+            response?.error,
             response.message || "Password change failed",
             "Error"
           );

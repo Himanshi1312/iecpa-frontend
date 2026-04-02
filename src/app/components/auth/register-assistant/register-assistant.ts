@@ -30,6 +30,7 @@ import {
   syncPhoneCountryCode,
 } from "../../../shared/utils/phone-utils";
 import { getValidationIssues } from "../../../shared/utils/validation-utils";
+import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
 
 @Component({
   selector: "app-register-assistant",
@@ -56,7 +57,7 @@ export class RegisterAssistant {
     private toastr: ToastrService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
-//  max length of contact fields 
+  //  max length of contact fields 
   formatFieldName(field: string): string {
     return field
       .split('_')
@@ -91,8 +92,8 @@ export class RegisterAssistant {
       centre_country_code_meta: [null],
       centre_address: [""],
       centre_image: [null, [Validators.required, this.imageValidator]],
-      doctorProfile: [""],
-      otherInfo: [""],
+      doctor_profile: [""],
+      other_info: [""],
     });
 
     this.contactForm.get("mobile")?.valueChanges.subscribe(() => {
@@ -277,6 +278,15 @@ export class RegisterAssistant {
     appendPhoneField("centre_contact", "centre_contact", "centre_country_code", "centre_country_code_meta");
 
     Object.entries(this.contactForm.value).forEach(([key, value]) => {
+      if (key === "doctor_profile") {
+        if (typeof value === "string" || value instanceof Blob) {
+          formData.append("brief_profile", value);
+        } else if (value !== null && value !== undefined) {
+          formData.append("brief_profile", JSON.stringify(value));
+        }
+        return;
+      }
+
       if (
         ["mobile", "country_code", "whatsapp_no", "whatsapp_country_code", "centre_contact", "centre_country_code"].includes(key)
         || ["country_code_meta", "whatsapp_country_code_meta", "centre_country_code_meta"].includes(key)
@@ -318,15 +328,12 @@ export class RegisterAssistant {
             }, 200);
           }
         } else {
-          const errors = response?.error?.error?.errors;
-          if (errors) {
-            Object.keys(errors).forEach((field) => {
-              const cleanFieldName = this.formatFieldName(field);
-              this.toastr.error(errors[field][0], cleanFieldName);
-            });
-          } else {
-            this.toastr.error("Unknown error occurred", "Error");
-          }
+          showApiValidationErrors(
+            this.toastr,
+            response,
+            "Unknown error occurred",
+            "Error"
+          );
         }
       }
     });

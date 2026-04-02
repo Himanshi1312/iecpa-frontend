@@ -73,7 +73,7 @@ export class ProfileDetail implements OnInit {
   ngOnInit(): void {
     this.profileForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(400)]],
-      doctorProfile: ["", Validators.maxLength(4000)],
+      doctor_profile: ["", Validators.maxLength(4000)],
       business_card_advertisement: [null, [this.imageValidator]],
       contact_person_name: ["", [Validators.maxLength(400)]],
       email: [
@@ -159,7 +159,7 @@ export class ProfileDetail implements OnInit {
         this.profileForm.patchValue(
           {
             name: this.profileData.name,
-            doctorProfile: this.profileData.brief_profile,
+            doctor_profile: this.profileData.brief_profile,
             contact_person_name: this.profileData.contact_person_name,
             email: this.profileData.email,
             mobile: this.profileData.mobile || "",
@@ -369,7 +369,7 @@ export class ProfileDetail implements OnInit {
     formData.append("user_type", this.profileData.user_type);
 
     Object.entries(this.profileForm.value).forEach(([key, value]) => {
-      if (key === "doctorProfile") {
+      if (key === "doctor_profile") {
         formData.append("brief_profile", String(value ?? ""));
         return;
       }

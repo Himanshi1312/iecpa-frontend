@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { HomeServices } from "../../../services/home-services/home-services";
 import { catchError, map, shareReplay } from "rxjs/operators";
 import { Observable, of } from "rxjs";
+import { PartnerSliderComponent } from "../../shared/partner-slider/partner-slider";
 import { CommitteeMembers } from "../committee-members/committee-members";
 import { Assistants } from "../assistants/assistants";
 import { Manufacturers } from "../manufacturers/manufacturers";
@@ -44,6 +45,7 @@ import { storageUrl } from "../../../shared/utils/asset-url";
     VideoTestimonials,
     Testimonial,
     RouterLink,
+    PartnerSliderComponent,
   ],
   templateUrl: "./home.html",
   styleUrls: ["./home.css"],

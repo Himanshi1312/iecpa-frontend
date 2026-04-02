@@ -155,6 +155,7 @@ export class Auth {
         catchError((error) => {
           return of({
             success: false,
+            error,
             message: error.error?.message || "An unknown error occurred",
           });
         })

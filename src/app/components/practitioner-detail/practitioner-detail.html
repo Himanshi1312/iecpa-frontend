@@ -1,146 +1,16 @@
-<app-detail-page-state [isLoading]="isLoading" [isRedirecting]="isRedirecting"
-    loadingMessage="Loading practitioner details...">
-</app-detail-page-state>
-
-<div data-elementor-type="wp-page" data-elementor-id="3835" class="elementor elementor-3835"
-    *ngIf="PractitionerDetail$ | async as practitioner;">
-    <div class="elementor-element elementor-element-4a8f54b e-flex e-con-boxed e-con e-parent" data-id="4a8f54b"
-        data-element_type="container">
-        <div class="e-con-inner">
-            <div class="elementor-element elementor-element-66c134b bg-section page-header e-flex e-con-boxed e-con e-child"
-                data-id="66c134b" data-element_type="container"
-                data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-                <div class="e-con-inner py-0">
-                    <div class="row justify-content-center">
-                        <div class="col-md-8">
-                            <div class="elementor-element elementor-element-e791399 at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                                data-id="e791399" data-element_type="widget"
-                                data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                                data-widget_type="heading.default">
-                                <div class="elementor-widget-container">
-                                    <h1 class="elementor-heading-title elementor-size-default fs-1 mb-1">
-                                        {{practitioner.name}}
-                                    </h1>
-                                    <div class="elementor-element elementor-element-ca7d37e at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                                        data-id="ca7d37e" data-element_type="widget"
-                                        data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
-                                        <div class="elementor-widget-container">
-                                            <p
-                                                class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
-                                                Cardiologist
-                                                <span class="elementor-icon-list-text">
-                                                    ( {{practitioner.user_type | lowercase | titlecase }} )
-                                                    {{practitioner.is_commitee == 1 ? ' ( Committee Member )' :''}}
-                                                </span>
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="elementor-element elementor-element-4ffb559  elementor-widget elementor-widget-elementskit-breadcrumb"
-                                data-id="4ffb559" data-element_type="widget"
-                                data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                                data-widget_type="elementskit-breadcrumb.default">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="elementor-element elementor-element-7185b2e e-flex e-con-boxed e-con e-parent" data-id="7185b2e"
-        data-element_type="container">
-        <div class="e-con-inner py-5 row">
-            <div class="elementor-element elementor-element-a1e7451 e-con-full e-flex e-con e-child col-md-12"
-                data-id="a1e7451" data-element_type="container">
-                <div class="row" data-id="a4f5a1c" data-element_type="container"
-                    data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;}">
-                    <div class="elementor-element elementor-element-fc70a2a e-con-full e-flex e-con e-child col-md-3 pe-0"
-                        data-id="fc70a2a" data-element_type="container">
-                        <div class="elementor-element elementor-element-8970d6f image-anime doctor-sidebar-image at-image-animation at-animation-image-none elementor-widget elementor-widget-image"
-                            data-id="8970d6f" data-element_type="widget"
-                            data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                            data-widget_type="image.default">
-                            <div
-                                class="elementor-widget-container elementor-widget-container rounded-5 rounded-end-0 rounded-bottom-0">
-                                <img fetchpriority="high" decoding="async" width="440" height="545"
-                                    [src]="practitioner.image" class="attachment-full size-full wp-image-1695" alt="">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-9 ps-0">
-                        <div class="elementor-element elementor-element-747a9e2 e-con-full e-flex e-con e-child h-100 rounded-5 elementor-element elementor-element-747a9e2 e-con-full e-flex e-con e-child h-100 rounded-5 rounded-bottom-0 rounded-start-0"
-                            data-id="747a9e2" data-element_type="container"
-                            data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-                            <div class="elementor-element elementor-element-42f691b team-sidebar-body elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list"
-                                data-id="42f691b" data-element_type="widget"
-                                data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                                data-widget_type="icon-list.default">
-                                <div class="elementor-widget-container">
-                                    <ul class="elementor-icon-list-items">
-                                        <li class="elementor-icon-list-item">
-                                            <span class="elementor-icon-list-text"><span>Name:</span><span>
-                                                    {{practitioner.name}}</span>
-                                            </span>
-                                        </li>
-                                        <li class="elementor-icon-list-item">
-                                            <span class="elementor-icon-list-text">
-                                                <span>Position:</span> {{practitioner.user_type | lowercase |
-                                                titlecase }} {{practitioner.is_commitee == 1 ? ' ( Committee Member )' :
-                                                ''}}
-                                            </span>
-                                        </li>
-                                        <li class="elementor-icon-list-item">
-                                            <span class="elementor-icon-list-text"><span>Phone:</span>
-                                                {{practitioner.mobile}}</span>
-                                        </li>
-                                        <li class="elementor-icon-list-item">
-                                            <span
-                                                class="elementor-icon-list-text"><span>E-mail:</span>{{practitioner.email}}</span>
-                                        </li>
-                                        <li class="elementor-icon-list-item">
-                                            <span class="elementor-icon-list-text"><span>Gender:</span>
-                                                {{practitioner.gender}}</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-12">
-                        <div class="elementor-element elementor-element-d41f3cb e-con-full e-flex e-con e-child justify-content-center "
-                            data-id="d41f3cb" data-element_type="container"
-                            data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-            <div class="elementor-element elementor-element-eea782d e-con-full e-flex e-con e-child col-md-12"
-                data-id="eea782d" data-element_type="container" *ngIf="practitioner.brief_profile">
-                <div class="elementor-element elementor-element-8a26a32 e-con-full e-flex e-con e-child"
-                    data-id="8a26a32" data-element_type="container">
-                    <div class="elementor-element elementor-element-3b3360b at-heading-animation at-animation-heading-style-3 elementor-widget elementor-widget-heading"
-                        data-id="3b3360b" data-element_type="widget"
-                        data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                        data-widget_type="heading.default">
-                        <div class="elementor-widget-container">
-                            <h2 class="elementor-heading-title elementor-size-default fs-2 fw-bold">Personal biography
-                            </h2>
-                        </div>
-                    </div>
-                    <div class="elementor-element elementor-element-0875b17  elementor-widget elementor-widget-text-editor"
-                        data-id="0875b17" data-element_type="widget"
-                        data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}"
-                        data-widget_type="text-editor.default">
-                        <div class="elementor-widget-container">
-                            <p>{{practitioner.brief_profile}}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div *ngIf="isLoading" class="container py-5 text-center">
+  {{ loadingMessage }}
 </div>
+
+<div *ngIf="isRedirecting" class="container py-5 text-center">
+  {{ redirectMessage }}
+</div>
+
+<main class="practitioner-page" *ngIf="PractitionerDetail$ | async as practitioner">
+  <section class="practitioner-hero">
+    <div class="container">
+      <app-profile-detail-tabs [heading]="practitioner.heading" [title]="practitioner.title"
+        [subtitle]="practitioner.subtitle" [tabs]="practitioner.tabs" defaultTabId="personal"></app-profile-detail-tabs>
+    </div>
+  </section>
+</main>

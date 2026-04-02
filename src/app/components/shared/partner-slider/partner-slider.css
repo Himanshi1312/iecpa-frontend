@@ -1,0 +1,102 @@
+:host {
+  display: block;
+}
+
+.partner-strip {
+  margin-top: 2rem;
+  padding: 0.75rem 0 0;
+  background: #efefef;
+}
+
+.partner-strip-shell {
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 28px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.partner-strip-item {
+  min-height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.partner-strip-item img {
+  display: block;
+  width: auto;
+  max-width: 220px;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+.partner-nav-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+:host ::ng-deep .partner-strip-shell .owl-nav button.owl-prev,
+:host ::ng-deep .partner-strip-shell .owl-nav button.owl-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #8f8f8f !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+}
+
+:host ::ng-deep .partner-strip-shell .owl-nav button.owl-prev {
+  left: 1rem;
+}
+
+:host ::ng-deep .partner-strip-shell .owl-nav button.owl-next {
+  right: 1rem;
+}
+
+:host ::ng-deep .partner-strip-shell .owl-nav button.owl-prev:hover,
+:host ::ng-deep .partner-strip-shell .owl-nav button.owl-next:hover {
+  color: #2a2a2a !important;
+}
+
+:host ::ng-deep .partner-strip-shell .owl-nav button span {
+  font-size: 0;
+}
+
+:host ::ng-deep .partner-strip-shell .owl-nav button span.partner-nav-icon {
+  font-size: 2.2rem;
+}
+
+@media (max-width: 767.98px) {
+  .partner-strip {
+    margin-top: 1rem;
+  }
+
+  .partner-strip-item {
+    min-height: 150px;
+  }
+
+  .partner-strip-item img {
+    max-width: 170px;
+    max-height: 86px;
+  }
+
+  :host ::ng-deep .partner-strip-shell .owl-nav button.owl-prev,
+  :host ::ng-deep .partner-strip-shell .owl-nav button.owl-next {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  :host ::ng-deep .partner-strip-shell .owl-nav button.owl-prev {
+    left: 0.5rem;
+  }
+
+  :host ::ng-deep .partner-strip-shell .owl-nav button.owl-next {
+    right: 0.5rem;
+  }
+}

@@ -1,0 +1,13 @@
+<section class="partner-strip" aria-label="Partner organizations">
+  <div class="container-fluid px-0">
+    <div class="partner-strip-shell">
+      <owl-carousel-o [options]="partnerSlider">
+        <ng-template carouselSlide *ngFor="let logo of partnerLogos; trackBy: trackByLogo">
+          <div class="partner-strip-item">
+            <img [src]="logo.src" [alt]="logo.alt" loading="eager" />
+          </div>
+        </ng-template>
+      </owl-carousel-o>
+    </div>
+  </div>
+</section>

@@ -91,19 +91,19 @@
                   <div class="col-md-4 text-start">
                     <label class="form-label small text-secondary">Mobile Number <span
                         class="text-danger">*</span></label>
-                        <!-- add country code with phone number field-->
+                    <!-- add country code with phone number field-->
                     <ngx-intl-tel-input [cssClass]="'form-control custom'"
-                              [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
-                              [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
-                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
-                              [enableAutoCountrySelect]="true" [selectFirstCountry]="false" [phoneValidation]="false"
-                              [selectedCountryISO]="mobileSelectedCountryISO" formControlName="mobile">
+                      [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                      [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                      [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                      [enableAutoCountrySelect]="true" [selectFirstCountry]="false" [phoneValidation]="false"
+                      [selectedCountryISO]="mobileSelectedCountryISO" formControlName="mobile">
                     </ngx-intl-tel-input>
                     <small class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].hasError('required')">
-                       Mobile number is required.
+                      Mobile number is required.
                     </small>
                     <small class="text-danger" *ngIf="f['mobile'].touched && f['mobile'].hasError('phoneLength')">
-                       Mobile number must contain 7 to 15 digits.
+                      Mobile number must contain 7 to 15 digits.
                     </small>
                   </div>
 
@@ -111,22 +111,24 @@
                   <div class="col-md-6 text-start">
                     <label class="form-label small text-secondary">WhatsApp Number</label>
                     <!-- add countrty code with whatsnumber field  -->
-                     <ngx-intl-tel-input [cssClass]="'form-control custom'"
-                              [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
-                              [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
-                              [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
-                              [enableAutoCountrySelect]="true" [selectFirstCountry]="false" [phoneValidation]="false"
-                              [selectedCountryISO]="whatsappSelectedCountryISO" formControlName="whatsapp_no">
+                    <ngx-intl-tel-input [cssClass]="'form-control custom'"
+                      [preferredCountries]="[CountryISO.India, CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                      [separateDialCode]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+                      [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                      [enableAutoCountrySelect]="true" [selectFirstCountry]="false" [phoneValidation]="false"
+                      [selectedCountryISO]="whatsappSelectedCountryISO" formControlName="whatsapp_no">
                     </ngx-intl-tel-input>
-                    <small class="text-danger" *ngIf="f['whatsapp_no'].touched && f['whatsapp_no'].hasError('phoneLength')">
-                       WhatsApp number must contain 7 to 15 digits.
+                    <small class="text-danger"
+                      *ngIf="f['whatsapp_no'].touched && f['whatsapp_no'].hasError('phoneLength')">
+                      WhatsApp number must contain 7 to 15 digits.
                     </small>
-        
+
                   </div>
                   <!-- Email -->
                   <div class="col-md-6 text-start">
                     <label class="form-label small text-secondary">Email <span class="text-danger">*</span></label>
-                    <input type="email" class="form-control" formControlName="email" placeholder="Email Address" maxlength="50" />
+                    <input type="email" class="form-control" formControlName="email" placeholder="Email Address"
+                      maxlength="50" />
                     <small class="text-danger" *ngIf="f['email'].touched && f['email'].invalid">Valid Email is
                       required.</small>
                   </div>
@@ -226,7 +228,7 @@
           <!-- Doctor Profile -->
           <div class="col-6  text-start">
             <label class="form-label small text-secondary">Doctor / Practitioner Brief Profile</label>
-            <textarea class=" h-100 form-control" formControlName="doctorProfile" rows="3"
+            <textarea class=" h-100 form-control" formControlName="doctor_profile" rows="3"
               placeholder="Brief Profile"></textarea>
           </div>
 
@@ -242,4 +244,3 @@
 
   </div>
 </main>
-
