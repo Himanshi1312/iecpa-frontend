@@ -13,6 +13,7 @@
 .topbar-contact-info .elementskit-info-box-title,
 .topbar-contact-info .box-body p,
 .topbar-contact-info i,
+.topbar-contact-info svg,
 .topbar-social-icons i {
     color: #ffffff !important;
 }
@@ -339,4 +340,57 @@
     .user-icon-btn::after {
         display: none !important;
     }
+}
+
+/* Fix icon + content alignment */
+.about-info-item .elementskit-infobox,
+.our-facility-item .elementskit-infobox {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Icon container */
+.about-info-item .elementskit-info-box-icon,
+.our-facility-item .elementskit-info-box-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+
+    flex-shrink: 0; /* Prevent shrinking */
+    padding: 0;
+}
+
+/* Icon inside */
+.about-info-item .elementskit-info-box-icon svg,
+.our-facility-item .elementskit-info-box-icon svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+/* Mobile layout */
+@media (max-width: 767px) {
+    .about-info-item .elementskit-infobox,
+    .our-facility-item .elementskit-infobox {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .about-info-item .elementskit-info-box-icon,
+    .our-facility-item .elementskit-info-box-icon {
+        margin-bottom: 10px;
+    }
+}
+@media (max-width: 767px) {
+   .about-info-item .elementskit-info-box-icon {
+    font-size: 28px;
+    padding: 16px 9px 16px 14px;
+    width: 60px;
+  }
 }
