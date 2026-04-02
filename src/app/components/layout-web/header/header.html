@@ -117,7 +117,7 @@
                 <div class="ata-site-logo">
                   <a data-elementor-open-lightbox="" class="elementor-clickable" routerLink="/">
                     <div class="ata-site-logo-set">
-                      <div class="ata-site-logo-container d-flex align-items-center gap-3" *ngIf="data">
+                      <div class="ata-site-logo-container" *ngIf="data">
                         <img class="ata-site-logo-img elementor-animation-" [src]="data.image" alt="default-logo" />
                         <h6 class="mb-0 fs-6 fw-semibold">{{data.title}}</h6>
                       </div>
@@ -401,20 +401,6 @@
                       data-vertical-menu="750px">
                       <a routerLink="contact-us" class="ekit-menu-nav-link">Contact Us</a>
                     </li> -->
-                      <li id="menu-item-5317"
-                        class="mobile-menu menu-item menu-item-type-post_type menu-item-object-page menu-item-5317 nav-item elementskit-mobile-builder-content"
-                        data-vertical-menu="750px">
-                        <div class="dropdown">
-                          <button class="btn btn-secondary" type="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Log In/ Sign Up
-                          </button>
-                          <ul class="dropdown-menu">
-                            <li><a class="dropdown-item m-1 p-2" routerLink="login">Login</a></li>
-                            <li><a class="dropdown-item m-1 p-2" routerLink="register">Register</a></li>
-                          </ul>
-                        </div>
-                      </li>
                     </ul>
                     <div class="elementskit-nav-identity-panel">
                       <button class="elementskit-menu-close elementskit-menu-toggler" type="button">
@@ -434,9 +420,22 @@
               data-widget_type="button.default">
               <div class="elementor-widget-container">
                 <div class="dropdown page-btn" *ngIf="!authToken">
-                  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <!-- Desktop Version: Text Button -->
+                  <button type="button"
+                          data-bs-toggle="dropdown"
+                          aria-expanded="false"
+                          class="btn dropdown-toggle d-none d-lg-block">
                     Log In / Sign Up
                   </button>
+
+                  <!-- Mobile Version: Icon Button -->
+                  <button type="button"
+                          data-bs-toggle="dropdown"
+                          aria-expanded="false"
+                          class="btn dropdown-toggle user-icon-btn d-lg-none">
+                    <i class="fas fa-user"></i>
+                  </button>
+
                   <ul class="dropdown-menu rounded-4 mt-2 mx-2">
                     <li>
                       <a class="dropdown-item" routerLink="login">

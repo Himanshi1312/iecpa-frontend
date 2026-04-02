@@ -1,0 +1,342 @@
+/* 
+ * IECPA Structural Header Layout Redesign
+ * 1. Top Row: Menu (Left) + Logo Image (Center) + Login (Right)
+ * 2. Second Row: Title (Centered below Logo Image)
+ * 3. Third Row: Working Hours + Email
+ */
+
+/* Global Top Bar Visibility & Color Fix */
+.elementor-element-b1a20bc {
+    background: #3A56DB !important; /* Primary Blue */
+}
+
+.topbar-contact-info .elementskit-info-box-title,
+.topbar-contact-info .box-body p,
+.topbar-contact-info i,
+.topbar-social-icons i {
+    color: #ffffff !important;
+}
+
+/* Fix topbar alignment */
+.topbar-contact-info .elementskit-infobox {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+/* Icon alignment */
+.topbar-contact-info .elementskit-info-box-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+}
+
+/* Text block */
+.topbar-contact-info .box-body {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    flex-wrap: wrap !important; /* Allow stacking on mobile/small widths */
+}
+
+/* Remove extra spacing */
+.topbar-contact-info h3, 
+.topbar-contact-info .elementskit-info-box-title {
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+
+.topbar-contact-info p {
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+}
+
+/* Header Layout & Navigation Spacing (Desktop) */
+@media (min-width: 1025px) {
+    .header-navigation-wrapper {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        padding: 10px 20px !important;
+        gap: 15px !important;
+    }
+
+    /* Logo container */
+    .elementor-element-0ce231e {
+        width: auto !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Menu container */
+    .menu-nav-custom {
+        flex-grow: 1 !important;
+        width: auto !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    /* Login container */
+    [data-id="071fc9d"] {
+        width: auto !important;
+        flex-shrink: 0 !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+    }
+
+    /* Reduce horizontal padding between menu items and prevent wrapping */
+    .elementskit-navbar-nav {
+        flex-wrap: nowrap !important;
+        display: flex !important;
+    }
+
+    .elementskit-navbar-nav > li > a {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        font-size: 13.5px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Target the dropdown indicators to prevent them from taking too much space */
+    .elementskit-submenu-indicator {
+        margin-left: 3px !important;
+    }
+}
+
+/* Logo Styling (Vertical for Desktop & Mobile to save horizontal space) */
+.ata-site-logo-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    width: fit-content !important;
+    max-width: 250px !important; /* Limit width to prevent pushing menu too far */
+}
+
+.ata-site-logo-container h6 {
+    text-align: center !important;
+    margin: 0 !important;
+    width: 100% !important;
+    white-space: normal !important; /* Allow wrapping if needed */
+}
+
+@media (max-width: 1024px) {
+    /* Container for Logo, Menu, Login */
+    .header-navigation-wrapper {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding: 15px 15px 10px 15px !important;
+        background: #fff !important;
+    }
+
+    /* Menu (Left) */
+    .menu-nav-custom { 
+        position: absolute !important;
+        left: 10px !important;
+        top: 12px !important;
+        z-index: 10 !important;
+        width: auto !important;
+    }
+
+    /* Login (Right) */
+    [data-id="071fc9d"] { 
+        position: absolute !important;
+        right: 10px !important;
+        top: 12px !important;
+        z-index: 10 !important;
+        width: auto !important;
+    }
+
+    /* Logo Wrapper */
+    .elementor-element-0ce231e {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        margin: 0 !important;
+    }
+
+    .ata-site-logo-container {
+        width: 100% !important; /* Full width on mobile to fill its centered wrapper */
+        gap: 8px !important;
+    }
+
+    /* Logo Image */
+    .ata-site-logo-img {
+        max-height: 45px !important;
+        width: auto !important;
+    }
+
+    /* Logo Title (Second Row) */
+    .ata-site-logo-container h6 {
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        color: #000 !important;
+    }
+
+    /* Third Row: Working Hours + Email - Stack Vertically */
+    .elementor-3822 {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .elementor-element-b1a20bc { /* Original Top Bar */
+        order: 2 !important; /* Move below main header */
+        background: #3A56DB !important;
+        border-top: 1px solid rgba(255,255,255,0.1) !important;
+        display: block !important;
+        padding: 10px 0 !important;
+    }
+
+    .elementor-element-b1a20bc .e-con-inner.row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important; /* Spacing between Working Hour and Email blocks */
+        padding: 0 15px !important;
+    }
+
+    .topbar-contact-info {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        margin: 0 !important;
+    }
+
+    .topbar-contact-info .elementskit-infobox {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 12px !important; /* Space between Icon and Text */
+        text-align: left !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+    }
+
+    /* Icon should stay on the left */
+    .topbar-contact-info .elementskit-box-header {
+        flex-shrink: 0 !important;
+    }
+
+    /* Text content on the right */
+    .topbar-contact-info .box-body {
+        display: flex !important;
+        flex-direction: row !important; /* Label and Value on the same line */
+        flex-wrap: wrap !important; /* Allow value to wrap below label IF needed on tiny screens, but keep alignment */
+        gap: 5px !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+    }
+
+    .topbar-contact-info .elementskit-info-box-title {
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        color: #ffffff !important;
+        white-space: nowrap !important;
+    }
+
+    .topbar-contact-info p {
+        font-size: 14px !important;
+        margin: 0 !important;
+        color: #ffffff !important;
+        line-height: 1.2 !important;
+        word-break: break-all !important; /* Ensure long emails don't overflow */
+    }
+
+    /* Social Icons - Hide on mobile if they clutter */
+    .elementor-element-f9875c4 {
+        display: none !important;
+    }
+}
+
+/* Offcanvas Menu Adjustments */
+@media (max-width: 1024px) {
+    .elementskit-menu-offcanvas-elements {
+        width: 280px !important;
+    }
+    
+    .elementskit-menu-close {
+        background: #C60C10 !important;
+        color: #fff !important;
+        width: 35px !important;
+        height: 35px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 50% !important;
+    }
+    
+    /* Ensure the hamburger button is easily clickable */
+    .elementskit-menu-hamburger {
+        padding: 8px !important;
+    }
+}
+
+/* Login/Profile adjustments */
+@media (max-width: 1024px) {
+    .elementskit-commentor-image img {
+        width: 38px !important;
+        height: 38px !important;
+        border: 2px solid #eee !important;
+    }
+}
+
+/* Responsive Utility Classes */
+.d-none {
+    display: none !important;
+}
+
+@media (min-width: 1025px) {
+    .d-lg-block {
+        display: block !important;
+    }
+    .d-lg-none {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .d-mobile-block {
+        display: block !important;
+    }
+}
+
+/* User Icon Button Styles (Mobile Only) */
+.user-icon-btn {
+    display: none !important; /* Hidden on Desktop */
+}
+
+@media (max-width: 1024px) {
+    .user-icon-btn {
+        display: flex !important; /* Visible on Mobile */
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        font-size: 24px !important;
+        color: #333 !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 50% !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .user-icon-btn:hover {
+        color: #3A56DB !important;
+        background: rgba(58, 86, 219, 0.1) !important;
+    }
+
+    .user-icon-btn::after {
+        display: none !important;
+    }
+}
