@@ -37,7 +37,7 @@ export class PractitionerDetail extends ProtectedDetailPage {
 
         if (!id) {
           return of(
-            this.redirectInactive("/practitioners", "This user profile is inactive")
+            this.redirectInactive("/practitioners", "This member's profile is currently locked due to inactive membership, Please check back later.")
           );
         }
 
@@ -48,7 +48,7 @@ export class PractitionerDetail extends ProtectedDetailPage {
             if (!this.canViewProfile(practitioner)) {
               return this.redirectInactive(
                 "/practitioners",
-                "This user profile is inactive"
+                "This member's profile is currently locked due to inactive membership, Please check back later."
               );
             }
 
@@ -66,7 +66,7 @@ export class PractitionerDetail extends ProtectedDetailPage {
             return of(
               this.redirectInactive(
                 "/practitioners",
-                "This user profile is inactive"
+                "This member's profile is currently locked due to inactive membership, Please check back later."
               )
             );
           }),

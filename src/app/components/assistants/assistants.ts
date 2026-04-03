@@ -5,6 +5,7 @@ import { catchError, finalize, map, shareReplay, tap, switchMap, debounceTime, d
 import { Observable, of, BehaviorSubject, merge } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { storageUrl } from "../../shared/utils/asset-url";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
   selector: "app-assistants",
@@ -24,7 +25,7 @@ export class Assistants {
   assistants$: Observable<any[]>;
   isLoading = true;
 
-  constructor(private memberServices: MemberServices) {
+  constructor(private memberServices: MemberServices, private toastr: ToastrService) {
     this.assistants$ = merge(
       this.searchState$.pipe(take(1)),
       this.searchState$.pipe(skip(1), debounceTime(200))
@@ -72,4 +73,12 @@ export class Assistants {
   canViewProfile(member: any): boolean {
     return Number(member?.paymentStatus) === 1 && Number(member?.status) === 1;
   }
+
+  handleProfileClick(member: any, event: Event) {
+    if (!this.canViewProfile(member)) {
+      event.preventDefault();
+      this.toastr.error("This member's profile is currently locked due to inactive membership, Please check back later.");
+    }
+  }
+
 }

@@ -37,7 +37,7 @@
                                                 class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
                                                 <div class="search-bar">
                                                     <input #searchInput type="text"
-                                                        placeholder="What are you looking for?" maxlength="50"/>
+                                                        placeholder="What are you looking for?" maxlength="50" />
 
                                                     <button (click)="search(searchInput.value)">Search</button>
                                                     <button (click)="search(''); searchInput.value=''">Reset</button>
@@ -57,7 +57,8 @@
         <div class="container-xxl px-5">
             <div class="row">
                 <div class="col-md-3 " *ngFor="let member of (manufacturers$ | async) ?? []">
-                    <div class="manufecturesItemsBox team-member-item commite-member-box w-100 p-0 ">
+                    <div class="manufecturesItemsBox team-member-item commite-member-box w-100 p-0"
+                        (click)="handleProfileClick(member, $event)">
                         <div class="elementor-element elementor-element-ff49469 image-anime at-image-animation at-animation-image-none elementor-widget elementor-widget-image committee-box-img mb-0"
                             data-id="ff49469" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
                             data-widget_type="image.default">

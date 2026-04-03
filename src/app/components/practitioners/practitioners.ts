@@ -6,7 +6,7 @@ import { Observable, of, BehaviorSubject, switchMap, merge } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 import { storageUrl } from "../../shared/utils/asset-url";
-
+import { ToastrService } from "ngx-toastr";
 @Component({
   selector: "app-practitioners",
   standalone: true,
@@ -23,14 +23,14 @@ export class Practitioners {
   totalPages = 1;
   isLoading = true;
 
-  constructor(private memberServices: MemberServices) {
+  constructor(private memberServices: MemberServices, private toastr: ToastrService) {
     this.practitioners$ = merge(
       this.searchState$.pipe(take(1)),
       this.searchState$.pipe(skip(1), debounceTime(200))
     ).pipe(
 
       distinctUntilChanged((prev, curr) => {
-         return prev.search === curr.search && prev.page === curr.page;
+        return prev.search === curr.search && prev.page === curr.page;
       }),
       tap(() => {
         this.isLoading = true;
@@ -70,6 +70,13 @@ export class Practitioners {
 
   canViewProfile(member: any): boolean {
     return Number(member?.paymentStatus) === 1 && Number(member?.status) === 1;
+  }
+
+  handleProfileClick(member: any, event: Event) {
+    if (!this.canViewProfile(member)) {
+      event.preventDefault();
+      this.toastr.error("This member's profile is currently locked due to inactive membership, Please check back later.");
+    }
   }
 
 }
