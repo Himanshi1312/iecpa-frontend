@@ -17,12 +17,12 @@
                       class="elementskit-infobox text-left text-left icon-lef-right-aligin elementor-animation- media">
                       <div class="elementskit-box-header elementor-animation-">
                         <div class="elementskit-info-box-icon text-center">
-                          <i aria-hidden="true" class="elementkit-infobox-icon fas fa-clock"></i>
+                          <i aria-hidden="true" class="elementkit-infobox-icon fas fa-envelope"></i>
                         </div>
                       </div>
                       <div class="box-body">
-                        <h3 class="elementskit-info-box-title">Working Hour:</h3>
-                        <p>08:00am to 09:00pm</p>
+                        <h3 class="elementskit-info-box-title">Email:</h3>
+                        <p>{{data.email}}</p>
                       </div>
                     </div>
                   </a>
@@ -40,12 +40,12 @@
                       class="elementskit-infobox text-left text-left icon-lef-right-aligin elementor-animation- media">
                       <div class="elementskit-box-header elementor-animation-">
                         <div class="elementskit-info-box-icon text-center">
-                          <i aria-hidden="true" class="elementkit-infobox-icon fas fa-envelope"></i>
+                          <!-- <i aria-hidden="true" class="elementkit-infobox-icon fas fa-envelope"></i> -->
                         </div>
                       </div>
                       <div class="box-body" *ngIf="data">
-                        <h3 class="elementskit-info-box-title">Email:</h3>
-                        <p>{{data.email}}</p>
+                        <h3 class="elementskit-info-box-title">Contact:</h3>
+                        <p>{{data?.country_code}} {{data.mobile}}</p>
                       </div>
                     </div>
                   </a>
@@ -82,7 +82,7 @@
                 </div>
               </div>
             </div>
-            <div
+            <!-- <div
               class="elementor-element elementor-element-b65c2ca elementor-widget__width-auto topbar-contact-info elementor-hidden-tablet ekit-equal-height-disable elementor-widget elementor-widget-elementskit-icon-box"
               data-id="b65c2ca" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
               data-widget_type="elementskit-icon-box.default">
@@ -99,7 +99,7 @@
 
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -156,22 +156,22 @@
                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                         data-vertical-menu="750px">
-                        <a routerLink="blogs" class="ekit-menu-nav-link">Blogs</a>
+                        <a routerLink="about-us" class="ekit-menu-nav-link">About IECPA</a>
                       </li>
                       <!-- add about menu -->
-                        <li id="menu-item-4271"
+                        <!-- <li id="menu-item-4271"
                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                         data-vertical-menu="750px">
                         <a routerLink="about-us" class="ekit-menu-nav-link">About IECPA</a>
-                      </li>
+                      </li> -->
 
-                      <li id="menu-item-4271"
+                      <!-- <li id="menu-item-4271"
                         class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                         data-vertical-menu="750px">
                         <a routerLink="publications" class="ekit-menu-nav-link">Publication</a>
-                      </li>
+                      </li> -->
                       <li id="menu-item-4280"
                         class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4280 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
@@ -212,12 +212,12 @@
                             data-vertical-menu="750px">
                             <a routerLink="centers" class="dropdown-item">IECPA Centers</a>
                           </li>
-                          <li id="menu-item-4276"
+                          <!-- <li id="menu-item-4276"
                             class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="events" class="dropdown-item">IECPA Events</a>
-                          </li>
+                          </li> -->
                           <!-- <li id="menu-item-9113"
                           class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9113 nav-item elementskit-mobile-builder-content"
                           data-vertical-menu="750px">
@@ -326,8 +326,21 @@
                         </li> -->
                         </ul>
                       </li>
+                      <li id="menu-item-4271"
+                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
+                        routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+                        data-vertical-menu="750px">
+                        <a routerLink="events" class="ekit-menu-nav-link">Events</a>
+                      </li>
 
-                      <li id="menu-item-4280"
+                      <li id="menu-item-4271"
+                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
+                        routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+                        data-vertical-menu="750px">
+                        <a routerLink="publications" class="ekit-menu-nav-link">Publication</a>
+                      </li>
+
+                      <!-- <li id="menu-item-4280"
                         class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4280 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
                         data-vertical-menu="750px">
@@ -347,8 +360,8 @@
                             <a routerLink="video-testimonials" class="dropdown-item">Video Testimonials</a>
                           </li>
                         </ul>
-                      </li>
-                      <li id="menu-item-4280"
+                      </li> -->
+                      <!-- <li id="menu-item-4280"
                         class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4280 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
                         data-vertical-menu="750px">
@@ -368,12 +381,12 @@
                             <a routerLink="image-gallery" class="dropdown-item">Image Gallery</a>
                           </li>
                         </ul>
-                      </li>
+                      </li> -->
                       <li id="menu-item-4280"
                         class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4280 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
                         data-vertical-menu="750px">
-                        <a href="#" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Media Content<i
+                        <a href="#" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Media Center<i
                             aria-hidden="true" class="icon icon-down-arrow1 elementskit-submenu-indicator"></i></a>
                         <ul class="elementskit-dropdown elementskit-submenu-panel">
                           <li id="menu-item-4276"
@@ -394,7 +407,44 @@
                             data-vertical-menu="750px">
                             <a routerLink="media-coverage-video" class="dropdown-item">Media Coverage</a>
                           </li>
+                          <li id="menu-item-4276"
+                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+                            data-vertical-menu="750px">
+                            <a routerLink="video-gallery" class="dropdown-item">Video Gallery</a>
+                          </li>
+                          <li id="menu-item-4276"
+                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+                            data-vertical-menu="750px">
+                            <a routerLink="image-gallery" class="dropdown-item">Image Gallery</a>
+                          </li>
+                          <li id="menu-item-4276"
+                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+                            data-vertical-menu="750px">
+                            <a routerLink="testimonials" class="dropdown-item">Text Testimonials</a>
+                          </li>
+                          <li id="menu-item-4276"
+                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+                            data-vertical-menu="750px">
+                            <a routerLink="video-testimonials" class="dropdown-item">Video Testimonials</a>
+                          </li>
+                          <li id="menu-item-4276"
+                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+                            data-vertical-menu="750px">
+                            <a routerLink="blogs" class="dropdown-item">Blogs</a>
+                          </li>
+
                         </ul>
+                      </li>
+                      <li id="menu-item-4271"
+                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
+                        routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
+                        data-vertical-menu="750px">
+                        <a routerLink="contact-us" class="ekit-menu-nav-link">Contact Us</a>
                       </li>
                       <!-- <li id="menu-item-4274"
                       class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4274 nav-item elementskit-mobile-builder-content"
