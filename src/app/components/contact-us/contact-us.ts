@@ -9,6 +9,24 @@ import { NgxIntlTelInputModule } from "ngx-intl-tel-input";
 import { CountryISO, SearchCountryField } from "ngx-intl-tel-input";
 import { FormControl } from "@angular/forms";
 import { FormGroup } from "@angular/forms";
+import { AbstractControl, ValidationErrors } from "@angular/forms";
+import { ValidatorFn } from "@angular/forms";
+
+export function phoneLengthValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (!value) {
+      return null;
+    }
+    const phoneNumber = value?.number;
+
+    if (phoneNumber.length > 7 && phoneNumber.length <= 15) {
+      return null; 
+    }
+    return { invalidPhoneLength: true }; 
+  };
+}
+
 @Component({
   selector: 'app-contact-us',
   standalone: true,
@@ -28,7 +46,7 @@ export class ContactUs {
     this.fetchData();
   }
   formData = new FormGroup({
-    mobile : new FormControl(null , [Validators.required]),
+    mobile : new FormControl(null , [Validators.required, phoneLengthValidator()]),
     name : new FormControl(null, [Validators.required]),
     email : new FormControl(null, [Validators.required, Validators.email]),
     message : new FormControl(null, [Validators.required]),

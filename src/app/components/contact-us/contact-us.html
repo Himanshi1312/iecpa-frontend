@@ -115,7 +115,7 @@
                            Mobile number is required
                         </div>
                         <div class="text-danger mt-1"
-                  *ngIf="formData.get('mobile')?.errors?.['validatePhoneNumber'] && (formData.get('mobile')?.dirty || formData.get('mobile')?.touched)">
+                  *ngIf="formData.get('mobile')?.errors?.['invalidPhoneLength'] && (formData.get('mobile')?.dirty || formData.get('mobile')?.touched)">
                            Mobile number must contain 7 to 15 digits
                         </div>
               </div>
