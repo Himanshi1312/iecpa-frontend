@@ -2,7 +2,8 @@ import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
 import { catchError, debounceTime, distinctUntilChanged, finalize, map, shareReplay, tap } from "rxjs/operators";
-import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
+import { Observable, of, BehaviorSubject, switchMap, merge } from "rxjs";
+import { skip, take } from "rxjs/operators";
 import { RouterLink } from "@angular/router";
 import { ActivatedRoute } from "@angular/router";
 import { Meta, Title } from "@angular/platform-browser";
@@ -34,9 +35,7 @@ export class CommitteeMembers {
 
     // SEO metadata setup
     this.route.data.subscribe(({ metaData }) => {
-      console.log("tweyuwqteyuqteqyuetqeyuq", metaData);
-      const data = metaData.response;
-      console.log("tweyuwqteyuqteqyuetqeyuq", data);
+      const data = metaData?.response ?? {};
       this.titleService.setTitle(data.meta_title || "Default Title");
 
       this.meta.addTags([
@@ -48,8 +47,10 @@ export class CommitteeMembers {
       ]);
     });
 
-    this.committeeMembers$ = this.searchState$.pipe(
-      debounceTime(200),
+    this.committeeMembers$ = merge(
+      this.searchState$.pipe(take(1)),
+      this.searchState$.pipe(skip(1), debounceTime(200))
+    ).pipe(
 
       distinctUntilChanged((prev, curr) => {
         return prev.search === curr.search && prev.page === curr.page;

@@ -79,7 +79,7 @@ export class Home {
     );
 
     this.route.data.pipe(takeUntilDestroyed()).subscribe(({ metaData }) => {
-      const data = metaData.response;
+      const data = metaData?.response ?? {};
       this.titleService.setTitle(data.meta_title || 'Default Title');
 
       this.meta.updateTag({ name: 'description', content: data.meta_description });

@@ -15,7 +15,7 @@ import { provideAnimations } from "@angular/platform-browser/animations";
 import { authInterceptor } from "./interceptors/auth-interceptor";
 import { loaderInterceptor } from "./interceptors/loader-interceptor";
 import { ngrokInterceptor } from "./interceptors/ngrok-interceptor";
-import { environment } from "../environments/environment.development";
+import { environment } from "../environments/environment";
 
 const isNgrokWarningEnabled = Boolean(
   (environment as { NGROK_SKIP_BROWSER_WARNING?: boolean })

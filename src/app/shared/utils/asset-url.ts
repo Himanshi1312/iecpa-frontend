@@ -1,4 +1,4 @@
-import { environment } from "../../../environments/environment.development";
+import { environment } from "../../../environments/environment";
 
 const baseUrl = environment.BACKEND_API_BASE_URL.replace(/\/+$/, "");
 const storagePath = environment.STORAGE_PATH;

@@ -1,6 +1,6 @@
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { Observable } from 'rxjs';
 import { shareReplay } from 'rxjs/operators';
 import { SKIP_GLOBAL_LOADER } from '../../interceptors/loader-interceptor';

@@ -1,8 +1,8 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
-import { catchError, finalize, map, shareReplay, tap } from "rxjs/operators";
-import { Observable, of, BehaviorSubject, switchMap } from "rxjs";
+import { catchError, finalize, map, shareReplay, tap, skip, take } from "rxjs/operators";
+import { Observable, of, BehaviorSubject, switchMap, merge } from "rxjs";
 import { RouterLink } from "@angular/router";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 import { storageUrl } from "../../shared/utils/asset-url";
@@ -24,8 +24,10 @@ export class Practitioners {
   isLoading = true;
 
   constructor(private memberServices: MemberServices) {
-    this.practitioners$ = this.searchState$.pipe(
-      debounceTime(200),
+    this.practitioners$ = merge(
+      this.searchState$.pipe(take(1)),
+      this.searchState$.pipe(skip(1), debounceTime(200))
+    ).pipe(
 
       distinctUntilChanged((prev, curr) => {
          return prev.search === curr.search && prev.page === curr.page;
@@ -54,14 +56,6 @@ export class Practitioners {
 
       shareReplay(1)
     );
-  }
-
-  ngOnInit() {
-    if (this.practitioners$) {
-      this.practitioners$.subscribe((members) => {
-        console.log("practitioners$ data:", members);
-      });
-    }
   }
 
   goToPage(page: number) {
