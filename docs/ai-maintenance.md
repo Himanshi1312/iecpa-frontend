@@ -16,11 +16,15 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Payment: `src/app/components/dashboard/payment`, `src/app/services/payment-services`
 - Contact form: `src/app/components/contact-us`, `src/app/services/home-services`
 - Shared detail access: `src/app/shared/guards/detail-access.guard.ts`
+- Shared detail tabs: `src/app/shared/components/profile-detail-tabs`
+- Shared partner slider: `src/app/components/shared/partner-slider`
+- Shared API error parsing: `src/app/shared/utils/api-error-utils.ts`
 - SEO/meta: `src/app/resolvers/meta-resolver.ts`
 
 ## Safe Change Workflow
 
 1. Identify the route and component first.
+1. Check whether the screen is lazy-loaded from `src/app/app.routes.ts`.
 1. Check whether the page uses a service, guard, or resolver.
 1. Check whether the page is SSR-rendered or browser-only.
 1. Update the component and service together when API data changes.
@@ -35,6 +39,7 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Fetch data through an injected service.
 - Keep `Layout` intact.
 - Add metadata if the page is SEO-sensitive.
+- Reuse `PartnerSliderComponent` instead of duplicating partner-logo carousel markup on marketing pages.
 
 ### Listing/detail
 
@@ -42,6 +47,7 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Detail pages show one item and may use `DetailAccessGuard` from `src/app/shared/guards/detail-access.guard.ts`.
 - Keep route names explicit and easy to trace.
 - Normalize asset URLs through shared helpers.
+- Reuse `ProfileDetailTabsComponent` when a profile-style detail page needs tabbed personal/professional/institution data sections.
 - For practitioner, assistant, and manufacturer listings, use `Number(paymentStatus) === 1` with active `status` when deciding whether a detail route should be enabled.
 - The shared detail guard should also use `Number(paymentStatus) === 1` with active `status` so listing and detail access stay in sync.
 - For `Centers`, keep the search state, pagination state, and profile-status gating aligned between the component and the template.
@@ -53,9 +59,17 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Keep storage writes in one place.
 - Keep auth routes under `authenticateGuard`.
 - Route the user to the dashboard after success.
-- Treat 401/403 API responses as session expiry events when the request is not part of the login/reset flow.
-- Clear auth state, set a flash message, and redirect to `/login` when the interceptor detects an expired session.
-- Keep the guard in sync with both the stored login flag and the access token.
+- Use `showApiValidationErrors(...)` from `src/app/shared/utils/api-error-utils.ts` when backend validation errors need to be surfaced through toasts.
+- Treat 401/419 API responses as session expiry events handled by `error.interceptor.ts`.
+- Clear auth state, set a flash message, and redirect to `/login` when the interceptor detects an expired session or CSRF mismatch.
+- Keep the authenticate guard in sync primarily with the stored login flag (`isUserLoggedInSubject`), as true token state is managed opaquely via backend HttpOnly cookies.
+- Note: Always ensure the backend domain is mapped to localhost during local dev if you aren't using HTTPS, as `SameSite=None` cookies block over HTTP cross-site.
+
+### Contact form
+
+- Keep the mobile field wired through `ngx-intl-tel-input`.
+- Submit the raw number and the selected dial code separately.
+- After a successful submit, reset both the template form state and the reactive phone control state.
 
 ### Dashboard
 
@@ -86,7 +100,7 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Preserve SSR-safe code paths and browser checks.
 - Avoid duplicating API calls inside components when a service already exists.
 - Preserve loading and toast feedback patterns.
-- Do not rely on `isUserLoggedIn` alone for protected routes; access token presence must also be checked.
+- Keep in mind that we use SPA Cookie authentication via Laravel Sanctum. The `credentialsInterceptor.ts` manually bridges `XSRF-TOKEN` to cross-origin headers, DO NOT attempt to add old-school Bearer tokens to headers.
 
 ## Regression Checklist
 

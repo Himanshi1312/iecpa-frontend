@@ -171,7 +171,7 @@
           <!-- Country -->
           <div class="col-md-4 text-start">
             <label class="form-label small text-secondary">Country <span class="text-danger">*</span></label>
-            <select class="form-control" formControlName="country_id">
+            <select class="form-select" formControlName="country_id">
               <option value="">Select Country</option>
               <option *ngFor="let c of countries" [ngValue]="c">{{ c.name }}</option>
             </select>
@@ -182,7 +182,7 @@
           <!-- State -->
           <div class="col-md-4 text-start">
             <label class="form-label small text-secondary">State <span class="text-danger">*</span></label>
-            <select class="form-control" formControlName="state_id">
+            <select class="form-select" formControlName="state_id">
               <option value="">Select State</option>
               <option *ngFor="let s of states" [ngValue]="s">{{ s.name }}</option>
             </select>
@@ -193,7 +193,7 @@
           <!-- City -->
           <div class="col-md-4 text-start">
             <label class="form-label small text-secondary">City <span class="text-danger">*</span></label>
-            <select class="form-control" formControlName="city_id">
+            <select class="form-select" formControlName="city_id">
               <option value="">Select City</option>
               <option *ngFor="let city of cities" [ngValue]="city">{{ city.name }}</option>
             </select>

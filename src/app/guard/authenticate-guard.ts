@@ -6,6 +6,7 @@ import {
   Router,
   UrlTree,
 } from "@angular/router";
+import { CryptoUtils } from "../shared/utils/crypto.utils";
 
 @Injectable({
   providedIn: "root",
@@ -22,9 +23,7 @@ export class authenticateGuard implements CanActivate {
   }
 
   checkLogin(url: string): true | UrlTree {
-    const isLoggedIn = localStorage.getItem("isUserLoggedIn") === "true";
-    const authToken = localStorage.getItem("accessToken");
-    const hasValidSession = isLoggedIn && !!authToken;
+    const hasValidSession = CryptoUtils.isLoggedIn();
 
     const isAuthPage =
       url === "/login" ||
@@ -41,7 +40,7 @@ export class authenticateGuard implements CanActivate {
       }
       return true;
     } else {
-      localStorage.removeItem("isUserLoggedIn");
+      CryptoUtils.clearStorage();
       // If not logged in, allow access to login, register, forgot/reset password
       if (isAuthPage) {
         return true;

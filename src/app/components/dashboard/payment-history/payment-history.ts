@@ -4,6 +4,7 @@ import { CommonModule } from "@angular/common";
 import { catchError, map, shareReplay, tap, switchMap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject } from "rxjs";
 import { storageUrl } from "../../../shared/utils/asset-url";
+import { CryptoUtils } from "../../../shared/utils/crypto.utils";
 
 @Component({
   selector: "app-payment-history",
@@ -22,7 +23,7 @@ export class PaymentHistory {
   paymentHistory$: Observable<any[]>;
 
   constructor(private dashboardServices: Dashboard) {
-    const userId = localStorage.getItem("userId");
+    const userId = CryptoUtils.getUserId();
     this.paymentHistory$ = this.searchState$.pipe(
       switchMap(({ page, search }) =>
         this.dashboardServices.getPaymentHistoryData(userId, page, search).pipe(

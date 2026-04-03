@@ -7,6 +7,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { filter } from 'rxjs';
 import { Inject, PLATFORM_ID } from '@angular/core';
+import { CryptoUtils } from '../../../shared/utils/crypto.utils';
 
 
 @Component({
@@ -36,15 +37,14 @@ export class Sidebar implements OnInit {
   }
 
   checkToken() {
-    this.authToken = localStorage.getItem('accessToken');
+    this.authToken = CryptoUtils.isLoggedIn() ? "true" : null;
     this.cdr.detectChanges();
   }
 
   logout() {
     this.authService.logout().subscribe({
       next: () => {
-        localStorage.removeItem('accessToken');
-        localStorage.removeItem('isUserLoggedIn');
+        CryptoUtils.clearStorage();
         this.authToken = null;
         this.cdr.detectChanges();
         this.router.navigate(['/login']);

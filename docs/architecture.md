@@ -24,6 +24,7 @@
 - Public pages use `Layout` as the outer shell.
 - Dashboard pages use `SidebarLayout` as the authenticated shell.
 - The root component manages loading state, scroll reset, flash messages, and favicon updates.
+- Route components are loaded lazily through `loadComponent(...)` in `src/app/app.routes.ts`, so most public, auth, and dashboard screens are split at the route level.
 
 ## Top-Level Structure
 
@@ -48,8 +49,9 @@
 - `provideHttpClient(withFetch())` is used.
 - Interceptors:
   - `loaderInterceptor`
-  - `authInterceptor`
-- `authInterceptor` injects `Auth` and `Router` to clear expired sessions and redirect unauthorized users to `/login`.
+  - `ngrokInterceptor`
+  - `credentialsInterceptor` - injects `withCredentials: true` and manually extracts `XSRF-TOKEN` cookie to cross-domain requests.
+  - `errorInterceptor` - forces logout and redirect to `/login` when 401 or 419 responses hit (session expired or invalid CSRF).
 - Toasts use `ngx-toastr`.
 - Browser-only code is guarded with `isPlatformBrowser(...)`.
 
@@ -74,8 +76,10 @@
 ### Auth
 
 - Handles login, logout, registration, forgot password, reset password, and change password
-- Stores auth state in browser storage
-- Exposes a session-clearing helper used by the auth interceptor and guard
+- Powered by Laravel Sanctum SPA Authentication. Retrieves CSRF cookies sequentially before stateful POST requests.
+- No longer uses `Bearer` access tokens. Depends purely on `HttpOnly` Set-Cookies from backend.
+- Stores non-secure user state (userId, details) in browser storage using `CryptoUtils`.
+- Exposes a session-clearing helper used by the error interceptor and guard.
 
 ### Dashboard
 
@@ -99,8 +103,11 @@
 - `DetailPageStateComponent`
 - `GlobalLoaderService`
 - `src/app/shared/utils/asset-url.ts`
+- `src/app/shared/utils/api-error-utils.ts` for extracting and showing API validation errors consistently across auth and dashboard forms
 - `src/app/shared/utils/protected-detail-page.ts`
 - `src/app/shared/utils/phone-utils.ts` for sync, validation, and country-code/meta handling on phone inputs
+- `src/app/shared/components/profile-detail-tabs` for shared tabbed detail layouts used by practitioner, assistant, manufacturer, and committee-member detail pages
+- `src/app/components/shared/partner-slider` for the reusable partner-logo carousel shown on marketing pages such as home and about-us
 
 ## Scope Alignment
 

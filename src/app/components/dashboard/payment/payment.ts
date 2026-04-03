@@ -25,6 +25,7 @@ import { ToastrService } from "ngx-toastr";
 import { Router } from "@angular/router";
 import { storageUrl } from "../../../shared/utils/asset-url";
 import { GlobalLoaderService } from "../../../shared/services/global-loader.service";
+import { CryptoUtils } from "../../../shared/utils/crypto.utils";
 
 declare const paypal: any;
 
@@ -113,7 +114,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
         }
 
         const data = res.data;
-        const userRole = localStorage.getItem("userRole");
+        const userRole = CryptoUtils.getUserRole();
 
         switch (userRole) {
           case "practitioner":
@@ -162,7 +163,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngOnInit(): void {
-    const userId = localStorage.getItem("userId");
+    const userId = CryptoUtils.getUserId();
 
     if (!userId) {
       this.toastr.error("User not logged in", "Error");
@@ -266,7 +267,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
       return;
     }
 
-    const userId = localStorage.getItem("userId");
+    const userId = CryptoUtils.getUserId();
     const receiptFile = this.receiptForm.get("receiptFile")?.value as File | null;
 
     if (!userId || !receiptFile) {
@@ -277,7 +278,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
     const formData = new FormData();
     formData.append("receipt_file", receiptFile);
     formData.append("amount", this.amount);
-    formData.append("user_id", userId);
+    formData.append("user_id", String(userId));
     formData.append("payment_mode", "offline");
 
     if (this.referenceId) {
@@ -286,7 +287,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
 
     this.isReceiptUploading = true;
 
-    this.paymentService.uploadPaymentReceipt(formData, userId).subscribe({
+    this.paymentService.uploadPaymentReceipt(formData, String(userId)).subscribe({
       next: (response: any) => {
         this.isReceiptUploading = false;
 
@@ -353,7 +354,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
               ],
             });
 
-            const userId = localStorage.getItem("userId");
+            const userId = CryptoUtils.getUserId();
             if (!userId) {
               throw new Error("User not logged in.");
             }
@@ -366,7 +367,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
                     amount: this.amount,
                     reference_id: this.referenceId || "",
                   },
-                  userId
+                  String(userId)
                 )
                 .subscribe({
                   next: () => resolve(),

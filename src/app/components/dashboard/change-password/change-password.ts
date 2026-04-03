@@ -12,6 +12,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ToastrService } from "ngx-toastr";
 import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
+import { CryptoUtils } from "../../../shared/utils/crypto.utils";
 
 @Component({
   selector: "app-change-password",
@@ -64,7 +65,7 @@ export class ChangePassword implements OnInit {
   onClickSubmit(data: any) {
     if (this.formData.invalid) return;
 
-    const id = localStorage.getItem("userId");
+    const id = CryptoUtils.getUserId();
     const password = data.password;
     const newPassword = data.new_password;
     const confirmPassword = data.confirm;

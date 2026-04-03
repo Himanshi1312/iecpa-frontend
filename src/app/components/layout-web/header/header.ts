@@ -8,6 +8,7 @@ import { filter, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { Dashboard } from '../../../services/dashboard-services/dashboard';
 import { logoUrl, storageUrl } from '../../../shared/utils/asset-url';
+import { CryptoUtils } from '../../../shared/utils/crypto.utils';
 
 @Component({
   selector: 'app-header',
@@ -32,9 +33,9 @@ export class Header implements OnInit {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
-      console.log("Header component running in browser", localStorage.getItem("userId"));
-      this.authToken = localStorage.getItem("accessToken") ?? "";
-      const userId = localStorage.getItem("userId");
+      console.log("Header component running in browser", CryptoUtils.getUserId());
+      this.authToken = CryptoUtils.isLoggedIn() ? "true" : null;
+      const userId = CryptoUtils.getUserId();
       console.log("User ID from localStorage:", userId);
       if (userId !== null) {
         this.reloadProfileData(userId);
@@ -47,7 +48,7 @@ export class Header implements OnInit {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
         if (isPlatformBrowser(this.platformId)) {
-          this.authToken = localStorage.getItem("accessToken") ?? "";
+          this.authToken = CryptoUtils.isLoggedIn() ? "true" : null;
         }
       });
   }
@@ -56,9 +57,7 @@ export class Header implements OnInit {
     this.authService.logout().subscribe({
       next: () => {
         if (isPlatformBrowser(this.platformId)) {
-          localStorage.removeItem('accessToken');
-          localStorage.removeItem('isUserLoggedIn');
-          localStorage.removeItem('userId');
+          CryptoUtils.clearStorage();
         }
         this.authToken = null;
         this.router.navigate(['/login']);
