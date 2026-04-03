@@ -1,10 +1,11 @@
 import { Injectable } from "@angular/core";
 import { Observable, of, BehaviorSubject } from "rxjs";
-import { tap, delay, map } from "rxjs/operators";
+import { tap, delay, map, switchMap } from "rxjs/operators";
 import { HttpClient } from "@angular/common/http";
 import { HttpHeaders } from "@angular/common/http";
 import { catchError } from "rxjs/operators";
 import { environment } from "../../../environments/environment";
+import { CryptoUtils } from "../../shared/utils/crypto.utils";
 
 @Injectable({
   providedIn: "root",
@@ -12,6 +13,8 @@ import { environment } from "../../../environments/environment";
 export class Auth {
   private isUserLoggedInSubject = new BehaviorSubject<boolean>(false);
   baseUrl = environment.BACKEND_API_BASE_URL;
+  // Note: Ensure ENCRYPTION_KEY exists in your environment files
+  private static secretKey = environment.ENCRYPTION_KEY || "fallback_secret_key_123!";
 
   constructor(private http: HttpClient) {
     if (typeof window !== "undefined" && window.sessionStorage) {
@@ -21,40 +24,48 @@ export class Auth {
     }
   }
 
+  // Note: All logic for encryption/decryption moved to CryptoUtils
+
+  private get xsrfToken(): string | null {
+    if (typeof document === 'undefined') return null;
+    const match = document.cookie.match(new RegExp('(^|;\\s*)(XSRF-TOKEN)=([^;]*)'));
+    return match ? decodeURIComponent(match[3]) : null;
+  }
+
+  private initCsrf(): Observable<any> {
+    if (this.xsrfToken) {
+      return of(true);
+    }
+    return this.http.get(`${this.baseUrl}/sanctum/csrf-cookie`, { withCredentials: true, observe: 'response' });
+  }
+
   clearSessionState(): void {
     if (typeof window === "undefined") {
       this.isUserLoggedInSubject.next(false);
       return;
     }
 
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("isUserLoggedIn");
-    localStorage.removeItem("userId");
-    localStorage.removeItem("userRole");
+    CryptoUtils.clearStorage();
     this.isUserLoggedInSubject.next(false);
   }
 
   register(formData: any): Observable<any> {
-    return this.http
-      .post<any>(`${this.baseUrl}/api/store-member`, formData)
-      .pipe(
-        map((response) => {
+    return this.initCsrf().pipe(
+      switchMap(() => {
+        return this.http.post<any>(`${this.baseUrl}/api/store-member`, formData, { withCredentials: true });
+      }),
+      map((response) => {
           console.log("REGISTER RESPONSE:", response);
 
-          const token = response?.token ?? "";
           const userId = response?.response?.id ?? null;
 
-          if (token) {
-            localStorage.setItem("accessToken", token);
-            localStorage.setItem("isUserLoggedIn", "true");
-          }
-
           if (userId) {
-            localStorage.setItem("userId", String(userId));
+            CryptoUtils.setUserId(userId);
+            CryptoUtils.setUserDetails(response?.response);
           } else {
             console.error("No userId found in response!");
           }
-          this.isUserLoggedInSubject.next(!!token);
+          this.isUserLoggedInSubject.next(true);
           return response;
         }),
         catchError((error) => {
@@ -67,21 +78,23 @@ export class Auth {
 
 
   login(userName: string, password: string): Observable<boolean> {
-    return this.http
-      .post<any>(`${this.baseUrl}/api/login`, {
-        email: userName,
-        password: password,
-      })
-      .pipe(
-        map((response) => {
-          // const isLoggedIn = !!response;
-          const isLoggedIn = response;
+    return this.initCsrf().pipe(
+      switchMap(() => {
+        return this.http.post<any>(`${this.baseUrl}/api/login`, {
+          email: userName,
+          password: password,
+        }, { withCredentials: true });
+      }),
+      map((response) => {
+        const isLoggedIn = response;
           console.log("LOGIN RESPONSE111111111:", response);
-          localStorage.setItem("isUserLoggedIn", isLoggedIn ? "true" : "false");
-          localStorage.setItem("accessToken", response.token);
-          localStorage.setItem("userId", response.id);
-          localStorage.setItem("userRole", response.user_type);
-          this.isUserLoggedInSubject.next(isLoggedIn);
+          
+          if (isLoggedIn) {
+            CryptoUtils.setUserId(response.id);
+            CryptoUtils.setUserDetails(response);
+          }
+          
+          this.isUserLoggedInSubject.next(!!isLoggedIn);
           return isLoggedIn;
         }),
         tap((val) => console.log("Is User Authentication successful: " + val)),
@@ -90,14 +103,7 @@ export class Auth {
   }
 
   logout(): Observable<boolean> {
-    const token = localStorage.getItem("accessToken");
-    if (!token) return of(false);
-
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-    });
-
-    return this.http.get<void>(`${this.baseUrl}/api/logout`, { headers }).pipe(
+    return this.http.get<void>(`${this.baseUrl}/api/logout`, { withCredentials: true }).pipe(
       tap(() => {
         this.clearSessionState();
       }),

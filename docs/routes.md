@@ -65,6 +65,7 @@
 
 - The root route uses `Layout`.
 - The dashboard route uses `SidebarLayout`.
+- Route components are loaded with `loadComponent(...)`, so the route table is also the lazy-loading map for the app.
 - Selected public routes use `MetaResolver` for SEO metadata.
 - `authenticateGuard` relies on browser storage, so guard behavior must stay browser-safe.
 - Session-expiry handling lives in the HTTP interceptor, which clears auth state and redirects to `/login` on 401/403 responses.

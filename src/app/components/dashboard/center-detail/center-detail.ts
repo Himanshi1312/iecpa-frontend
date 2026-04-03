@@ -1,4 +1,4 @@
-﻿import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
+import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -22,6 +22,7 @@ import {
   normalizeCountryCodeValue,
   syncPhoneCountryCode,
 } from "../../../shared/utils/phone-utils";
+import { CryptoUtils } from "../../../shared/utils/crypto.utils";
 
 @Component({
   selector: "app-center-detail",
@@ -39,7 +40,7 @@ export class CenterDetailComponent implements OnInit {
   centreSelectedCountryISO: CountryISO = CountryISO.India;
   imagePreviewUrl: string | ArrayBuffer | null = null;
   loading = true;
-  userId: string | number | null = localStorage.getItem("userId");
+  userId: string | number | null = CryptoUtils.getUserId();
 
   constructor(
     private profileService: Dashboard,

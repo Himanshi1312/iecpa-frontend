@@ -18,6 +18,24 @@ Use a simple entry format:
 
 ## Entries
 
+### 2026-04-03
+
+- Summary: Migrated to Laravel Sanctum HttpOnly cookie-based authentication with global error interception.
+- Type: Security / Authentication / Architecture
+- Files: `src/app/interceptors/credentials.interceptor.ts`, `src/app/services/auth-services/auth.ts`, `src/app/interceptors/error.interceptor.ts`, `src/app/app.config.ts`, `src/environments/environment.development.ts`, `docs/architecture.md`, `docs/ai-maintenance.md`
+- Why: Switch from insecure client-side token storage to robust HttpOnly cookies and centralized CSRF and session expiry handling.
+- Impact: Authentication now relies on cross-domain cookies and `X-XSRF-TOKEN` headers. Added global error interceptor to cleanly force logout on 401/419 API errors. Local development environment points backend to localhost to satisfy SameSite security requirements.
+- Docs updated: Yes
+
+### 2026-04-02
+
+- Summary: Consolidated performance work, auth and detail-page fixes, homepage content updates, and About Us/header UI refinements
+- Type: Frontend / Optimization / UI fixes / Content updates
+- Files: `src/app/app.routes.ts`, `src/app/components/auth/register-assistant/register-assistant.html`, `src/app/components/auth/register-assistant/register-assistant.ts`, `src/app/components/auth/register-manufacture/register-manufacture.html`, `src/app/components/auth/register-practitioner/register-practitioner.html`, `src/app/components/contact-us/contact-us.html`, `src/app/components/contact-us/contact-us.ts`, `src/app/components/homepage/home/home.html`, `src/app/components/layout-web/header/header.html`, `src/app/components/about-us/about-us.html`, `src/assets/css/custom.css`, `src/app/shared/utils/api-error-utils.ts`, `src/app/shared/components/profile-detail-tabs`, `src/app/components/shared/partner-slider`, `docs/architecture.md`, `docs/flows.md`, `docs/routes.md`, `docs/ai-maintenance.md`
+- Why: Improve load behavior, reduce frontend friction in auth and detail views, refresh homepage-managed content, and fix public-site layout and navigation issues
+- Impact: The app gained route-level loading/build optimizations, cleaner auth form handling, improved member/detail page behavior, updated homepage sections and contact phone-country-code handling, and better About Us/menu presentation
+- Docs updated: Yes
+
 ### 2026-04-01
 
 - Summary: Moved shared detail access logic into a dedicated guard folder

@@ -9,7 +9,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 1. User opens `/` or `/home`.
 1. `Layout` renders the shared public shell.
 1. `Home` loads backend-driven collections for committees, assistants, manufacturers, events, blogs, centers, publications, testimonials, and galleries.
-1. The page shows a hero area, category shortcuts, membership cards, and content sections.
+1. The page shows a hero area, category shortcuts, membership cards, content sections, and a reusable partner-logo slider near the lower marketing sections.
 1. The homepage also embeds the contact form entry point.
 
 ## Browse Flow
@@ -18,6 +18,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 1. User explores member directories such as centers, committee members, practitioners, assistants, and manufacturers.
 1. Detail pages open from the selected item.
 1. Some detail experiences may use access control logic when active membership is required.
+1. Practitioner, assistant, manufacturer, and committee-member detail pages now use a shared tabbed profile-detail layout instead of repeating bespoke markup in each screen.
 1. Detail pages for practitioners, assistants, and manufacturers now honor `Number(paymentStatus) === 1` plus active status through the shared detail guard.
 1. Practitioner, assistant, and manufacturer cards now use `Number(paymentStatus) === 1` plus active status to decide whether the detail action is available.
 1. The centers directory supports debounced search, pagination, and backend image URL normalization before rendering.
@@ -30,6 +31,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 1. Logged-out users can reach auth pages.
 1. Logged-in users are redirected away from auth pages.
 1. Successful login stores auth state and routes the user to `/dashboard`.
+1. Auth-facing forms surface backend validation messages through a shared API error formatter instead of relying only on generic toast errors.
 1. If an API call returns `401` or `403`, the interceptor clears the session, sets a flash message, and redirects the user to `/login`.
 
 ## Registration Flow
@@ -37,8 +39,16 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 1. User selects practitioner, assistant, or manufacturer registration.
 1. The selected route opens the member-specific registration form.
 1. The frontend validates the form and submits it to the backend API.
+1. Validation and backend field errors are shown through the shared API error utility so users see direct field-level failure messages when available.
 1. The backend is expected to create the record in a pending-payment state.
 1. The user is directed to payment and a success message confirms the next step.
+
+## Contact Flow
+
+1. User opens `/contact-us` or submits from the homepage contact entry.
+1. The contact form uses `ngx-intl-tel-input` for the mobile field.
+1. The frontend submits the raw phone number separately from the selected dial code using the `country_code` payload field.
+1. Successful submission resets the form and phone input state.
 
 ## Payment Flow
 
@@ -65,6 +75,7 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 - Registration starts from the public site and ends in payment.
 - Payment activates membership when successful.
 - Dashboard is the authenticated member area.
+- Contact submissions should preserve separate phone-number and dial-code handling.
 - Profile and center phone inputs should be updated with backend `*_country_code_meta` payloads when the flag must reflect the saved country.
 - Practitioner, assistant, and manufacturer profile gating should use `Number(paymentStatus) === 1` instead of inferring payment from the `payments` array.
 - Centers should preserve their search and pagination behavior when extending the listing UI.

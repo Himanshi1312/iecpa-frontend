@@ -25,6 +25,7 @@ import {
   normalizeCountryCodeValue,
   syncPhoneCountryCode,
 } from "../../../shared/utils/phone-utils";
+import { CryptoUtils } from "../../../shared/utils/crypto.utils";
 
 @Component({
   selector: "app-profile-detail",
@@ -114,7 +115,7 @@ export class ProfileDetail implements OnInit {
     applyPhoneValidationState(this.profileForm.get("whatsapp_no"), { required: false });
 
     this.loadCountries().subscribe(() => {
-      const id = localStorage.getItem("userId");
+      const id = CryptoUtils.getUserId();
       this.reloadProfileData(id);
     });
 
@@ -422,7 +423,7 @@ export class ProfileDetail implements OnInit {
       }
     });
 
-    const id = localStorage.getItem("userId");
+    const id = CryptoUtils.getUserId();
 
     this.profileService.updateProfileData(formData, id).subscribe({
       next: (response) => {
