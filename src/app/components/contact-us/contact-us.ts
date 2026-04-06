@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { HomeServices } from "../../services/home-services/home-services";
 import { catchError, map } from "rxjs/operators";
@@ -38,6 +38,7 @@ export class ContactUs {
   data: any = null;
   SearchCountryField = SearchCountryField;
   CountryISO = CountryISO;
+  @Input() showBanner: boolean = true;
 
   constructor(
     private homeServices: HomeServices,

@@ -73,6 +73,9 @@ export class Header implements OnInit {
           const data = responseData ? { ...responseData } : null;
           console.log("topheaderData", data);
           data.image = logoUrl(data?.image);
+           this.socialLinks(data?.profile_instagram);
+           this.socialLinks(data?.profile_fb);
+           this.socialLinks(data?.profile_youtube);
           return data;
         }),
         catchError((error) => {
@@ -116,5 +119,11 @@ export class Header implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       this.isSticky = window.scrollY > 120;
     }
+  }
+   socialLinks(url: string): boolean { 
+    if(!url){
+      return false;
+    }
+    return true;
   }
 }

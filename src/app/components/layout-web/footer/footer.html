@@ -38,18 +38,18 @@
             </div>
             <div class="col-md-2" *ngIf="data$ | async as footerData">
               <ul class="list-inline mb-0 footer-social">
-                <li class="list-inline-item me-3">
-                  <a href="https://www.instagram.com/internationalecp" aria-label="Instagram" class="instagram">
+                <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_instagram)">
+                  <a href={{footerData.profile_instagram}} aria-label="Instagram" class="instagram">
                     <i aria-hidden="true" class="fab fa-instagram fs-5"></i>
                   </a>
                 </li>
-                <li class="list-inline-item me-3">
-                  <a href="https://www.facebook.com/InternationalECPAssociation" aria-label="Facebook" class="facebook">
+                <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_fb)">
+                  <a href={{footerData.profile_fb}} aria-label="Facebook" class="facebook">
                     <i aria-hidden="true" class="fab fa-facebook-f fs-5"></i>
                   </a>
                 </li>
-                <li class="list-inline-item me-3">
-                  <a href="https://www.youtube.com/@internationalecpassociation" aria-label="YouTube" class="youtube">
+                <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_youtube)">
+                  <a href={{footerData.profile_youtube}} aria-label="YouTube" class="youtube">
                     <i aria-hidden="true" class="fab fa-youtube fs-5"></i>
                   </a>
                 </li>

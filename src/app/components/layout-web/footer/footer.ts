@@ -23,6 +23,11 @@ export class Footer implements OnInit {
 
         if (data) {
           data.image = logoUrl(data?.image);
+           this.socialLinks(data?.profile_instagram);
+          this.socialLinks(data?.profile_fb);
+           this.socialLinks(data?.profile_youtube);
+
+          console.log("Footer data fetched successfully:", data);
         }
 
         return data;
@@ -42,5 +47,11 @@ export class Footer implements OnInit {
 
   goToPayment() {
     this.router.navigate(["dashboard/payment"]);
+  }
+  socialLinks(url: string): boolean { 
+    if(!url){
+      return false;
+    }
+    return true;
   }
 }
