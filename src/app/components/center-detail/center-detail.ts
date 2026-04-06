@@ -7,11 +7,16 @@ import { MemberServices } from "../../services/member-services/member-services";
 import { storageUrl } from "../../shared/utils/asset-url";
 import { ProtectedDetailPage } from "../../shared/utils/protected-detail-page";
 import { DetailPageState } from "../../shared/components/detail-page-state/detail-page-state";
+import {
+  ProfileDetailField,
+  ProfileDetailTabsComponent,
+  ProfileDetailTab,
+} from "../../shared/components/profile-detail-tabs/profile-detail-tabs";
 
 @Component({
   selector: "app-center-detail",
   standalone: true,
-  imports: [CommonModule, DetailPageState],
+  imports: [CommonModule, DetailPageState, ProfileDetailTabsComponent],
   templateUrl: "./center-detail.html",
   styleUrl: "./center-detail.css",
 })
@@ -42,8 +47,10 @@ export class CenterDetail extends ProtectedDetailPage {
             }
 
             return {
-              ...center,
-              image: storageUrl(center.image),
+              heading: "Centre Details",
+              title: center.name,
+              subtitle: "",
+              tabs: this.buildTabs(center),
             };
           }),
           catchError((error) => {
@@ -56,5 +63,24 @@ export class CenterDetail extends ProtectedDetailPage {
         );
       })
     );
+  }
+
+  private buildTabs(center: any): ProfileDetailTab[] {
+    return [
+      {
+        id: "centre",
+        label: "Centre Details",
+        image: storageUrl(center.image),
+        imageAlt: center.name || "Centre image",
+        fields: this.compactFields([
+          this.textField("Centre Name", center.name),
+          this.textField("Email Address", center.email),
+          this.phoneField("Contact Number", center.contact, center.country_code_meta),
+          this.textField("Address", center.address),
+          this.linkField("Map Link", center.link),
+        ]),
+        emptyMessage: "Centre details are not available.",
+      }
+    ];
   }
 }

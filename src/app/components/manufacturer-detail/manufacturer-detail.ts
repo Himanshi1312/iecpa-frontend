@@ -52,10 +52,9 @@ export class ManufacturerDetail extends ProtectedDetailPage {
             }
 
             return {
-              heading: "Manufacturer Profile",
+              heading: "Manufacturer Details",
               title: manufacturer.name,
-              subtitle: `${manufacturer.user_type || "Manufacturer"}${manufacturer.is_commitee == 1 ? " - Committee Member" : ""
-                }`,
+              subtitle: "Use the tabs to switch between personal details, centre details and brief profile.",
               tabs: this.buildTabs(manufacturer),
             };
           }),
@@ -84,15 +83,15 @@ export class ManufacturerDetail extends ProtectedDetailPage {
         image: storageUrl(manufacturer.image),
         imageAlt: manufacturer.name || "Manufacturer image",
         fields: this.compactFields([
-          this.field("Name", manufacturer.name),
-          this.field(
-            "Position",
-            `${manufacturer.user_type || "Manufacturer"}${manufacturer.is_commitee == 1 ? " (Committee Member)" : ""
-            }`
-          ),
-          this.field("Phone", manufacturer.mobile),
-          this.field("E-mail", manufacturer.email),
-          this.field("Gender", manufacturer.gender),
+          this.textField("Full Name", manufacturer.name),
+          this.textField("Email Address", manufacturer.email),
+          this.phoneField("Mobile Number", manufacturer.mobile, manufacturer.country_code_meta),
+          this.phoneField("WhatsApp Number", manufacturer.whatsapp_no, manufacturer.whatsapp_country_code_meta),
+          this.textField("Gender", manufacturer.gender),
+          this.idField("Country", manufacturer.country_id),
+          this.idField("State", manufacturer.state_id),
+          this.idField("City", manufacturer.city_id),
+          this.textField("Address", manufacturer.address),
         ]),
       },
       {
@@ -101,11 +100,15 @@ export class ManufacturerDetail extends ProtectedDetailPage {
         image: storageUrl(manufacturer.centre?.image) || storageUrl(manufacturer.image),
         imageAlt: manufacturer.centre?.name || manufacturer.name || "Centre image",
         fields: this.compactFields([
-          this.field("Centre Name", manufacturer.centre?.name),
-          this.field("Centre Email", manufacturer.centre?.email),
-          this.field("Centre Contact", manufacturer.centre?.contact),
-          this.field("Centre Address", manufacturer.centre?.address),
-          this.field("Centre Map Link", manufacturer.centre?.link),
+          this.textField("ECP Centre Name", manufacturer.centre?.name),
+          this.textField("ECP Centre Email", manufacturer.centre?.email),
+          this.phoneField(
+            "ECP Centre Contact Number",
+            manufacturer.centre?.contact,
+            manufacturer.centre?.country_code_meta
+          ),
+          this.textField("Centre Address", manufacturer.centre?.address),
+          this.linkField("ECP Centre Map Link", manufacturer.centre?.link),
         ]),
         emptyMessage: "Centre details are not available for this manufacturer.",
       },
@@ -115,22 +118,11 @@ export class ManufacturerDetail extends ProtectedDetailPage {
         image: storageUrl(manufacturer.image),
         imageAlt: manufacturer.name || "Manufacturer image",
         fields: this.compactFields([
-          this.field("Brief Profile", manufacturer.brief_profile),
+          this.textField("Brief Profile", manufacturer.brief_profile),
         ]),
         emptyMessage: "Brief profile is not available for this manufacturer.",
       },
     ];
   }
 
-  private field(label: string, value: any): ProfileDetailField | null {
-    if (value === null || value === undefined || value === "") {
-      return null;
-    }
-
-    return { label, value: String(value), kind: "text" };
-  }
-
-  private compactFields(fields: Array<ProfileDetailField | null>): ProfileDetailField[] {
-    return fields.filter((field): field is ProfileDetailField => field !== null);
-  }
 }

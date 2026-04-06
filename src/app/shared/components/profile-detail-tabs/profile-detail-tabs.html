@@ -31,8 +31,11 @@
             <div class="detail-label">{{ field.label }}</div>
             <div class="detail-value" [ngSwitch]="field.kind || 'text'">
               <span *ngSwitchCase="'text'">{{ field.value }}</span>
-              <a *ngSwitchCase="'link'" [href]="field.value" target="_blank" rel="noopener noreferrer">
-                Click here to open link in map
+              <a *ngSwitchCase="'email'" [href]="field.href || 'mailto:' + field.value">{{ field.value }}</a>
+              <a *ngSwitchCase="'mobile'" [href]="field.href || 'tel:' + field.value">{{ field.value }}</a>
+              <a *ngSwitchCase="'whatsapp'" [href]="field.href || field.value" target="_blank" rel="noopener noreferrer">{{ field.value }}</a>
+              <a *ngSwitchCase="'link'" [href]="field.href || field.value" target="_blank" rel="noopener noreferrer">
+                Click here to open link in map <i class="fa fa-external-link" aria-hidden="true"></i>
               </a>
               <a *ngSwitchCase="'image'" [href]="field.value" target="_blank" rel="noopener noreferrer">
                 <img [src]="field.value" [alt]="field.label" class="detail-image-preview" />

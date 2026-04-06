@@ -4,7 +4,8 @@ import { Component, Input, OnChanges } from "@angular/core";
 export interface ProfileDetailField {
   label: string;
   value: string;
-  kind?: "text" | "link" | "image";
+  kind?: "text" | "link" | "image" | "mobile" | "email" | "whatsapp";
+  href?: string;
 }
 
 export interface ProfileDetailTab {

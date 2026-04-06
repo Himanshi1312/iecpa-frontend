@@ -1,18 +1,18 @@
-<Header>
+<header>
   <div class="ekit-template-content-markup ekit-template-content-header ekit-template-content-theme-support">
     <div data-elementor-type="wp-post" data-elementor-id="3822" class="elementor elementor-3822">
       <div class="elementor-element elementor-element-b1a20bc e-flex e-con-boxed e-con e-parent" data-id="b1a20bc"
         data-element_type="container" data-settings='{"background_background":"gradient"}'>
         <div class="e-con-inner row">
-          <div class="col-md-8 elementor-element elementor-element-6afb771 e-con-full e-flex e-con e-child" data-id="6afb771"
-            data-element_type="container">
+          <div class="col-md-8 elementor-element elementor-element-6afb771 e-con-full e-flex e-con e-child"
+            data-id="6afb771" data-element_type="container">
             <div
               class="elementor-element elementor-element-01ee7af elementor-widget__width-auto topbar-contact-info ekit-equal-height-disable elementor-widget elementor-widget-elementskit-icon-box"
               data-id="01ee7af" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
               data-widget_type="elementskit-icon-box.default">
               <div class="elementor-widget-container">
                 <div class="ekit-wid-con">
-                  <a href="#" class="ekit_global_links">
+                  <a [href]="data?.email ? 'mailto:' + data.email : 'javascript:void(0)'" class="ekit_global_links">
                     <div
                       class="elementskit-infobox text-left text-left icon-lef-right-aligin elementor-animation- media">
                       <div class="elementskit-box-header elementor-animation-">
@@ -35,7 +35,7 @@
               data-widget_type="elementskit-icon-box.default">
               <div class="elementor-widget-container">
                 <div class="ekit-wid-con">
-                  <a href="mailto:info@domainname.com" class="ekit_global_links">
+                  <a [href]="data?.mobile ? 'tel:' + data.mobile : 'javascript:void(0)'" class="ekit_global_links">
                     <div
                       class="elementskit-infobox text-left text-left icon-lef-right-aligin elementor-animation- media">
                       <div class="elementskit-box-header elementor-animation-">
@@ -127,8 +127,8 @@
               </div>
             </div>
           </div>
-          <div class="elementor-element elementor-element-e2b5f2c e-con-full e-flex e-con e-child menu-nav-custom" data-id="e2b5f2c"
-            data-element_type="container">
+          <div class="elementor-element elementor-element-e2b5f2c e-con-full e-flex e-con e-child menu-nav-custom"
+            data-id="e2b5f2c" data-element_type="container">
             <div
               class="elementor-element elementor-element-78b1cea header-menu-items elementor-widget elementor-widget-ekit-menu-nav-custom"
               data-id="78b1cea" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
@@ -158,26 +158,12 @@
                         data-vertical-menu="750px">
                         <a routerLink="about-us" class="ekit-menu-nav-link">About IECPA</a>
                       </li>
-                      <!-- add about menu -->
-                        <!-- <li id="menu-item-4271"
-                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
-                        routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
-                        data-vertical-menu="750px">
-                        <a routerLink="about-us" class="ekit-menu-nav-link">About IECPA</a>
-                      </li> -->
-
-                      <!-- <li id="menu-item-4271"
-                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
-                        routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
-                        data-vertical-menu="750px">
-                        <a routerLink="publications" class="ekit-menu-nav-link">Publication</a>
-                      </li> -->
                       <li id="menu-item-4280"
                         class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4280 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
                         data-vertical-menu="750px">
-                        <a href="#" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Directory<i aria-hidden="true"
-                            class="icon icon-down-arrow1 elementskit-submenu-indicator"></i></a>
+                        <a href="javascript:void(0)" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Directory<i
+                            aria-hidden="true" class="icon icon-down-arrow1 elementskit-submenu-indicator"></i></a>
                         <ul class="elementskit-dropdown elementskit-submenu-panel">
                           <li id="menu-item-4276"
                             class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
@@ -185,254 +171,100 @@
                             data-vertical-menu="750px">
                             <a routerLink="practitioners" class="dropdown-item">IECPA Practitioners</a>
                           </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="manufacturers" class="dropdown-item">IECPA Manufacturers</a>
                           </li>
 
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="assistants" class="dropdown-item">IECPA Assistants</a>
                           </li>
 
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="committee-members" class="dropdown-item">IECPA Committee Members</a>
                           </li>
 
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="centers" class="dropdown-item">IECPA Centers</a>
                           </li>
-                          <!-- <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
-                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
-                            data-vertical-menu="750px">
-                            <a routerLink="events" class="dropdown-item">IECPA Events</a>
-                          </li> -->
-                          <!-- <li id="menu-item-9113"
-                          class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9113 nav-item elementskit-mobile-builder-content"
-                          data-vertical-menu="750px">
-                          <a routerLink="our-team" class="dropdown-item">Our Team</a>
-                        </li>
-                        <li id="menu-item-4278"
-                          class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4278 nav-item elementskit-mobile-builder-content"
-                          data-vertical-menu="750px">
-                          <a href="our-team/dr-esther-howard/index.htm" class="dropdown-item">Doctor Details</a>
-                        </li>
-
-                        <li id="menu-item-8328"
-                          class="menu-item menu-item-type-post_type_archive menu-item-object-awaiken-casestudy menu-item-8328 nav-item elementskit-mobile-builder-content"
-                          data-vertical-menu="750px">
-                          <a href="casestudy/index.htm" class="dropdown-item">Case Study</a>
-                        </li>
-
-                        <li id="menu-item-10325"
-                          class="menu-item menu-item-type-post_type menu-item-object-awaiken-casestudy menu-item-10325 nav-item elementskit-mobile-builder-content"
-                          data-vertical-menu="750px">
-                          <a href="casestudy/diagnostics-surgeon-2/index.htm" class="dropdown-item">Case Study
-                            Details</a>
-                        </li> -->
-                          <!-- <li id="menu-item-9235"
-                          class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9235 nav-item elementskit-mobile-builder-content"
-                          data-vertical-menu="750px">
-                          <a href="faqs/index.htm" class="dropdown-item">FAQs</a>
-                        </li>
-
-                        <li id="menu-item-10542"
-                          class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10542 nav-item elementskit-mobile-builder-content"
-                          data-vertical-menu="750px">
-                          <a href="https://demo.awaikenthemes.com/dispnsary/404" class="dropdown-item">404</a>
-                        </li> -->
-
-                          <!-- <li id="menu-item-5791"
-                          class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-5791 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
-                          data-vertical-menu="750px">
-                          <a href="#" class="dropdown-item">Header Layout<i aria-hidden="true"
-                              class="icon icon-down-arrow1 elementskit-submenu-indicator"></i></a>
-                          <ul class="elementskit-dropdown elementskit-submenu-panel">
-                            <li id="menu-item-5796"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5796 nav-item elementskit-mobile-builder-content"
-                              data-vertical-menu="750px">
-                              <a target="_blank" href="index-1.htm?elementskit_template=header"
-                                class="dropdown-item">Header Layout 1</a>
-                            </li>
-
-                            <li id="menu-item-5797"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5797 nav-item elementskit-mobile-builder-content"
-                              data-vertical-menu="750px">
-                              <a target="_blank" href="index-2.htm?elementskit_template=header-layout-2"
-                                class="dropdown-item">Header Layout 2</a>
-                            </li>
-
-                            <li id="menu-item-5799"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5799 nav-item elementskit-mobile-builder-content"
-                              data-vertical-menu="750px">
-                              <a target="_blank" href="index-3.htm?elementskit_template=header-layout-3"
-                                class="dropdown-item">Header Layout 3</a>
-                            </li>
-
-                            <li id="menu-item-5800"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5800 nav-item elementskit-mobile-builder-content"
-                              data-vertical-menu="750px">
-                              <a target="_blank" href="index-4.htm?elementskit_template=header-layout-4"
-                                class="dropdown-item">Header Layout 4</a>
-                            </li>
-                          </ul>
-                        </li>
-
-                        <li id="menu-item-6084"
-                          class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-6084 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
-                          data-vertical-menu="750px">
-                          <a href="#" class="dropdown-item">Footer Layout<i aria-hidden="true"
-                              class="icon icon-down-arrow1 elementskit-submenu-indicator"></i></a>
-                          <ul class="elementskit-dropdown elementskit-submenu-panel">
-                            <li id="menu-item-6085"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6085 nav-item elementskit-mobile-builder-content"
-                              data-vertical-menu="750px">
-                              <a target="_blank" href="index-5.htm?elementskit_template=footer"
-                                class="dropdown-item">Footer Layout 1</a>
-                            </li>
-
-                            <li id="menu-item-6086"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6086 nav-item elementskit-mobile-builder-content"
-                              data-vertical-menu="750px">
-                              <a target="_blank" href="index-6.htm?elementskit_template=footer-layout-2"
-                                class="dropdown-item">Footer Layout 2</a>
-                            </li>
-
-                            <li id="menu-item-6087"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6087 nav-item elementskit-mobile-builder-content"
-                              data-vertical-menu="750px">
-                              <a target="_blank" href="index-7.htm?elementskit_template=footer-layout-3"
-                                class="dropdown-item">Footer Layout 3</a>
-                            </li>
-
-                            <li id="menu-item-6088"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-6088 nav-item elementskit-mobile-builder-content"
-                              data-vertical-menu="750px">
-                              <a target="_blank" href="index-8.htm?elementskit_template=footer-layout-4"
-                                class="dropdown-item">Footer Layout 4</a>
-                            </li>
-                          </ul>
-                        </li> -->
                         </ul>
                       </li>
-                      <li id="menu-item-4271"
-                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
+                      <li
+                        class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                         data-vertical-menu="750px">
                         <a routerLink="events" class="ekit-menu-nav-link">Events</a>
                       </li>
 
-                      <li id="menu-item-4271"
-                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
+                      <li
+                        class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                         data-vertical-menu="750px">
                         <a routerLink="publications" class="ekit-menu-nav-link">Publication</a>
                       </li>
 
-                      <!-- <li id="menu-item-4280"
-                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4280 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
+                      <li
+                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
                         data-vertical-menu="750px">
-                        <a href="#" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Testimonials<i
+                        <a href="javascript:void(0)" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Media Center<i
                             aria-hidden="true" class="icon icon-down-arrow1 elementskit-submenu-indicator"></i></a>
                         <ul class="elementskit-dropdown elementskit-submenu-panel">
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
-                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
-                            data-vertical-menu="750px">
-                            <a routerLink="testimonials" class="dropdown-item">Text Testimonials</a>
-                          </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
-                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
-                            data-vertical-menu="750px">
-                            <a routerLink="video-testimonials" class="dropdown-item">Video Testimonials</a>
-                          </li>
-                        </ul>
-                      </li> -->
-                      <!-- <li id="menu-item-4280"
-                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4280 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
-                        routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
-                        data-vertical-menu="750px">
-                        <a href="#" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Gallery<i aria-hidden="true"
-                            class="icon icon-down-arrow1 elementskit-submenu-indicator"></i></a>
-                        <ul class="elementskit-dropdown elementskit-submenu-panel">
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
-                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
-                            data-vertical-menu="750px">
-                            <a routerLink="video-gallery" class="dropdown-item">Video Gallery</a>
-                          </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
-                            routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
-                            data-vertical-menu="750px">
-                            <a routerLink="image-gallery" class="dropdown-item">Image Gallery</a>
-                          </li>
-                        </ul>
-                      </li> -->
-                      <li id="menu-item-4280"
-                        class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-4280 nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"
-                        routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
-                        data-vertical-menu="750px">
-                        <a href="#" class="ekit-menu-nav-link ekit-menu-dropdown-toggle">Media Center<i
-                            aria-hidden="true" class="icon icon-down-arrow1 elementskit-submenu-indicator"></i></a>
-                        <ul class="elementskit-dropdown elementskit-submenu-panel">
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="expert-interview-video" class="dropdown-item">Expert Interview</a>
                           </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="patient-success-article" class="dropdown-item">Success Article</a>
                           </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="media-coverage-video" class="dropdown-item">Media Coverage</a>
                           </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="video-gallery" class="dropdown-item">Video Gallery</a>
                           </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="image-gallery" class="dropdown-item">Image Gallery</a>
                           </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="testimonials" class="dropdown-item">Text Testimonials</a>
                           </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="video-testimonials" class="dropdown-item">Video Testimonials</a>
                           </li>
-                          <li id="menu-item-4276"
-                            class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4276 nav-item elementskit-mobile-builder-content"
+                          <li
+                            class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                             routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                             data-vertical-menu="750px">
                             <a routerLink="blogs" class="dropdown-item">Blogs</a>
@@ -440,17 +272,12 @@
 
                         </ul>
                       </li>
-                      <li id="menu-item-4271"
-                        class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4271 nav-item elementskit-mobile-builder-content"
+                      <li
+                        class="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content"
                         routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: true }"
                         data-vertical-menu="750px">
                         <a routerLink="contact-us" class="ekit-menu-nav-link">Contact Us</a>
                       </li>
-                      <!-- <li id="menu-item-4274"
-                      class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4274 nav-item elementskit-mobile-builder-content"
-                      data-vertical-menu="750px">
-                      <a routerLink="contact-us" class="ekit-menu-nav-link">Contact Us</a>
-                    </li> -->
                     </ul>
                     <div class="elementskit-nav-identity-panel">
                       <button class="elementskit-menu-close elementskit-menu-toggler" type="button">
@@ -471,18 +298,14 @@
               <div class="elementor-widget-container">
                 <div class="dropdown page-btn" *ngIf="!authToken">
                   <!-- Desktop Version: Text Button -->
-                  <button type="button"
-                          data-bs-toggle="dropdown"
-                          aria-expanded="false"
-                          class="btn dropdown-toggle d-none d-lg-block">
+                  <button type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                    class="btn dropdown-toggle d-none d-lg-block">
                     Log In / Sign Up
                   </button>
 
                   <!-- Mobile Version: Icon Button -->
-                  <button type="button"
-                          data-bs-toggle="dropdown"
-                          aria-expanded="false"
-                          class="btn dropdown-toggle user-icon-btn d-lg-none">
+                  <button type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                    class="btn dropdown-toggle user-icon-btn d-lg-none">
                     <i class="fas fa-user"></i>
                   </button>
 
@@ -530,4 +353,4 @@
       </div>
     </div>
   </div>
-</Header>
+</header>

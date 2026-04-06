@@ -1,3 +1,7 @@
+<app-detail-page-state [isLoading]="isLoading" [isRedirecting]="isRedirecting"
+  loadingMessage="Loading committee member details...">
+</app-detail-page-state>
+
 <main class="committee-member-detail-page" *ngIf="committeeMemberDetail$ | async as committeeMember">
   <section class="committee-member-detail-section">
     <div class="container py-5">

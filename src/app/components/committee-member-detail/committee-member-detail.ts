@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 import { MemberServices } from "../../services/member-services/member-services";
 import { CommonModule } from "@angular/common";
 import { Observable, of } from "rxjs";
-import { catchError, map, switchMap } from "rxjs/operators";
+import { catchError, finalize, map, switchMap } from "rxjs/operators";
 import { ActivatedRoute } from "@angular/router";
 import { storageUrl } from "../../shared/utils/asset-url";
 import {
@@ -10,27 +10,45 @@ import {
   ProfileDetailTabsComponent,
   ProfileDetailTab,
 } from "../../shared/components/profile-detail-tabs/profile-detail-tabs";
+import { ProtectedDetailPage } from "../../shared/utils/protected-detail-page";
+import { DetailPageState } from "../../shared/components/detail-page-state/detail-page-state";
 
 @Component({
   selector: "app-committee-member-detail",
   standalone: true,
-  imports: [CommonModule, ProfileDetailTabsComponent],
+  imports: [CommonModule, DetailPageState, ProfileDetailTabsComponent],
   templateUrl: "./committee-member-detail.html",
   styleUrl: "./committee-member-detail.css",
 })
-export class CommitteeMemberDetail {
+export class CommitteeMemberDetail extends ProtectedDetailPage {
   committeeMemberDetail$!: Observable<any>;
 
   constructor(
     private route: ActivatedRoute,
     private memberServices: MemberServices
   ) {
+    super();
+
     this.committeeMemberDetail$ = this.route.queryParams.pipe(
       map((params) => +params["id"]),
-      switchMap((id) =>
-        this.memberServices.getCommitteeMemberDetail(id).pipe(
+      switchMap((id) => {
+        this.startLoading();
+
+        if (!id) {
+          return of(this.redirectInactive("/committee-members", "This member's profile is currently locked due to inactive membership, Please check back later."));
+        }
+
+        return this.memberServices.getCommitteeMemberDetail(id).pipe(
           map((res: any) => {
             const committeeMember = res.response;
+
+            // if (!this.canViewProfile(committeeMember)) {
+            //   return this.redirectInactive(
+            //     "/committee-members",
+            //     "This member's profile is currently locked due to inactive membership, Please check back later."
+            //   );
+            // }
+
             return {
               heading: "Committee Member Profile",
               title: committeeMember.name,
@@ -41,10 +59,15 @@ export class CommitteeMemberDetail {
           }),
           catchError((error) => {
             console.error("Error fetching committeeMember detail:", error);
-            return of(null);
+            return of(
+              this.redirectInactive("/committee-members", "This member's profile is currently locked due to inactive membership, Please check back later.")
+            );
+          }),
+          finalize(() => {
+            this.stopLoading();
           })
-        )
-      )
+        );
+      })
     );
   }
 
@@ -56,15 +79,15 @@ export class CommitteeMemberDetail {
         image: storageUrl(committeeMember.image),
         imageAlt: committeeMember.name || "Committee member image",
         fields: this.compactFields([
-          this.field("Name", committeeMember.name),
-          this.field(
-            "Position",
-            `${committeeMember.user_type || "Committee Member"}${committeeMember.is_commitee == 1 ? " (Committee Member)" : ""
-            }`
-          ),
-          this.field("Phone", committeeMember.mobile),
-          this.field("E-mail", committeeMember.email),
-          this.field("Gender", committeeMember.gender),
+          this.textField("Full Name", committeeMember.name),
+          this.textField("Email Address", committeeMember.email),
+          this.phoneField("Mobile Number", committeeMember.mobile, committeeMember.country_code_meta),
+          this.phoneField("WhatsApp Number", committeeMember.whatsapp_no, committeeMember.whatsapp_country_code_meta),
+          this.textField("Gender", committeeMember.gender),
+          this.idField("Country", committeeMember.country_id),
+          this.idField("State", committeeMember.state_id),
+          this.idField("City", committeeMember.city_id),
+          this.textField("Address", committeeMember.address),
         ]),
       },
       {
@@ -73,11 +96,15 @@ export class CommitteeMemberDetail {
         image: storageUrl(committeeMember.centre?.image) || storageUrl(committeeMember.image),
         imageAlt: committeeMember.centre?.name || committeeMember.name || "Centre image",
         fields: this.compactFields([
-          this.field("Centre Name", committeeMember.centre?.name),
-          this.field("Centre Email", committeeMember.centre?.email),
-          this.field("Centre Contact", committeeMember.centre?.contact),
-          this.field("Centre Address", committeeMember.centre?.address),
-          this.field("Centre Map Link", committeeMember.centre?.link),
+          this.textField("ECP Centre Name", committeeMember.centre?.name),
+          this.textField("ECP Centre Email", committeeMember.centre?.email),
+          this.phoneField(
+            "ECP Centre Contact Number",
+            committeeMember.centre?.contact,
+            committeeMember.centre?.country_code_meta
+          ),
+          this.textField("Centre Address", committeeMember.centre?.address),
+          this.linkField("ECP Centre Map Link", committeeMember.centre?.link),
         ]),
         emptyMessage: "Centre details are not available for this committee member.",
       },
@@ -87,22 +114,11 @@ export class CommitteeMemberDetail {
         image: storageUrl(committeeMember.image),
         imageAlt: committeeMember.name || "Committee member image",
         fields: this.compactFields([
-          this.field("Brief Profile", committeeMember.brief_profile),
+          this.textField("Brief Profile", committeeMember.brief_profile),
         ]),
         emptyMessage: "Brief profile is not available for this committee member.",
       },
     ];
   }
 
-  private field(label: string, value: any): ProfileDetailField | null {
-    if (value === null || value === undefined || value === "") {
-      return null;
-    }
-
-    return { label, value: String(value), kind: "text" };
-  }
-
-  private compactFields(fields: Array<ProfileDetailField | null>): ProfileDetailField[] {
-    return fields.filter((field): field is ProfileDetailField => field !== null);
-  }
 }

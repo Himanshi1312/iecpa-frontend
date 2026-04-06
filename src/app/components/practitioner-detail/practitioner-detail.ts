@@ -12,10 +12,12 @@ import {
   ProfileDetailTab,
 } from "../../shared/components/profile-detail-tabs/profile-detail-tabs";
 
+import { DetailPageState } from "../../shared/components/detail-page-state/detail-page-state";
+
 @Component({
   selector: "app-practitioner-detail",
   standalone: true,
-  imports: [CommonModule, ProfileDetailTabsComponent],
+  imports: [CommonModule, DetailPageState, ProfileDetailTabsComponent],
   templateUrl: "./practitioner-detail.html",
   styleUrl: "./practitioner-detail.css",
 })
@@ -53,11 +55,9 @@ export class PractitionerDetail extends ProtectedDetailPage {
             }
 
             return {
-              heading: "Practitioner Registration",
+              heading: "Practitioner Details",
               title: practitioner.name,
-              subtitle:
-                practitioner.brief_profile ||
-                "Use the tabs to switch between personal and centre information.",
+              subtitle: "Use the tabs to switch between personal details, centre details and brief profile.",
               tabs: this.buildTabs(practitioner),
             };
           }),
@@ -128,77 +128,4 @@ export class PractitionerDetail extends ProtectedDetailPage {
     ];
   }
 
-  private compactFields(fields: Array<ProfileDetailField | null>): ProfileDetailField[] {
-    return fields.filter((field): field is ProfileDetailField => field !== null);
-  }
-
-  private textField(label: string, value: any): ProfileDetailField | null {
-    const formatted = this.formatValue(value);
-    return formatted === "Not provided" ? null : { label, value: formatted, kind: "text" };
-  }
-
-  private idField(label: string, value: any): ProfileDetailField | null {
-    const formatted = this.formatId(value);
-    return formatted === "Not provided" ? null : { label, value: formatted, kind: "text" };
-  }
-
-  private phoneField(label: string, number: any, countryMeta: any): ProfileDetailField | null {
-    const formatted = this.formatPhone(number, countryMeta);
-    return formatted === "Not provided" ? null : { label, value: formatted, kind: "text" };
-  }
-
-  private linkField(label: string, value: any): ProfileDetailField | null {
-    const formatted = this.formatValue(value);
-    return formatted === "Not provided" ? null : { label, value: formatted, kind: "link" };
-  }
-
-  private formatValue(value: any): string {
-    if (value === null || value === undefined || value === "") {
-      return "Not provided";
-    }
-
-    if (typeof value === "boolean") {
-      return value ? "Yes" : "No";
-    }
-
-    return String(value);
-  }
-
-  private formatId(value: any): string {
-    return value === null || value === undefined || value === ""
-      ? "Not provided"
-      : `#${value}`;
-  }
-
-  private formatPhone(number: any, countryMeta: any): string {
-    const dialCode = this.extractDialCode(countryMeta);
-    const phone = this.formatValue(number);
-
-    if (phone === "Not provided") {
-      return phone;
-    }
-
-    return dialCode ? `${phone} (${dialCode})` : phone;
-  }
-
-  private extractDialCode(meta: any): string | null {
-    if (!meta) {
-      return null;
-    }
-
-    if (typeof meta === "string") {
-      try {
-        const parsed = JSON.parse(meta);
-        return parsed?.dialCode ? `+${parsed.dialCode}` : null;
-      } catch {
-        return null;
-      }
-    }
-
-    if (typeof meta === "object" && meta.dialCode) {
-      return `+${meta.dialCode}`;
-    }
-
-    return null;
-  }
 }

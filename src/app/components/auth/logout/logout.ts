@@ -15,7 +15,7 @@ export class Logout implements OnInit {
   ngOnInit() {
     this.authService.logout().subscribe({
       next: () => {
-        this.router.navigate(["/"]);
+        this.router.navigate(["/login"]);
       },
       error: (err) => {
         console.error("Logout failed", err);

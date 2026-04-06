@@ -272,6 +272,22 @@ export const routes: Routes = [
         canActivate: [authenticateGuard],
       },
       {
+        path: "membership-and-payment-policy",
+        loadComponent: load(() =>
+          import("./components/payment-policy/payment-policy").then(
+            (m) => m.PaymentPolicy
+          )
+        ),
+      },
+      {
+        path: "terms-and-conditions",
+        loadComponent: load(() =>
+          import("./components/terms-conditions/terms-conditions").then(
+            (m) => m.TermsConditions
+          )
+        ),
+      },
+      {
         path: "thank-you",
         loadComponent: load(() =>
           import("./components/thank-you/thank-you").then((m) => m.ThankYou)

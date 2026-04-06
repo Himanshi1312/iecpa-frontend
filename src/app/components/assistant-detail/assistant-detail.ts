@@ -79,15 +79,15 @@ export class AssistantDetail extends ProtectedDetailPage {
         image: storageUrl(assistant.image),
         imageAlt: assistant.name || "Assistant image",
         fields: this.compactFields([
-          this.field("Name", assistant.name),
-          this.field(
-            "Position",
-            `${assistant.user_type || "Assistant"}${assistant.is_commitee == 1 ? " (Committee Member)" : ""
-            }`
-          ),
-          this.field("Phone", assistant.mobile),
-          this.field("E-mail", assistant.email),
-          this.field("Gender", assistant.gender),
+          this.textField("Full Name", assistant.name),
+          this.textField("Email Address", assistant.email),
+          this.phoneField("Mobile Number", assistant.mobile, assistant.country_code_meta),
+          this.phoneField("WhatsApp Number", assistant.whatsapp_no, assistant.whatsapp_country_code_meta),
+          this.textField("Gender", assistant.gender),
+          this.idField("Country", assistant.country_id),
+          this.idField("State", assistant.state_id),
+          this.idField("City", assistant.city_id),
+          this.textField("Address", assistant.address),
         ]),
       },
       {
@@ -96,11 +96,15 @@ export class AssistantDetail extends ProtectedDetailPage {
         image: storageUrl(assistant.centre?.image) || storageUrl(assistant.image),
         imageAlt: assistant.centre?.name || assistant.name || "Centre image",
         fields: this.compactFields([
-          this.field("Centre Name", assistant.centre?.name),
-          this.field("Centre Email", assistant.centre?.email),
-          this.field("Centre Contact", assistant.centre?.contact),
-          this.field("Centre Address", assistant.centre?.address),
-          this.field("Centre Map Link", assistant.centre?.link),
+          this.textField("ECP Centre Name", assistant.centre?.name),
+          this.textField("ECP Centre Email", assistant.centre?.email),
+          this.phoneField(
+            "ECP Centre Contact Number",
+            assistant.centre?.contact,
+            assistant.centre?.country_code_meta
+          ),
+          this.textField("Centre Address", assistant.centre?.address),
+          this.linkField("ECP Centre Map Link", assistant.centre?.link),
         ]),
         emptyMessage: "Centre details are not available for this assistant.",
       },
@@ -110,22 +114,11 @@ export class AssistantDetail extends ProtectedDetailPage {
         image: storageUrl(assistant.image),
         imageAlt: assistant.name || "Assistant image",
         fields: this.compactFields([
-          this.field("Brief Profile", assistant.brief_profile),
+          this.textField("Brief Profile", assistant.brief_profile),
         ]),
         emptyMessage: "Brief profile is not available for this assistant.",
       },
     ];
   }
 
-  private field(label: string, value: any): ProfileDetailField | null {
-    if (value === null || value === undefined || value === "") {
-      return null;
-    }
-
-    return { label, value: String(value), kind: "text" };
-  }
-
-  private compactFields(fields: Array<ProfileDetailField | null>): ProfileDetailField[] {
-    return fields.filter((field): field is ProfileDetailField => field !== null);
-  }
 }
