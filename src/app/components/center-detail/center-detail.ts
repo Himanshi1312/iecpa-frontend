@@ -30,7 +30,7 @@ export class CenterDetail extends ProtectedDetailPage {
         this.startLoading();
 
         if (!id) {
-          return of(this.redirectInactive("/centers", "This center is inactive"));
+          return of(this.redirectInactive("/centers", "This center is currently locked due to inactive membership of it's owner, Please check back later."));
         }
 
         return this.memberServices.getCenterDetail(id).pipe(
@@ -38,7 +38,7 @@ export class CenterDetail extends ProtectedDetailPage {
             const center = res.response;
 
             if (!this.canViewProfile(center, { requirePayment: false })) {
-              return this.redirectInactive("/centers", "This center is inactive");
+              return this.redirectInactive("/centers", "This center is currently locked due to inactive membership of it's owner, Please check back later.");
             }
 
             return {
@@ -48,7 +48,7 @@ export class CenterDetail extends ProtectedDetailPage {
           }),
           catchError((error) => {
             console.error("Error fetching center detail:", error);
-            return of(this.redirectInactive("/centers", "This center is inactive"));
+            return of(this.redirectInactive("/centers", "This center is currently locked due to inactive membership of it's owner, Please check back later."));
           }),
           finalize(() => {
             this.stopLoading();

@@ -35,7 +35,7 @@ export class AssistantDetail extends ProtectedDetailPage {
         this.startLoading();
 
         if (!id) {
-          return of(this.redirectInactive("/assistants", "This user profile is inactive"));
+          return of(this.redirectInactive("/assistants", "This member's profile is currently locked due to inactive membership, Please check back later."));
         }
 
         return this.memberServices.getAssistantDetail(id).pipe(
@@ -45,7 +45,7 @@ export class AssistantDetail extends ProtectedDetailPage {
             if (!this.canViewProfile(assistant)) {
               return this.redirectInactive(
                 "/assistants",
-                "This user profile is inactive"
+                "This member's profile is currently locked due to inactive membership, Please check back later."
               );
             }
 
@@ -60,7 +60,7 @@ export class AssistantDetail extends ProtectedDetailPage {
           catchError((error) => {
             console.error("Error fetching assistant detail:", error);
             return of(
-              this.redirectInactive("/assistants", "This user profile is inactive")
+              this.redirectInactive("/assistants", "This member's profile is currently locked due to inactive membership, Please check back later.")
             );
           }),
           finalize(() => {

@@ -36,7 +36,7 @@ export class ManufacturerDetail extends ProtectedDetailPage {
 
         if (!id) {
           return of(
-            this.redirectInactive("/manufacturers", "This user profile is inactive")
+            this.redirectInactive("/manufacturers", "This member's profile is currently locked due to inactive membership, Please check back later.")
           );
         }
 
@@ -47,7 +47,7 @@ export class ManufacturerDetail extends ProtectedDetailPage {
             if (!this.canViewProfile(manufacturer)) {
               return this.redirectInactive(
                 "/manufacturers",
-                "This user profile is inactive"
+                "This member's profile is currently locked due to inactive membership, Please check back later."
               );
             }
 
@@ -64,7 +64,7 @@ export class ManufacturerDetail extends ProtectedDetailPage {
             return of(
               this.redirectInactive(
                 "/manufacturers",
-                "This user profile is inactive"
+                "This member's profile is currently locked due to inactive membership, Please check back later."
               )
             );
           }),

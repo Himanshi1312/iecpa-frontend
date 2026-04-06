@@ -31,8 +31,8 @@
                                         <div
                                             class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
                                             <div class="search-bar">
-                                                <input #searchInput type="text"
-                                                    placeholder="What are you looking for?" maxlength="50" />
+                                                <input #searchInput type="text" placeholder="What are you looking for?"
+                                                    maxlength="50" />
 
 
                                                 <button (click)="search(searchInput.value)">Search</button>
@@ -54,7 +54,7 @@
                     <div class="container-fluid px-5">
                         <div class="row g-4">
                             <div class="col-md-3" *ngFor="let member of (practitioners$ | async) ?? []">
-                                <div class="practitionersItemsBox">
+                                <div class="practitionersItemsBox" (click)="handleProfileClick(member, $event)">
                                     <div class="elementor-element elementor-element-ae1be24 e-con-full team-member-item e-flex e-con e-child commite-member-box w-100 p-0 gap-0"
                                         data-id="ae1be24" data-element_type="container"
                                         data-settings='{"animation":"fadeInUp"}'>

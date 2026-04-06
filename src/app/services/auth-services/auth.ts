@@ -2,7 +2,6 @@ import { Injectable } from "@angular/core";
 import { Observable, of, BehaviorSubject } from "rxjs";
 import { tap, delay, map, switchMap } from "rxjs/operators";
 import { HttpClient } from "@angular/common/http";
-import { HttpHeaders } from "@angular/common/http";
 import { catchError } from "rxjs/operators";
 import { environment } from "../../../environments/environment";
 import { CryptoUtils } from "../../shared/utils/crypto.utils";
@@ -55,24 +54,22 @@ export class Auth {
         return this.http.post<any>(`${this.baseUrl}/api/store-member`, formData, { withCredentials: true });
       }),
       map((response) => {
-          console.log("REGISTER RESPONSE:", response);
+        const userId = response?.response?.id ?? null;
 
-          const userId = response?.response?.id ?? null;
-
-          if (userId) {
-            CryptoUtils.setUserId(userId);
-            CryptoUtils.setUserDetails(response?.response);
-          } else {
-            console.error("No userId found in response!");
-          }
-          this.isUserLoggedInSubject.next(true);
-          return response;
-        }),
-        catchError((error) => {
-          console.error("Register API failed:", error);
-          return of({ success: false, error });
-        })
-      );
+        if (userId) {
+          CryptoUtils.setUserId(userId);
+          CryptoUtils.setUserDetails(response?.response);
+        } else {
+          console.error("No userId found in response!");
+        }
+        this.isUserLoggedInSubject.next(true);
+        return response;
+      }),
+      catchError((error) => {
+        console.error("Register API failed:", error);
+        return of({ success: false, error });
+      })
+    );
   }
 
 
@@ -87,19 +84,18 @@ export class Auth {
       }),
       map((response) => {
         const isLoggedIn = response;
-          console.log("LOGIN RESPONSE111111111:", response);
-          
-          if (isLoggedIn) {
-            CryptoUtils.setUserId(response.id);
-            CryptoUtils.setUserDetails(response);
-          }
-          
-          this.isUserLoggedInSubject.next(!!isLoggedIn);
-          return isLoggedIn;
-        }),
-        tap((val) => console.log("Is User Authentication successful: " + val)),
-        delay(1000)
-      );
+
+        if (isLoggedIn) {
+          CryptoUtils.setUserId(response.id);
+          CryptoUtils.setUserDetails(response);
+        }
+
+        this.isUserLoggedInSubject.next(!!isLoggedIn);
+        return isLoggedIn;
+      }),
+      tap((val) => console.log("Is User Authentication successful: " + val)),
+      delay(1000)
+    );
   }
 
   logout(): Observable<boolean> {
@@ -167,28 +163,6 @@ export class Auth {
         })
       );
   }
-
-  //  login(userName: string, password: string): Observable<boolean> {
-  //     const isLoggedIn = userName === 'admin' && password === 'admin';
-
-  //     if (typeof window !== 'undefined' && window.sessionStorage) {
-  //       sessionStorage.setItem('isUserLoggedIn', isLoggedIn ? 'true' : 'false');
-  //     }
-  //     // Update the BehaviorSubject with new login state
-  //     this.isUserLoggedInSubject.next(isLoggedIn);
-  //     return of(isLoggedIn).pipe(
-  //       delay(1000),
-  //       tap(val => console.log("Is User Authentication successful: " + val))
-  //     );
-  //  }
-
-  //  logout(): void {
-  //     if (typeof window !== 'undefined' && window.sessionStorage) {
-  //       sessionStorage.removeItem('isUserLoggedIn');
-  //     }
-  //     // Update the BehaviorSubject to false when logged out
-  //     this.isUserLoggedInSubject.next(false);
-  //  }
 
   // Expose the login status as an observable
   get isUserLoggedIn$(): Observable<boolean> {
