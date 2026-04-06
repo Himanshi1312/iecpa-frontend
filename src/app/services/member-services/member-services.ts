@@ -8,33 +8,41 @@ import { environment } from '../../../environments/environment';
 export class MemberServices {
 
   constructor(private http: HttpClient) { }
-  private buildPagedListUrl(path: string, page: number = 1, search: string = ''): string {
+  private buildPagedListUrl(path: string, page: number = 1, search: string = '', additionalParams?: Record<string, any>): string {
     const query = new URLSearchParams({ page: String(page) });
 
     if (search.trim()) {
       query.set('search', search.trim());
     }
 
+    if (additionalParams) {
+      Object.keys(additionalParams).forEach(key => {
+        if (additionalParams[key] !== undefined && additionalParams[key] !== null && additionalParams[key] !== '') {
+          query.set(key, String(additionalParams[key]));
+        }
+      });
+    }
+
     return `${environment.BACKEND_API_BASE_URL}${path}?${query.toString()}`;
   }
 
-  getAssistentsData(page: number = 1, search: string = '') {
-    return this.http.get(this.buildPagedListUrl('/api/assistants/list', page, search), {
+  getAssistentsData(page: number = 1, search: string = '', filters?: Record<string, any>) {
+    return this.http.get(this.buildPagedListUrl('/api/assistants/list', page, search, filters), {
       withCredentials: false
     });
   }
-  getPractitionersData(page: number = 1, search: string = '') {
-    return this.http.get(this.buildPagedListUrl('/api/practitioners/list', page, search), {
+  getPractitionersData(page: number = 1, search: string = '', filters?: Record<string, any>) {
+    return this.http.get(this.buildPagedListUrl('/api/practitioners/list', page, search, filters), {
       withCredentials: false
     });
   }
-  getManufacturersData(page: number = 1, search: string = '') {
-    return this.http.get(this.buildPagedListUrl('/api/manufacturers/list', page, search), {
+  getManufacturersData(page: number = 1, search: string = '', filters?: Record<string, any>) {
+    return this.http.get(this.buildPagedListUrl('/api/manufacturers/list', page, search, filters), {
       withCredentials: false
     });
   }
-  getCommitteeMembersData(page: number = 1, search: string = '') {
-    return this.http.get(this.buildPagedListUrl('/api/committeeMembers/list', page, search), {
+  getCommitteeMembersData(page: number = 1, search: string = '', filters?: Record<string, any>) {
+    return this.http.get(this.buildPagedListUrl('/api/committeeMembers/list', page, search, filters), {
       withCredentials: false
     });
   }

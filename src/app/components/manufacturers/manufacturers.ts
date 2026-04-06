@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { MemberServices } from '../../services/member-services/member-services';
+import { HomeServices } from "../../services/home-services/home-services";
 import { catchError, finalize, map, shareReplay, tap, debounceTime, distinctUntilChanged, skip, take } from 'rxjs/operators';
 import { Observable, of, BehaviorSubject, switchMap, merge } from 'rxjs';
 import { RouterLink } from '@angular/router';
@@ -15,28 +16,39 @@ import { ToastrService } from 'ngx-toastr';
   styleUrl: './manufacturers.css'
 })
 export class Manufacturers {
-  searchState$ = new BehaviorSubject<{ page: number; search: string }>({
+  searchState$ = new BehaviorSubject<{ page: number; search: string; country_id?: string; status?: string }>({
     page: 1,
-    search: ''
+    search: '',
+    country_id: '',
+    status: ''
   });
   manufacturers$: Observable<any[]> = of([]);
+  countries$: Observable<any[]>;
   totalPages = 1;
   isLoading = true;
 
-  constructor(private memberServices: MemberServices, private toastr: ToastrService) {
+  constructor(
+    private memberServices: MemberServices,
+    private homeServices: HomeServices,
+    private toastr: ToastrService
+  ) {
+    this.countries$ = this.homeServices.getCountryData().pipe(
+      map((res: any) => res.response || []),
+      catchError(() => of([]))
+    );
     this.manufacturers$ = merge(
       this.searchState$.pipe(take(1)),
       this.searchState$.pipe(skip(1), debounceTime(200))
     ).pipe(
       distinctUntilChanged((prev, curr) => {
-        return prev.search === curr.search && prev.page === curr.page;
+        return prev.search === curr.search && prev.page === curr.page && prev.country_id === curr.country_id && prev.status === curr.status;
       }),
       tap(() => {
         this.isLoading = true;
       }),
 
-      switchMap(({ page, search }) =>
-        this.memberServices.getManufacturersData(page, search).pipe(
+      switchMap(({ page, search, country_id, status }) =>
+        this.memberServices.getManufacturersData(page, search, { country_id, status }).pipe(
           tap((res: any) => {
 
             this.totalPages = res.response.last_page;
@@ -63,8 +75,15 @@ export class Manufacturers {
   }
 
 
-  search(term: string) {
-    this.searchState$.next({ page: 1, search: term });
+  search(term: string, countryId: string, status: string) {
+    this.searchState$.next({ page: 1, search: term, country_id: countryId, status: status });
+  }
+
+  reset(searchInput: HTMLInputElement, countrySelect: HTMLSelectElement, statusSelect: HTMLSelectElement) {
+    searchInput.value = '';
+    countrySelect.value = '';
+    statusSelect.value = '';
+    this.searchState$.next({ page: 1, search: '', country_id: '', status: '' });
   }
 
   canViewProfile(member: any): boolean {

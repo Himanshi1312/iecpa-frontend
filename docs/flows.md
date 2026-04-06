@@ -23,6 +23,8 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 1. Practitioner, assistant, and manufacturer cards now use `Number(paymentStatus) === 1` plus active status to decide whether the detail action is available.
 1. The centers directory supports debounced search, pagination, and backend image URL normalization before rendering.
 1. Only centers with an allowed profile status expose the detail action; locked entries remain visible but non-clickable.
+1. Practitioners, Assistants, Manufacturers, and Committee Member directories support active/inactive combined with localized 'Country' search dropdowns.
+1. Profile details process 'country', 'state' and 'city' names from eager-loaded relationships instead of parsing direct raw DB primary integer IDs.
 
 ## Authentication Flow
 
@@ -53,9 +55,10 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 ## Payment Flow
 
 1. User opens `/dashboard/payment`.
-1. The page loads membership data and payment configuration.
+1. The page loads membership data and queries `/api/paypal/health` to confirm payment configuration state.
+1. If payments are globally disabled, or config parameters are missing, PayPal SDK script execution is safely halted and warning alerts reflect the downtime cleanly.
 1. The payable amount depends on the member role.
-1. PayPal is initialized after the view becomes ready.
+1. PayPal is initialized only when the view becomes ready, payments are enabled, and configuration is complete.
 1. Receipt upload is available when manual verification is part of the flow.
 1. Membership status and validity are checked before showing active state.
 1. Manual payment paths are completed by admin-side verification.

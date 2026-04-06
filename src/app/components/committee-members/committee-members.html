@@ -23,18 +23,28 @@
                                             <div class="elementor-widget-container">
                                                 <p
                                                     class="elementor-heading-title elementor-size-default fs-6 fw-medium lh-base">
-                                                    Meet the global leaders guiding IECPA with expertise, vision, and commitment to advancing ECP therapy. A distinguished team driving innovation, collaboration, and standards worldwide.
+                                                    Meet the global leaders guiding IECPA with expertise, vision, and
+                                                    commitment to advancing ECP therapy. A distinguished team driving
+                                                    innovation, collaboration, and standards worldwide.
                                                 </p>
                                             </div>
                                         </div>
                                         <div
                                             class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
                                             <div class="search-bar">
-                                                <input #searchInput type="text"
-                                                    placeholder="What are you looking for?" maxlength="50" />
+                                                <input #searchInput type="text" placeholder="Enter Name..."
+                                                    maxlength="50" />
 
-                                                <button (click)="search(searchInput.value)">Search</button>
-                                                <button (click)="search(''); searchInput.value=''">Reset</button>
+                                                <select #countrySelect>
+                                                    <option value="">All Countries</option>
+                                                    <option [value]="country.id"
+                                                        *ngFor="let country of countries$ | async">{{country.name}}
+                                                    </option>
+                                                </select>
+
+                                                <button
+                                                    (click)="search(searchInput.value, countrySelect.value)">Search</button>
+                                                <button (click)="reset(searchInput, countrySelect)">Reset</button>
                                             </div>
                                         </div>
                                     </div>

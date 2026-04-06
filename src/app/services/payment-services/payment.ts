@@ -65,4 +65,11 @@ export class Payment {
         }
       );
     }
+
+    checkPaymentConfig(): Observable<any> {
+      return this.http.get(
+        `${environment.BACKEND_API_BASE_URL}/api/paypal/health`,
+        { withCredentials: false }
+      );
+    }
 }

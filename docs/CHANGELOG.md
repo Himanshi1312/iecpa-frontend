@@ -18,6 +18,15 @@ Use a simple entry format:
 
 ## Entries
 
+### 2026-04-06
+
+- Summary: Implemented directory filters, updated location mapping in detail pages, and integrated PayPal API health check
+- Type: Feature / UI / Integration
+- Files: `src/app/components/*/*-detail.ts`, `src/app/components/*/directory.ts`, `src/app/components/dashboard/payment/payment.ts`, `src/app/services/payment-services/payment.ts`, `docs/CHANGELOG.md`, `docs/flows.md`
+- Why: Standardize directory filtering (Country, Status), avoid displaying raw integer IDs for locations on profile pages, ensure PayPal safely blocks UI execution based on backend health
+- Impact: Search directories now accept location/type filters dynamically. Profiles show human-readable text for Country, State, and City fields. Online payments conditionally halt SDK loading when API status specifies missing parameters or disabled checkout.
+- Docs updated: Yes
+
 ### 2026-04-03
 
 - Summary: Migrated to Laravel Sanctum HttpOnly cookie-based authentication with global error interception.

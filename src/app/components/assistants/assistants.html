@@ -35,10 +35,20 @@
                                                 class="elementor-element elementor-element-7901a32 e-con-full e-flex e-con e-child container-search">
                                                 <div class="search-bar">
                                                     <input #searchInput type="text"
-                                                        placeholder="What are you looking for?" maxlength="50"/>
+                                                        placeholder="Enter Name..." maxlength="50"/>
 
-                                                    <button (click)="search(searchInput.value)">Search</button>
-                                                    <button (click)="search(''); searchInput.value=''">Reset</button>
+                                                    <select #countrySelect>
+                                                        <option value="">All Countries</option>
+                                                        <option [value]="country.id" *ngFor="let country of countries$ | async">{{country.name}}</option>
+                                                    </select>
+                                                    <select #statusSelect>
+                                                        <option value="">All Types</option>
+                                                        <option value="1">Active</option>
+                                                        <option value="0">Inactive</option>
+                                                    </select>
+
+                                                    <button (click)="search(searchInput.value, countrySelect.value, statusSelect.value)">Search</button>
+                                                    <button (click)="reset(searchInput, countrySelect, statusSelect)">Reset</button>
                                                 </div>
                                             </div>
                                         </div>

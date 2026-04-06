@@ -78,6 +78,10 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
   private orderSubmissionInProgress = false;
   private captureSubmissionInProgress = false;
 
+  isPaymentEnabled = false;
+  paypalConfigMissing = false;
+  configLoading = true;
+
   constructor(
     private fb: FormBuilder,
     private dashboardServices: Dashboard,
@@ -95,9 +99,9 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
         const bankDetail = res?.response?.bankdetails;
         return bankDetail
           ? {
-              ...bankDetail,
-              image: storageUrl(bankDetail.image),
-            }
+            ...bankDetail,
+            image: storageUrl(bankDetail.image),
+          }
           : null;
       }),
       catchError((error) => {
@@ -170,6 +174,17 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
       return;
     }
 
+    this.paymentService.checkPaymentConfig().pipe(
+      catchError((error) => {
+        const payload = error?.error;
+        return of(payload || { success: false, status: 'missing_config', payment_enabled: false });
+      })
+    ).subscribe((res: any) => {
+      this.isPaymentEnabled = res?.payment_enabled ?? false;
+      this.paypalConfigMissing = !res?.success && res?.status === 'missing_config';
+      this.configLoading = false;
+    });
+
     this.dashboardServices.getMembershipData(userId).subscribe({
       next: (res: any) => {
         if (!res?.success) {
@@ -190,7 +205,7 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
           from <= today &&
           to >= today;
 
-        if (!this.isMembershipValid) {
+        if (!this.isMembershipValid && this.isPaymentEnabled) {
           this.toastr.warning(
             "Your membership is not active or has expired.",
             "Membership Inactive"
@@ -209,7 +224,11 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
   }
 
   ngAfterViewChecked(): void {
-    if (!this.isPayPalRendered && this.paypalContainer && !this.paypalLoadPromise) {
+    if (!this.isPayPalRendered && this.paypalContainer && !this.paypalLoadPromise && !this.configLoading) {
+      if (!this.isPaymentEnabled || this.paypalConfigMissing) {
+        return; // PayPal is either disabled or missing configuration
+      }
+
       this.loaderService.show({
         message: "Loading PayPal...",
         subMessage: "Preparing secure payment options.",

@@ -1,6 +1,7 @@
 import { Component } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { MemberServices } from "../../services/member-services/member-services";
+import { HomeServices } from "../../services/home-services/home-services";
 import { catchError, debounceTime, distinctUntilChanged, finalize, map, shareReplay, tap } from "rxjs/operators";
 import { Observable, of, BehaviorSubject, switchMap, merge } from "rxjs";
 import { skip, take } from "rxjs/operators";
@@ -18,20 +19,27 @@ import { storageUrl } from "../../shared/utils/asset-url";
 })
 export class CommitteeMembers {
   // currentPage$ = new BehaviorSubject<number>(1);
-  searchState$ = new BehaviorSubject<{ page: number; search: string }>({
+  searchState$ = new BehaviorSubject<{ page: number; search: string; country_id?: string; }>({
     page: 1,
     search: "",
+    country_id: "",
   });
   committeeMembers$: Observable<any[]>;
+  countries$: Observable<any[]>;
   totalPages = 1;
   isLoading = true;
 
   constructor(
     private memberServices: MemberServices,
+    private homeServices: HomeServices,
     private route: ActivatedRoute,
     private meta: Meta,
     private titleService: Title
   ) {
+    this.countries$ = this.homeServices.getCountryData().pipe(
+      map((res: any) => res.response || []),
+      catchError(() => of([]))
+    );
 
     // SEO metadata setup
     this.route.data.subscribe(({ metaData }) => {
@@ -53,14 +61,14 @@ export class CommitteeMembers {
     ).pipe(
 
       distinctUntilChanged((prev, curr) => {
-        return prev.search === curr.search && prev.page === curr.page;
+        return prev.search === curr.search && prev.page === curr.page && prev.country_id === curr.country_id;
       }),
       tap(() => {
         this.isLoading = true;
       }),
 
-      switchMap(({ page, search }) =>
-        this.memberServices.getCommitteeMembersData(page, search).pipe(
+      switchMap(({ page, search, country_id }) =>
+        this.memberServices.getCommitteeMembersData(page, search, { country_id }).pipe(
           tap((res: any) => {
             // console.log("API Response:", res);
             this.totalPages = res.response.last_page;
@@ -89,9 +97,14 @@ export class CommitteeMembers {
     this.searchState$.next({ ...state, page });
   }
 
-  search(term: string) {
-    console.log("Search input:", term);
-    this.searchState$.next({ page: 1, search: term });
+  search(term: string, countryId: string) {
+    this.searchState$.next({ page: 1, search: term, country_id: countryId });
+  }
+
+  reset(searchInput: HTMLInputElement, countrySelect: HTMLSelectElement) {
+    searchInput.value = '';
+    countrySelect.value = '';
+    this.searchState$.next({ page: 1, search: '', country_id: '' });
   }
 
 }
