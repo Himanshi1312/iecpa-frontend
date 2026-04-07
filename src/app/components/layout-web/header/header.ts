@@ -82,6 +82,9 @@ export class Header implements OnInit {
            this.socialLinks(data?.profile_instagram);
            this.socialLinks(data?.profile_fb);
            this.socialLinks(data?.profile_youtube);
+           this.socialLinks(data?.profile_linkedin);
+           this.socialLinks(data?.profile_twitter);
+           this.socialLinks(data?.profile_google);
           return data;
         }),
         catchError((error) => {

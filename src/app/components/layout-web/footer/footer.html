@@ -53,6 +53,21 @@
                     <i aria-hidden="true" class="fab fa-youtube fs-5"></i>
                   </a>
                 </li>
+                <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_linkedin)">
+                  <a href={{footerData.profile_linkedin}} aria-label="LinkedIn" class="linkedin">
+                    <i aria-hidden="true" class="fab fa-linkedin-in fs-5"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_twitter)">
+                  <a href={{footerData.profile_twitter}} aria-label="Twitter" class="twitter">
+                    <i aria-hidden="true" class="fab fa-twitter fs-5"></i>
+                  </a>
+                </li>
+                <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_google)">
+                  <a href={{footerData.profile_google}} aria-label="Google" class="google">
+                    <i aria-hidden="true" class="fab fa-google fs-5"></i>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

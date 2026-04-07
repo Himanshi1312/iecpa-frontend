@@ -33,11 +33,25 @@
                   <i aria-hidden="true" class="fab fa-youtube fs-6"></i>
                 </a>
               </li>
+              <li *ngIf="socialLinks(data?.profile_linkedin)">
+                <a href="{{data.profile_linkedin}}" aria-label="LinkedIn" class="text-white text-decoration-none">
+                  <i aria-hidden="true" class="fab fa-linkedin-in fs-6"></i>
+                </a>
+              </li>
+              <li *ngIf="socialLinks(data?.profile_twitter)">
+                <a href="{{data.profile_twitter}}" aria-label="Twitter" class="text-white text-decoration-none">
+                  <i aria-hidden="true" class="fab fa-twitter fs-6"></i>
+                </a>
+              </li>
+              <li *ngIf="socialLinks(data?.profile_google)">
+                <a href="{{data.profile_google}}" aria-label="Google" class="text-white text-decoration-none">
+                  <i aria-hidden="true" class="fab fa-google fs-6"></i>
+                </a>
+              </li>
             </ul>
-          </div>
         </div>
       </div>
-      <div class="elementor-element elementor-element-8e961d2 e-flex e-con-boxed e-con e-parent shadow"
+      <div class="elementor-element elementor-element-8e961d2 e-flex e-con-boxed e-con e-parent"
         [class.sticky]="isSticky" data-id="8e961d2" data-element_type="container">
         <div class="e-con-inner justify-content-between header-navigation-wrapper">
           <div class="elementor-element elementor-element-0ce231e e-con-full e-flex e-con e-child p-0" data-id="0ce231e"
