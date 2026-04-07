@@ -49,6 +49,12 @@ export class Header implements OnInit {
       .subscribe(() => {
         if (isPlatformBrowser(this.platformId)) {
           this.authToken = CryptoUtils.isLoggedIn() ? "true" : null;
+          const userId = CryptoUtils.getUserId();
+          if (userId && (!this.profileData || this.profileData.id !== userId)) {
+             this.reloadProfileData(userId);
+          } else if (!userId) {
+             this.profileData = null;
+          }
         }
       });
   }

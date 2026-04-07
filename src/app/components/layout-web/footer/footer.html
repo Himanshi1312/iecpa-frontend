@@ -11,7 +11,7 @@
         Thank you for submitting your registration. Please proceed to complete your membership payment.
       </div>
       <div class="modal-footer">
-        <a type="button" class="btn btn-primary" (click)="goToPayment()" data-bs-dismiss="modal">Okay</a>
+        <button type="button" class="btn btn-primary" (click)="goToPayment()" data-bs-dismiss="modal">Okay</button>
       </div>
     </div>
   </div>
@@ -33,23 +33,23 @@
         </div>
         <div class="col-lg-8 ps-md-5">
           <div class="row align-items-center justify-content-between pb-4 mb-4 border-bottom">
-            <div class="col-md-8 mt-3 mt-md-0">
-              <h4 class="text-white">Social media</h4>
+            <div class="col-md-auto mt-3 mt-md-0">
+              <h4 class="text-white mb-0">Social media</h4>
             </div>
-            <div class="col-md-2" *ngIf="data$ | async as footerData">
+            <div class="col-md-auto mt-3 mt-md-0" *ngIf="data$ | async as footerData">
               <ul class="list-inline mb-0 footer-social">
                 <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_instagram)">
-                  <a href={{footerData.profile_instagram}} aria-label="Instagram" class="instagram">
+                  <a [href]="footerData.profile_instagram" aria-label="Instagram" class="instagram text-white text-decoration-none">
                     <i aria-hidden="true" class="fab fa-instagram fs-5"></i>
                   </a>
                 </li>
                 <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_fb)">
-                  <a href={{footerData.profile_fb}} aria-label="Facebook" class="facebook">
+                  <a [href]="footerData.profile_fb" aria-label="Facebook" class="facebook text-white text-decoration-none">
                     <i aria-hidden="true" class="fab fa-facebook-f fs-5"></i>
                   </a>
                 </li>
                 <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_youtube)">
-                  <a href={{footerData.profile_youtube}} aria-label="YouTube" class="youtube">
+                  <a [href]="footerData.profile_youtube" aria-label="YouTube" class="youtube text-white text-decoration-none">
                     <i aria-hidden="true" class="fab fa-youtube fs-5"></i>
                   </a>
                 </li>
@@ -60,46 +60,53 @@
             <div class="col-lg-3 col-md-6">
               <h5 class="fw-bold mb-3 text-white">Quick Link</h5>
               <ul class="list-unstyled footer-links d-flex flex-column gap-2">
-                <li><a routerLink="/">Home</a></li>
-                <li><a routerLink="/about-us">About IECPA</a></li>
-                <li><a routerLink="/publications">Publications</a></li>
-                <li><a routerLink="/video-gallery">Video Gallery</a></li>
-                <li><a routerLink="/blogs">Blogs & Articles</a></li>
-                <li><a routerLink="/contact-us">Contact Us</a></li>
-                <li><a routerLink="/membership-and-payment-policy">Membership &amp; Payment Policy</a></li>
-                <li><a routerLink="/terms-and-conditions">Terms &amp; Conditions</a></li>
+                <li><a routerLink="/" class="text-white text-decoration-none">Home</a></li>
+                <li><a routerLink="/about-us" class="text-white text-decoration-none">About IECPA</a></li>
+                <li><a routerLink="/publications" class="text-white text-decoration-none">Publications</a></li>
+                <li><a routerLink="/video-gallery" class="text-white text-decoration-none">Video Gallery</a></li>
+                <li><a routerLink="/blogs" class="text-white text-decoration-none">Blogs & Articles</a></li>
+                <li><a routerLink="/contact-us" class="text-white text-decoration-none">Contact Us</a></li>
+                <li><a routerLink="/membership-and-payment-policy" class="text-white text-decoration-none">Membership &amp; Payment Policy</a></li>
+                <li><a routerLink="/terms-and-conditions" class="text-white text-decoration-none">Terms &amp; Conditions</a></li>
               </ul>
             </div>
             <div class="col-lg-3 col-md-6">
               <h5 class="fw-bold mb-3 text-white">Membership</h5>
               <ul class="list-unstyled footer-links d-flex flex-column gap-2">
-                <li><a routerLink="/practitioners">IECPA Practitioners</a></li>
-                <li><a routerLink="/assistants">IECPA Assistants</a></li>
-                <li><a routerLink="/manufacturers">IECPA Manufacturers</a></li>
-                <li><a href="#" data-bs-toggle="modal" data-bs-target="#joinnow">Become a Member</a></li>
+                <li><a routerLink="/practitioners" class="text-white text-decoration-none">IECPA Practitioners</a></li>
+                <li><a routerLink="/assistants" class="text-white text-decoration-none">IECPA Assistants</a></li>
+                <li><a routerLink="/manufacturers" class="text-white text-decoration-none">IECPA Manufacturers</a></li>
+                <li><a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#joinnow" class="text-white text-decoration-none">Become a Member</a></li>
               </ul>
             </div>
             <div class="col-lg-6 col-md-6">
               <h5 class="fw-bold mb-3 text-white">Contact Information</h5>
-              <div class="d-flex align-items-center mb-3 gap-2" *ngIf="data$ | async as footerData">
-                <i aria-hidden="true" class="elementkit-infobox-icon fas fa-envelope"></i>
-                <div>
-                  <h6 class="mb-0 text-white"><a [href]="'mailto:' + footerData?.email">{{footerData?.email}}</a></h6>
+              <ng-container *ngIf="data$ | async as footerData">
+                <div class="d-flex align-items-center mb-3 gap-3">
+                  <div class="d-flex justify-content-center" style="width: 20px;">
+                    <i aria-hidden="true" class="fas fa-envelope text-white fs-5"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0"><a [href]="'mailto:' + footerData?.email" class="text-white text-decoration-none">{{footerData?.email}}</a></h6>
+                  </div>
                 </div>
-              </div>
-              <div class="d-flex align-items-center mb-3 gap-2" *ngIf="data$ | async as footerData">
-                <i class="fas fa-phone"></i>
-                <div>
-                  <h6 class="mb-0 text-white"><a [href]="'tel:' + footerData?.mobile">{{footerData?.country_code}}
-                      {{footerData?.mobile}}</a></h6>
+                <div class="d-flex align-items-center mb-3 gap-3">
+                  <div class="d-flex justify-content-center" style="width: 20px;">
+                    <i class="fas fa-phone text-white fs-5"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0"><a [href]="'tel:' + footerData?.mobile" class="text-white text-decoration-none">{{footerData?.country_code}} {{footerData?.mobile}}</a></h6>
+                  </div>
                 </div>
-              </div>
-              <div class="d-flex align-items-center mb-3 gap-2" *ngIf="data$ | async as footerData">
-                <i class="fas fa-map-marker-alt mt-1"></i>
-                <div>
-                  <h6 class="mb-0 text-white lh-base">{{footerData?.address}}</h6>
+                <div class="d-flex align-items-start mb-3 gap-3">
+                  <div class="d-flex justify-content-center mt-1" style="width: 20px;">
+                    <i class="fas fa-map-marker-alt text-white fs-5"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0 text-white lh-base">{{footerData?.address}}</h6>
+                  </div>
                 </div>
-              </div>
+              </ng-container>
             </div>
 
           </div>

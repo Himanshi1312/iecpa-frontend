@@ -3,103 +3,37 @@
     <div data-elementor-type="wp-post" data-elementor-id="3822" class="elementor elementor-3822">
       <div class="elementor-element elementor-element-b1a20bc e-flex e-con-boxed e-con e-parent" data-id="b1a20bc"
         data-element_type="container" data-settings='{"background_background":"gradient"}'>
-        <div class="e-con-inner row">
-          <div class="col-md-8 elementor-element elementor-element-6afb771 e-con-full e-flex e-con e-child"
-            data-id="6afb771" data-element_type="container">
-            <div
-              class="elementor-element elementor-element-01ee7af elementor-widget__width-auto topbar-contact-info ekit-equal-height-disable elementor-widget elementor-widget-elementskit-icon-box"
-              data-id="01ee7af" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-              data-widget_type="elementskit-icon-box.default">
-              <div class="elementor-widget-container">
-                <div class="ekit-wid-con">
-                  <a [href]="data?.email ? 'mailto:' + data.email : 'javascript:void(0)'" class="ekit_global_links">
-                    <div
-                      class="elementskit-infobox text-left text-left icon-lef-right-aligin elementor-animation- media">
-                      <div class="elementskit-box-header elementor-animation-">
-                        <div class="elementskit-info-box-icon text-center">
-                          <i aria-hidden="true" class="elementkit-infobox-icon fas fa-envelope"></i>
-                        </div>
-                      </div>
-                      <div class="box-body">
-                        <h3 class="elementskit-info-box-title">Email:</h3>
-                        <p>{{data.email}}</p>
-                      </div>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div
-              class="elementor-element elementor-element-2992972 elementor-widget__width-auto topbar-contact-info ekit-equal-height-disable elementor-widget elementor-widget-elementskit-icon-box"
-              data-id="2992972" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-              data-widget_type="elementskit-icon-box.default">
-              <div class="elementor-widget-container">
-                <div class="ekit-wid-con">
-                  <a [href]="data?.mobile ? 'tel:' + data.mobile : 'javascript:void(0)'" class="ekit_global_links">
-                    <div
-                      class="elementskit-infobox text-left text-left icon-lef-right-aligin elementor-animation- media">
-                      <div class="elementskit-box-header elementor-animation-">
-                        <div class="elementskit-info-box-icon text-center">
-                          <!-- <i aria-hidden="true" class="elementkit-infobox-icon fas fa-envelope"></i> -->
-                        </div>
-                      </div>
-                      <div class="box-body" *ngIf="data">
-                        <h3 class="elementskit-info-box-title">Contact:</h3>
-                        <p>{{data?.country_code}} {{data.mobile}}</p>
-                      </div>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
+        <div class="e-con-inner row align-items-center py-2">
+          <div class="col-md-8 d-flex align-items-center column-gap-4">
+            <a [href]="data?.email ? 'mailto:' + data.email : 'javascript:void(0)'" class="d-flex align-items-center mb-0 text-white text-decoration-none topbar-link">
+                <i aria-hidden="true" class="fas fa-envelope me-2"></i>
+                <span class="fw-bold me-1" style="font-size: 14px;">Email:</span>
+                <span class="fw-normal" style="font-size: 14px;">{{data?.email}}</span>
+            </a>
+            <div class="vr bg-white opacity-50" style="height: 16px;" *ngIf="data?.mobile"></div>
+            <a [href]="data?.mobile ? 'tel:' + data.mobile : 'javascript:void(0)'" class="d-flex align-items-center mb-0 text-white text-decoration-none topbar-link" *ngIf="data?.mobile">
+                <span class="fw-bold me-1" style="font-size: 14px;">Contact:</span>
+                <span class="fw-normal" style="font-size: 14px;">{{data?.country_code}} {{data?.mobile}}</span>
+            </a>
           </div>
-          <div
-            class="col-md-4 elementor-element elementor-element-f9875c4 e-con-full elementor-hidden-mobile e-flex e-con e-child"
-            data-id="f9875c4" data-element_type="container">
-            <div
-              class="elementor-element elementor-element-8023d8a elementor-widget__width-auto topbar-social-icons elementor-widget elementor-widget-elementskit-social-media"
-              data-id="8023d8a" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-              data-widget_type="elementskit-social-media.default">
-              <div class="elementor-widget-container">
-                <div class="ekit-wid-con">
-                  <ul class="ekit_social_media" *ngIf="data">
-                    <li class="elementor-repeater-item-cd0d34e" *ngIf="socialLinks(data?.profile_instagram)">
-                      <a href={{data.profile_instagram}} aria-label="Instagram" class="instagram">
-                        <i aria-hidden="true" class="fab fa-instagram"></i>
-                      </a>
-                    </li>
-                    <li class="elementor-repeater-item-3eb7380" *ngIf="socialLinks(data?.profile_fb)">
-                      <a href={{data.profile_fb}} aria-label="Facebook" class="facebook">
-                        <i aria-hidden="true" class="icon icon-facebook"></i>
-                      </a>
-                    </li>
-                    <li class="elementor-repeater-item-acb6c6b" *ngIf="socialLinks(data?.profile_youtube)">
-                      <a href={{data.profile_youtube}} aria-label="YouTube" class="youtube">
-                        <i aria-hidden="true" class="fab fa-youtube"></i>
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <!-- <div
-              class="elementor-element elementor-element-b65c2ca elementor-widget__width-auto topbar-contact-info elementor-hidden-tablet ekit-equal-height-disable elementor-widget elementor-widget-elementskit-icon-box"
-              data-id="b65c2ca" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
-              data-widget_type="elementskit-icon-box.default">
-              <div class="elementor-widget-container">
-                <div class="ekit-wid-con">
-                  <a [href]="'tel:' + (data?.mobile || '')" class="ekit_global_links">
-                    <div class="elementskit-infobox text-left text- icon-lef-right-aligin elementor-animation-">
-                      <div class="box-body">
-                        <h3 class="elementskit-info-box-title">Contact:</h3>
-                        <p>{{data?.country_code}} {{ data?.mobile }}</p>
-                      </div>
-                    </div>
-                  </a>
-
-                </div>
-              </div>
-            </div> -->
+          <div class="col-md-4 d-flex align-items-center justify-content-end column-gap-4 elementor-hidden-mobile">
+            <ul class="d-flex align-items-center list-unstyled mb-0 gap-3 m-0 p-0" *ngIf="data">
+              <li *ngIf="socialLinks(data?.profile_instagram)">
+                <a href="{{data.profile_instagram}}" aria-label="Instagram" class="text-white text-decoration-none">
+                  <i aria-hidden="true" class="fab fa-instagram fs-6"></i>
+                </a>
+              </li>
+              <li *ngIf="socialLinks(data?.profile_fb)">
+                <a href="{{data.profile_fb}}" aria-label="Facebook" class="text-white text-decoration-none">
+                  <i aria-hidden="true" class="fab fa-facebook-f fs-6"></i>
+                </a>
+              </li>
+              <li *ngIf="socialLinks(data?.profile_youtube)">
+                <a href="{{data.profile_youtube}}" aria-label="YouTube" class="text-white text-decoration-none">
+                  <i aria-hidden="true" class="fab fa-youtube fs-6"></i>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -115,11 +49,11 @@
               data-widget_type="dispnsary-site-logo.default">
               <div class="elementor-widget-container">
                 <div class="ata-site-logo">
-                  <a data-elementor-open-lightbox="" class="elementor-clickable" routerLink="/">
+                  <a data-elementor-open-lightbox="" class="elementor-clickable text-decoration-none" routerLink="/">
                     <div class="ata-site-logo-set">
-                      <div class="ata-site-logo-container" *ngIf="data">
-                        <img class="ata-site-logo-img elementor-animation-" [src]="data.image" alt="default-logo" />
-                        <h6 class="mb-0 fs-6 fw-semibold">{{data.title}}</h6>
+                      <div class="ata-site-logo-container d-flex align-items-center justify-content-start gap-2" *ngIf="data">
+                        <img class="ata-site-logo-img elementor-animation-" [src]="data.image" alt="default-logo" style="width: auto; height: 50px; object-fit: contain;" />
+                        <h6 class="mb-0 fs-6 fw-bold text-dark text-start lh-sm" style="max-width: 160px; white-space: normal;">{{data.title}}</h6>
                       </div>
                     </div>
                   </a>
@@ -322,13 +256,20 @@
                     </li>
                   </ul>
                 </div>
-                <div class="elementskit-commentor-image ekit-testimonial--avatar" *ngIf="authToken">
-                  <img *ngIf="profileData" data-bs-toggle="dropdown" style="border-radius: 50px;" loading="lazy"
-                    decoding="async" width="50" height="50" [src]="profileData?.image" class="attachment-full size-full"
-                    alt="">
-                  <ul class="dropdown-menu">
-                    <li><a class="dropdown-item m-1 p-2" routerLink="dashboard">Profile</a></li>
-                    <li><a class="dropdown-item m-1 p-2" (click)="logout()">Logout</a></li>
+                <div class="elementskit-commentor-image ekit-testimonial--avatar user-profile-dropdown" *ngIf="authToken">
+                  <ng-container *ngIf="profileData; else loadingProfile">
+                    <img data-bs-toggle="dropdown" style="border-radius: 50%; object-fit: cover; cursor: pointer; aspect-ratio: 1/1;" loading="lazy"
+                      decoding="async" width="50" height="50" [src]="profileData?.image" class="attachment-full size-full shadow-sm border border-2 border-primary"
+                      alt="">
+                  </ng-container>
+                  <ng-template #loadingProfile>
+                    <div data-bs-toggle="dropdown" class="spinner-border text-primary spinner-border-sm m-2 d-flex align-items-center justify-content-center" role="status" style="width: 30px; height: 30px; border-width: 3px; cursor: pointer; border-radius: 50%;">
+                      <span class="visually-hidden">Loading...</span>
+                    </div>
+                  </ng-template>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+                    <li><a class="dropdown-item py-2" routerLink="dashboard"><i class="fas fa-user-circle me-2 text-secondary"></i>Profile</a></li>
+                    <li><a class="dropdown-item py-2 text-danger" style="cursor: pointer;" (click)="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
                   </ul>
                 </div>
               </div>
