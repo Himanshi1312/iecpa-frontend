@@ -33,7 +33,7 @@ export class Manufacturers {
     private toastr: ToastrService
   ) {
     this.countries$ = this.homeServices.getCountryData().pipe(
-      map((res: any) => res.response || []),
+      map((response: any) => response?.data || []),
       catchError(() => of([]))
     );
     this.manufacturers$ = merge(
@@ -49,12 +49,11 @@ export class Manufacturers {
 
       switchMap(({ page, search, country_id, status }) =>
         this.memberServices.getManufacturersData(page, search, { country_id, status }).pipe(
-          tap((res: any) => {
-
-            this.totalPages = res.response.last_page;
+          tap((response: any) => {
+            this.totalPages = response?.data?.last_page;
           }),
-          map((res: any) =>
-            (res.response.data || []).map((member: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((member: any) => ({
               ...member,
               image: storageUrl(member.image),
             }))

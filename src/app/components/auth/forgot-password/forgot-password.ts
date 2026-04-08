@@ -9,7 +9,7 @@ import { Auth } from "../../../services/auth-services/auth";
 import { Router, RouterLink } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { CommonModule } from "@angular/common";
-import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
+import { handleApiError } from "../../../shared/utils/api-error-utils";
 
 @Component({
   selector: "app-forgot-password",
@@ -60,12 +60,7 @@ export class ForgotPassword implements OnInit {
           this.router.navigate(["/login"]);
         },
         error: (error) => {
-          showApiValidationErrors(
-            this.toastr,
-            error,
-            "Failed to send reset link.",
-            "Error"
-          );
+          handleApiError(this.toastr, error, this.formData);
         },
       });
     } else {

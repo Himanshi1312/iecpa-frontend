@@ -31,9 +31,9 @@ export class BlogDetail {
       map(params => +params['id']),
       switchMap(id =>
         this.memberServices.getBlogDetail(id).pipe(
-          map((res: any) => ({
-            ...res.response,
-            image: storageUrl(res.response.image)
+          map((response: any) => ({
+            ...response?.data,
+            image: storageUrl(response?.data?.image)
           })),
           catchError(err => of(null))
         )
@@ -45,12 +45,12 @@ export class BlogDetail {
     this.recentPosts$ = this.recentState$.pipe(
       switchMap(({ page }) =>
         this.memberServices.getBlogsData(page).pipe(
-          tap((res: any) => {
-            this.totalPages = res.response.last_page;
-            console.log("Recent Blogs Raw:", res.response);
+          tap((response: any) => {
+            this.totalPages = response?.data?.last_page;
+            console.log("Recent Blogs Raw:", response?.data);
           }),
-          map((res: any) =>
-            (res.response.data || []).map((item: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((item: any) => ({
               ...item,
               image: storageUrl(item.image),
             }))
@@ -64,8 +64,8 @@ export class BlogDetail {
     );
 
 
-    this.recentPosts$.subscribe(res => {
-      console.log("Recent Blogs Loaded:", res);
+    this.recentPosts$.subscribe(response => {
+      console.log("Recent Blogs Loaded:", response);
     });
 
 

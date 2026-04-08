@@ -28,11 +28,11 @@ export class Publications {
     this.publications$ = this.searchState$.pipe(
       switchMap(({ page }) =>
         this.memberServices.getPublicationsData(page).pipe(
-          tap((res: any) => {
-            this.totalPages = res.response.last_page;
+          tap((response: any) => {
+            this.totalPages = response?.data?.last_page;
           }),
-          map((res: any) =>
-            (res.response.data || []).map((item: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((item: any) => ({
               ...item,
               path: storageUrl(item.path),
             }))

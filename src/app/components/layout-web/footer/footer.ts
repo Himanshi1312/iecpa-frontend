@@ -1,4 +1,5 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, Inject, PLATFORM_ID } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { CommonModule } from "@angular/common";
 import { Router, RouterLink } from "@angular/router";
 import { catchError, map, Observable, of, shareReplay } from "rxjs";
@@ -14,21 +15,25 @@ import { logoUrl } from "../../../shared/utils/asset-url";
 })
 export class Footer implements OnInit {
   data$!: Observable<any | null>;
+  isUserFirstLogin: boolean = false;
 
   ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.isUserFirstLogin = localStorage.getItem('iecpaUserFirstLogin') === 'true';
+    }
     this.data$ = this.footerDataService.getSettings().pipe(
-      map((res: any) => {
-        const responseData = res?.response;
+      map((response: any) => {
+        const responseData = response?.data;
         const data = responseData ? { ...responseData } : null;
 
         if (data) {
           data.image = logoUrl(data?.image);
-           this.socialLinks(data?.profile_instagram);
+          this.socialLinks(data?.profile_instagram);
           this.socialLinks(data?.profile_fb);
-           this.socialLinks(data?.profile_youtube);
-           this.socialLinks(data?.profile_linkedin);
-            this.socialLinks(data?.profile_twitter);
-            this.socialLinks(data?.profile_google);
+          this.socialLinks(data?.profile_youtube);
+          this.socialLinks(data?.profile_linkedin);
+          this.socialLinks(data?.profile_twitter);
+          this.socialLinks(data?.profile_google);
 
           console.log("Footer data fetched successfully:", data);
         }
@@ -45,14 +50,15 @@ export class Footer implements OnInit {
 
   constructor(
     private router: Router,
-    private footerDataService: HomeServices
+    private footerDataService: HomeServices,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 
   goToPayment() {
     this.router.navigate(["dashboard/payment"]);
   }
-  socialLinks(url: string): boolean { 
-    if(!url){
+  socialLinks(url: string): boolean {
+    if (!url) {
       return false;
     }
     return true;

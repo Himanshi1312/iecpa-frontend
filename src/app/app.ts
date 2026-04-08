@@ -66,9 +66,9 @@ export class App implements OnInit {
       return;
     }
 
-    this.homeService.getSettings().subscribe((data: any) => {
-      console.log('Settings fetched on app init:', data);
-      let faviconUrl = data?.response?.image;
+    this.homeService.getSettings().subscribe((response: any) => {
+      console.log('Settings fetched on app init:', response);
+      let faviconUrl = response?.data?.image;
       if (!faviconUrl) {
         console.log("No favicon found in API.");
         return;

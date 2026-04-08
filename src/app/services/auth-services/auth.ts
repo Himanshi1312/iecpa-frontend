@@ -1,41 +1,35 @@
 import { Injectable } from "@angular/core";
 import { Observable, of, BehaviorSubject } from "rxjs";
-import { tap, delay, map, switchMap } from "rxjs/operators";
+import { tap, delay, map, switchMap, catchError } from "rxjs/operators";
 import { HttpClient } from "@angular/common/http";
-import { catchError } from "rxjs/operators";
 import { environment } from "../../../environments/environment";
 import { CryptoUtils } from "../../shared/utils/crypto.utils";
 
-@Injectable({
-  providedIn: "root",
-})
+@Injectable({ providedIn: "root" })
 export class Auth {
   private isUserLoggedInSubject = new BehaviorSubject<boolean>(false);
   baseUrl = environment.BACKEND_API_BASE_URL;
-  // Note: Ensure ENCRYPTION_KEY exists in your environment files
   private static secretKey = environment.ENCRYPTION_KEY || "fallback_secret_key_123!";
 
   constructor(private http: HttpClient) {
     if (typeof window !== "undefined" && window.sessionStorage) {
-      const storedLoginState =
-        sessionStorage.getItem("isUserLoggedIn") === "true";
+      const storedLoginState = sessionStorage.getItem("isUserLoggedIn") === "true";
       this.isUserLoggedInSubject.next(storedLoginState);
     }
   }
 
-  // Note: All logic for encryption/decryption moved to CryptoUtils
-
   private get xsrfToken(): string | null {
-    if (typeof document === 'undefined') return null;
-    const match = document.cookie.match(new RegExp('(^|;\\s*)(XSRF-TOKEN)=([^;]*)'));
+    if (typeof document === "undefined") return null;
+    const match = document.cookie.match(/(^|;\s*)(XSRF-TOKEN)=([^;]*)/);
     return match ? decodeURIComponent(match[3]) : null;
   }
 
   private initCsrf(): Observable<any> {
-    if (this.xsrfToken) {
-      return of(true);
-    }
-    return this.http.get(`${this.baseUrl}/sanctum/csrf-cookie`, { withCredentials: true, observe: 'response' });
+    if (this.xsrfToken) return of(true);
+    return this.http.get(`${this.baseUrl}/sanctum/csrf-cookie`, {
+      withCredentials: true,
+      observe: "response",
+    });
   }
 
   clearSessionState(): void {
@@ -43,22 +37,21 @@ export class Auth {
       this.isUserLoggedInSubject.next(false);
       return;
     }
-
     CryptoUtils.clearStorage();
     this.isUserLoggedInSubject.next(false);
   }
 
   register(formData: any): Observable<any> {
     return this.initCsrf().pipe(
-      switchMap(() => {
-        return this.http.post<any>(`${this.baseUrl}/api/store-member`, formData, { withCredentials: true });
-      }),
+      switchMap(() =>
+        this.http.post<any>(`${this.baseUrl}/api/store-member`, formData, { withCredentials: true })
+      ),
       map((response) => {
-        const userId = response?.response?.id ?? null;
+        const userId = response?.data?.id ?? null;
 
         if (userId) {
           CryptoUtils.setUserId(userId);
-          CryptoUtils.setUserDetails(response?.response);
+          CryptoUtils.setUserDetails(response?.data);
         } else {
           console.error("No userId found in response!");
         }
@@ -72,37 +65,34 @@ export class Auth {
     );
   }
 
-
-
-  login(userName: string, password: string): Observable<boolean> {
+  login(userName: string, password: string): Observable<any> {
     return this.initCsrf().pipe(
-      switchMap(() => {
-        return this.http.post<any>(`${this.baseUrl}/api/login`, {
+      switchMap(() =>
+        this.http.post<any>(`${this.baseUrl}/api/login`, {
           email: userName,
           password: password,
-        }, { withCredentials: true });
-      }),
+        }, { withCredentials: true })
+      ),
       map((response) => {
-        const isLoggedIn = response;
+        const isLoggedIn = response?.success;
+        const data = response?.data;
 
         if (isLoggedIn) {
-          CryptoUtils.setUserId(response.id);
-          CryptoUtils.setUserDetails(response);
+          CryptoUtils.setUserId(data?.id);
+          CryptoUtils.setUserDetails(data);
         }
 
         this.isUserLoggedInSubject.next(!!isLoggedIn);
-        return isLoggedIn;
+        return response; // return full response so component can read .success and .message
       }),
-      tap((val) => console.log("Is User Authentication successful: " + val)),
+      tap((response) => console.log("Is User Authentication successful: " + response?.success)),
       delay(1000)
     );
   }
 
   logout(): Observable<boolean> {
     return this.http.get<void>(`${this.baseUrl}/api/logout`, { withCredentials: true }).pipe(
-      tap(() => {
-        this.clearSessionState();
-      }),
+      tap(() => this.clearSessionState()),
       map(() => true),
       delay(1000),
       catchError((error) => {
@@ -113,12 +103,7 @@ export class Auth {
   }
 
   forgotPassword(email: string): Observable<boolean> {
-    return this.http
-      .post<any>(`${this.baseUrl}/api/forgot-password`, { email })
-      .pipe(
-        tap(() => console.log("Forgot password request sent")),
-        map((response) => response)
-      );
+    return this.http.post<any>(`${this.baseUrl}/api/forgot-password`, { email });
   }
 
   resetPassword(
@@ -127,17 +112,12 @@ export class Auth {
     email: string,
     confirmPassword: string
   ): Observable<boolean> {
-    return this.http
-      .post<any>(`${this.baseUrl}/api/reset-password`, {
-        token,
-        password: newPassword,
-        password_confirmation: confirmPassword,
-        email,
-      })
-      .pipe(
-        tap(() => console.log("Password reset request sent")),
-        map((response) => response)
-      );
+    return this.http.post<any>(`${this.baseUrl}/api/reset-password`, {
+      token,
+      password: newPassword,
+      password_confirmation: confirmPassword,
+      email,
+    });
   }
 
   changePassword(
@@ -153,7 +133,6 @@ export class Auth {
         password_confirmation: confirmPassword,
       })
       .pipe(
-        tap(() => console.log("Password change request sent")),
         catchError((error) => {
           return of({
             success: false,
@@ -164,8 +143,21 @@ export class Auth {
       );
   }
 
-  // Expose the login status as an observable
   get isUserLoggedIn$(): Observable<boolean> {
     return this.isUserLoggedInSubject.asObservable();
+  }
+
+  verifyEmail(id: string, hash: string, expires: string, signature: string): Observable<any> {
+    return this.http.get<any>(
+      `${this.baseUrl}/api/member/email/verify/${id}/${hash}`,
+      { params: { expires, signature }, withCredentials: true }
+    ).pipe(
+      catchError((error) => {
+        return of({
+          success: false,
+          message: error?.error?.message || "Email verification failed. The link may have expired.",
+        });
+      })
+    );
   }
 }

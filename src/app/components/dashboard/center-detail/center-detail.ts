@@ -96,8 +96,8 @@ export class CenterDetailComponent implements OnInit {
     this.cdr.detectChanges();
 
     this.profileService.getCenterData(id).subscribe({
-      next: (res: any) => {
-        this.profileData = res.response;
+      next: (response: any) => {
+        this.profileData = response?.data;
         this.profileForm.patchValue(
           {
             centre: this.profileData.name,

@@ -35,7 +35,7 @@ export class Assistants {
     private toastr: ToastrService
   ) {
     this.countries$ = this.homeServices.getCountryData().pipe(
-      map((res: any) => res.response || []),
+      map((response: any) => response?.data?.response || []),
       catchError(() => of([]))
     );
     this.assistants$ = merge(
@@ -50,12 +50,12 @@ export class Assistants {
       }),
       switchMap(({ page, search, country_id, status }) =>
         this.memberServices.getAssistentsData(page, search, { country_id, status }).pipe(
-          tap((res: any) => {
+          tap((response: any) => {
             // console.log("API Response:", res);
-            this.totalPages = res.response.last_page;
+            this.totalPages = response?.data?.last_page;
           }),
-          map((res: any) =>
-            (res.response.data || []).map((member: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((member: any) => ({
               ...member,
               image: storageUrl(member.image),
             }))

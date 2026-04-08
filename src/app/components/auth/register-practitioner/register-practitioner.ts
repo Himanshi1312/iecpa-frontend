@@ -30,7 +30,7 @@ import {
   syncPhoneCountryCode,
 } from "../../../shared/utils/phone-utils";
 import { getValidationIssues } from "../../../shared/utils/validation-utils";
-import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
+import { handleApiError } from "../../../shared/utils/api-error-utils";
 
 
 @Component({
@@ -107,7 +107,7 @@ export class RegisterPractitionerComponent implements OnInit {
       centre_country_code_meta: [null],
       centre_address: ["", Validators.required],
       centre_image: [null, [Validators.required, this.imageValidator]],
-      doctor_profile: ["", Validators.required],
+      doctor_profile: [""],
       other_info: [""],
     });
 
@@ -175,8 +175,8 @@ export class RegisterPractitionerComponent implements OnInit {
     if (this.countries.length > 0) return;
 
     this.homeService.getCountryData().subscribe({
-      next: (data: any) => {
-        this.countries = data.response;
+      next: (response: any) => {
+        this.countries = response?.data;
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -187,8 +187,8 @@ export class RegisterPractitionerComponent implements OnInit {
 
   loadStates(countryId: string | number) {
     this.homeService.getStateData(countryId).subscribe({
-      next: (data: any) => {
-        this.states = data.response;
+      next: (response: any) => {
+        this.states = response?.data;
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -199,8 +199,8 @@ export class RegisterPractitionerComponent implements OnInit {
 
   loadCities(stateId: string | number) {
     this.homeService.getCityData(stateId).subscribe({
-      next: (data: any) => {
-        this.cities = data.response;
+      next: (response: any) => {
+        this.cities = response?.data;
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -330,9 +330,11 @@ export class RegisterPractitionerComponent implements OnInit {
 
     this.authService.register(formData).subscribe({
       next: (response: any) => {
-        if (response?.status === "success") {
-          this.toastr.success("Registration successful!", "Success");
-          this.router.navigate(['/dashboard']);
+        if (response?.success === true) {
+          localStorage.setItem("iecpaUserFirstLogin", "true");
+          const msg = response?.message || "Registration successful!";
+          this.toastr.success(msg, "Success");
+          this.router.navigate(['/login']);
           if (isPlatformBrowser(this.platformId)) {
             const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
             setTimeout(() => {
@@ -340,13 +342,11 @@ export class RegisterPractitionerComponent implements OnInit {
             }, 200);
           }
         } else {
-          showApiValidationErrors(
-            this.toastr,
-            response,
-            "Unknown error occurred",
-            "Error"
-          );
+          handleApiError(this.toastr, response, this.contactForm);
         }
+      },
+      error: (error) => {
+        handleApiError(this.toastr, error, this.contactForm);
       }
     });
 

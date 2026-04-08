@@ -699,7 +699,9 @@ a {
 }
 
 .home .owl-theme .owl-nav [class="owl-prev"],
-.home .owl-theme .owl-nav [class="owl-next"] {
+.home .owl-theme .owl-nav [class="owl-next"],
+.committe-members-sec .owl-theme .owl-nav [class*="owl-prev"],
+.committe-members-sec .owl-theme .owl-nav [class*="owl-next"] {
   position: absolute;
   color: #FFF;
   font-size: 14px;
@@ -723,12 +725,14 @@ a {
   left: -70px;
 }
 
-.home .owl-theme .owl-nav [class="owl-next"] {
+.home .owl-theme .owl-nav [class="owl-next"],
+.committe-members-sec .owl-theme .owl-nav [class*="owl-next"] {
   left: auto;
   right: -70px;
 }
 
-.home .owl-dots {
+.home .owl-dots,
+.committe-members-sec .owl-dots {
   margin-top: 30px;
 }
 
@@ -919,3 +923,169 @@ ngx-intl-tel-input input[disabled] {
   filter: blur(6px);
   pointer-events: none;
 }
+
+/* ============================================================
+   About Us page — Committee Members section overrides
+   Values matched exactly to home page computed styles.
+   Scoped to .about-us-committee so home page is unaffected.
+   ============================================================ */
+
+/* 1. White background (about-us uses white, home uses lavender — user prefers white) */
+.about-us-committee .committe-members-sec {
+  background: #fff !important;
+}
+
+/* 2. Reduce heading section bottom padding */
+.about-us-committee .committe-members-sec > .elementor-element-fefcfe5:first-child .e-con-inner {
+  padding-bottom: 8px !important;
+}
+
+/* 3. Center-align heading block */
+.about-us-committee .committe-members-sec .elementor-element-3921e95 {
+  text-align: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+}
+
+/* 4. h3 subtitle — match home: 20px, accent color, centered */
+.about-us-committee .committe-members-sec .elementor-element-b0884cd .elementor-heading-title {
+  font-size: 20px !important;
+  text-align: center !important;
+  color: var(--e-global-color-accent, #4753BF) !important;
+}
+
+/* 5. h2 — match home exactly: 46px, weight 600, centered */
+.about-us-committee .committe-members-sec .elementor-element-d865daa h2.elementor-heading-title {
+  font-size: 46px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  margin-top: 6px !important;
+}
+
+/* 6. Paragraph below h2 — centered, muted */
+.about-us-committee .committe-members-sec .elementor-element-d865daa p {
+  text-align: center !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  margin-top: 8px;
+}
+
+/* 7. Card — stronger shadow needed on white bg (home uses lavender so subtle shadow works there) */
+.about-us-committee .committe-members-sec .commite-member-box {
+  background: #fff !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.06) !important;
+  border-bottom: 4px solid var(--e-global-color-accent, #4753BF) !important;
+  overflow: hidden !important;
+  padding: 10px !important;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+
+/* 7b. Hide the ::after blue overlay so it doesn't leak on white bg */
+.about-us-committee .committe-members-sec .commite-member-box::after {
+  display: none !important;
+}
+
+/* 8. Card image container — match home: 250px */
+.about-us-committee .committe-members-sec .committee-box-img,
+.about-us-committee .committe-members-sec .committee-box-img .elementor-widget-container {
+  height: 250px !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 9. Card image */
+.about-us-committee .committe-members-sec .committee-box-img img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  border-radius: 10px !important;
+}
+
+/* 10. Country badge — match home: padding 5px 30px, border-radius 0 0 26px */
+.about-us-committee .committe-members-sec .countryLable span {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  padding: 5px 30px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: 0px 0px 26px 0px !important;
+  background: var(--primary-color, #3A56DB) !important;
+  color: #fff !important;
+  box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.1) !important;
+  line-height: 1.6 !important;
+}
+
+/* 11. Card body */
+.about-us-committee .committe-members-sec .title-box {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+  z-index: 1;
+  position: relative;
+}
+
+/* 12. Explore button — center it */
+.about-us-committee .committe-members-sec .elementor-element-1fadb02 {
+  display: flex !important;
+  justify-content: center !important;
+}
+.about-us-committee .committe-members-sec .elementor-element-d9583aa {
+  margin: 0 auto !important;
+}
+
+/* 13. Owl nav arrows */
+.about-us-committee .owl-theme .owl-nav [class*="owl-prev"],
+.about-us-committee .owl-theme .owl-nav [class*="owl-next"] {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  left: -24px !important;
+  right: auto !important;
+  bottom: auto !important;
+  height: 40px !important;
+  width: 40px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px !important;
+  color: #333 !important;
+  font-size: 14px;
+}
+.about-us-committee .owl-theme .owl-nav [class*="owl-next"] {
+  left: auto !important;
+  right: -24px !important;
+}
+
+/* 14. Dots margin */
+.about-us-committee .owl-dots {
+  margin-top: 30px !important;
+}
+
+/* 15. Owl stage outer — keep hidden to match home, give owl-item padding for shadow */
+.about-us-committee .owl-stage-outer {
+  overflow: hidden !important;
+  padding: 10px 0 !important;
+}
+.about-us-committee .owl-item {
+  padding: 6px !important;
+}
+
+

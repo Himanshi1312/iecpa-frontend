@@ -10,7 +10,7 @@ import { Router, ActivatedRoute } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ToastrService } from "ngx-toastr";
-import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
+import { handleApiError } from "../../../shared/utils/api-error-utils";
 
 @Component({
   selector: "app-reset-password",
@@ -65,12 +65,7 @@ export class ResetPassword implements OnInit {
             this.router.navigate(["/login"]);
           },
           error: (error) => {
-            showApiValidationErrors(
-              this.toastr,
-              error,
-              "Reset failed. Token may be invalid or expired.",
-              "Error"
-            );
+            handleApiError(this.toastr, error, this.formData);
           },
         });
     } else {

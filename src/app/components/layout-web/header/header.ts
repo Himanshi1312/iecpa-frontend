@@ -74,9 +74,9 @@ export class Header implements OnInit {
   fetchData(): void {
     this.homeService.getSettings()
       .pipe(
-        map((res: any) => {
-          const responseData = res?.response;
-          const data = responseData ? { ...responseData } : null;
+        map((response: any) => {
+          const responseData = response?.data;
+          const data = response ? { ...responseData } : null;
           console.log("topheaderData", data);
           data.image = logoUrl(data?.image);
            this.socialLinks(data?.profile_instagram);
@@ -102,12 +102,12 @@ export class Header implements OnInit {
     console.log("Head Fetching profile data for ID:", id);
     if (!id) return; // Early exit if id is null or undefined
     this.profileService.getProfileData(id).subscribe({
-      next: (res: any) => {
+      next: (response: any) => {
         queueMicrotask(() => {
-          this.profileData = res?.response
+          this.profileData = response?.data
             ? {
-                ...res.response,
-                image: res.response.image ? storageUrl(res.response.image) : null,
+                ...response?.data,
+                image: response?.data?.image ? storageUrl(response?.data?.image) : null,
               }
             : null;
           this.cdr.detectChanges();

@@ -65,8 +65,8 @@ export class ContactUs {
   fetchData(): void {
     this.homeServices.getSettings()
       .pipe(
-        map((res: any) => {
-          const responseData = res?.response;
+        map((response: any) => {
+          const responseData = response?.data;
           return responseData ? { ...responseData } : null;
         }),
         catchError((error) => {
@@ -95,7 +95,7 @@ export class ContactUs {
 
     if (form.valid) {
       this.homeServices.contactForm(this.contact).subscribe({
-        next: (res) => {
+        next: (response) => {
           this.toastr.success("Your message has been sent!", "Success");
           form.resetForm();
           this.formData.patchValue({ mobile: null});

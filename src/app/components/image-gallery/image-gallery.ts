@@ -20,11 +20,11 @@ export class ImageGallery {
     this.imageGallery$ = this.searchState$.pipe(
       switchMap(({ page }) =>
         this.memberServices.getImageGalleryData(page).pipe(
-          tap((res: any) => {
-            this.totalPages = res.response.last_page;
+          tap((response: any) => {
+            this.totalPages = response?.data?.last_page;
           }),
-          map((res: any) =>
-            (res.response.data || []).map((item: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((item: any) => ({
               ...item,
               image: storageUrl(item.image),
             }))

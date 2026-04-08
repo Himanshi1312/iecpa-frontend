@@ -11,7 +11,7 @@ import { ActivatedRoute } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ToastrService } from "ngx-toastr";
-import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
+import { handleApiError } from "../../../shared/utils/api-error-utils";
 import { CryptoUtils } from "../../../shared/utils/crypto.utils";
 
 @Component({
@@ -72,21 +72,23 @@ export class ChangePassword implements OnInit {
 
     this.authService
       .changePassword(id, password, newPassword, confirmPassword)
-      .subscribe((response) => {
-        if (response.success) {
-          this.toastr.success(
-            response.message || "Password changed successfully",
-            "Success"
-          );
-          this.formData.reset();
-        } else {
-          showApiValidationErrors(
-            this.toastr,
-            response?.error,
-            response.message || "Password change failed",
-            "Error"
-          );
-        }
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.toastr.success(
+              response.message || "Password changed successfully",
+              "Success"
+            );
+            this.formData.reset();
+          } else {
+            // Backend returned success:false (caught by service catchError)
+            const msg = response?.message || "Password change failed.";
+            this.toastr.error(msg, "Error");
+          }
+        },
+        error: (error) => {
+          handleApiError(this.toastr, error, this.formData);
+        },
       });
   }
 

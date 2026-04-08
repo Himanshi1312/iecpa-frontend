@@ -32,7 +32,7 @@ export class Centers {
   ) {
     // SEO metadata setup
     this.route.data.subscribe(({ metaData }) => {
-      const data = metaData?.response ?? {};
+      const data = metaData?.data ?? {};
       this.titleService.setTitle(data.meta_title || "Default Title");
 
       this.meta.addTags([
@@ -59,12 +59,12 @@ export class Centers {
 
       switchMap(({ page, search }) =>
         this.memberServices.getCentersData(page, search).pipe(
-          tap((res: any) => {
-            this.totalPages = res.response.last_page;
-            console.log("Center:", res.response.data[0], search);
+          tap((response: any) => {
+            this.totalPages = response?.data?.last_page;
+            console.log("Center:", response?.data?.data[0], search);
           }),
-          map((res: any) =>
-            (res.response.data || []).map((item: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((item: any) => ({
               ...item,
               image: storageUrl(item.image),
             }))

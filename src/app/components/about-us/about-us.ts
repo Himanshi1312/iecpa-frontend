@@ -25,8 +25,8 @@ export class AboutUs {
     const homeData$ = this.homeServices.getHomeData().pipe(shareReplay(1));
 
     this.committee$ = homeData$.pipe(
-      map((data: any) =>
-        (data?.committee_members || []).map((item: any) => ({
+      map((response: any) =>
+        (response?.data?.committee_members || []).map((item: any) => ({
           ...item,
           ...(item?.image ? { image: storageUrl(item.image) } : {}),
         }))
@@ -34,11 +34,11 @@ export class AboutUs {
     );
 
     this.testimonial$ = homeData$.pipe(
-      map((data: any) => data?.text_testimonials || [])
+      map((response: any) => response?.data?.text_testimonials || [])
     );
 
     this.settings$ = this.homeServices.getSettings().pipe(
-      map((res: any) => res?.response ?? res),
+      map((response: any) => response?.data ?? response),
       shareReplay(1)
     );
   }

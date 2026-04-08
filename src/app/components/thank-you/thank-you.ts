@@ -44,8 +44,8 @@ export class ThankYou implements OnInit {
 
   fetchPaymentData(paymentId: string): void {
     this.paymentService.sendPaymentDataShow(paymentId).subscribe({
-      next: (data: any) => {
-        this.paymentData = data?.response;
+      next: (response: any) => {
+        this.paymentData = response?.data;
         this.cdr.detectChanges();
       },
       error: (err) => {

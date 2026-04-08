@@ -95,8 +95,8 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
     });
 
     this.bankDetail$ = this.dashboardServices.getPaymentData().pipe(
-      map((res: any) => {
-        const bankDetail = res?.response?.bankdetails;
+      map((response: any) => {
+        const bankDetail = response?.data?.bankdetails;
         return bankDetail
           ? {
             ...bankDetail,
@@ -112,12 +112,12 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
     );
 
     this.amount$ = this.paymentService.plansDataShow().pipe(
-      map((res: any) => {
-        if (!(res?.success && res?.data)) {
+      map((response: any) => {
+        if (!(response?.success && response?.data)) {
           return this.defaultAmount;
         }
 
-        const data = res.data;
+        const data = response?.data;
         const userRole = CryptoUtils.getUserRole();
 
         switch (userRole) {
@@ -179,19 +179,19 @@ export class Payment implements OnInit, AfterViewInit, AfterViewChecked {
         const payload = error?.error;
         return of(payload || { success: false, status: 'missing_config', payment_enabled: false });
       })
-    ).subscribe((res: any) => {
-      this.isPaymentEnabled = res?.payment_enabled ?? false;
-      this.paypalConfigMissing = !res?.success && res?.status === 'missing_config';
+    ).subscribe((response: any) => {
+      this.isPaymentEnabled = response?.data?.payment_enabled ?? false;
+      this.paypalConfigMissing = !response?.success && response?.status === 'missing_config';
       this.configLoading = false;
     });
 
     this.dashboardServices.getMembershipData(userId).subscribe({
-      next: (res: any) => {
-        if (!res?.success) {
+      next: (response: any) => {
+        if (!response?.success) {
           return;
         }
 
-        const data = res.data;
+        const data = response?.data;
         this.membershipStatus = data?.membership_status ?? null;
         this.validityPeriod = data?.validity_period ?? null;
 

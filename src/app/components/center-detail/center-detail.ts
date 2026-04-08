@@ -39,8 +39,8 @@ export class CenterDetail extends ProtectedDetailPage {
         }
 
         return this.memberServices.getCenterDetail(id).pipe(
-          map((res: any) => {
-            const center = res.response;
+          map((response: any) => {
+            const center = response?.data;
 
             if (!this.canViewProfile(center, { requirePayment: false })) {
               return this.redirectInactive("/centers", "This center is currently locked due to inactive membership of it's owner, Please check back later.");

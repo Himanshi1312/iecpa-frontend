@@ -39,8 +39,8 @@ export class CommitteeMemberDetail extends ProtectedDetailPage {
         }
 
         return this.memberServices.getCommitteeMemberDetail(id).pipe(
-          map((res: any) => {
-            const committeeMember = res.response;
+          map((response: any) => {
+            const committeeMember = response?.data;
 
             // if (!this.canViewProfile(committeeMember)) {
             //   return this.redirectInactive(

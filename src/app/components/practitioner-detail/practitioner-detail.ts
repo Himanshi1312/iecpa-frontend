@@ -44,8 +44,8 @@ export class PractitionerDetail extends ProtectedDetailPage {
         }
 
         return this.memberServices.getPractitionerDetail(id).pipe(
-          map((res: any) => {
-            const practitioner = res.response;
+          map((response: any) => {
+            const practitioner = response?.data;
 
             if (!this.canViewProfile(practitioner)) {
               return this.redirectInactive(

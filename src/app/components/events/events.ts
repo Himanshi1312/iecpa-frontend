@@ -33,12 +33,12 @@ export class Events {
       }),
       switchMap(({ upcomingpage, search }) =>
         this.memberServices.getUpcomingEventsData(upcomingpage, search).pipe(
-          tap((res: any) => {
-            console.log("Events API Response:", res);
-            this.upcomingTotalPages = res.response.last_page;
+          tap((response: any) => {
+            console.log("Events API Response:", response);
+            this.upcomingTotalPages = response?.data?.last_page;
           }),
-          map((res: any) =>
-            (res.response.data || []).map((member: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((member: any) => ({
               ...member,
               image: storageUrl(member.image),
             }))
@@ -61,12 +61,12 @@ export class Events {
       }),
       switchMap(({ pastpage, search }) =>
         this.memberServices.getPastEventsData(pastpage, search).pipe(
-          tap((res: any) => {
+          tap((response: any) => {
             // console.log("API Response:", res);
-            this.pastTotalPages = res.response.last_page;
+            this.pastTotalPages = response?.data?.last_page;
           }),
-          map((res: any) =>
-            (res.response.data || []).map((member: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((member: any) => ({
               ...member,
               image: storageUrl(member.image),
             }))

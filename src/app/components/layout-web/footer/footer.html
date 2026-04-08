@@ -8,10 +8,25 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
-        Thank you for submitting your registration. Please proceed to complete your membership payment.
+        <ng-container *ngIf="isUserFirstLogin; else emailConfirmMsg">
+          Thank you for registering! To activate your membership, please complete your payment.
+        </ng-container>
+        <ng-template #emailConfirmMsg>
+          Thank you for submitting your registration. Please confirm your email by checking your mailbox before logging in
+          to your account.
+        </ng-template>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" (click)="goToPayment()" data-bs-dismiss="modal">Okay</button>
+        <ng-container *ngIf="isUserFirstLogin; else loginBtn">
+          <button type="button" class="btn btn-primary" (click)="goToPayment()" data-bs-dismiss="modal">
+            Complete Payment
+          </button>
+        </ng-container>
+        <ng-template #loginBtn>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+            Okay
+          </button>
+        </ng-template>
       </div>
     </div>
   </div>
@@ -39,17 +54,20 @@
             <div class="col-md-auto mt-3 mt-md-0" *ngIf="data$ | async as footerData">
               <ul class="list-inline mb-0 footer-social">
                 <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_instagram)">
-                  <a [href]="footerData.profile_instagram" aria-label="Instagram" class="instagram text-white text-decoration-none">
+                  <a [href]="footerData.profile_instagram" aria-label="Instagram"
+                    class="instagram text-white text-decoration-none">
                     <i aria-hidden="true" class="fab fa-instagram fs-5"></i>
                   </a>
                 </li>
                 <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_fb)">
-                  <a [href]="footerData.profile_fb" aria-label="Facebook" class="facebook text-white text-decoration-none">
+                  <a [href]="footerData.profile_fb" aria-label="Facebook"
+                    class="facebook text-white text-decoration-none">
                     <i aria-hidden="true" class="fab fa-facebook-f fs-5"></i>
                   </a>
                 </li>
                 <li class="list-inline-item me-3" *ngIf="socialLinks(footerData?.profile_youtube)">
-                  <a [href]="footerData.profile_youtube" aria-label="YouTube" class="youtube text-white text-decoration-none">
+                  <a [href]="footerData.profile_youtube" aria-label="YouTube"
+                    class="youtube text-white text-decoration-none">
                     <i aria-hidden="true" class="fab fa-youtube fs-5"></i>
                   </a>
                 </li>
@@ -81,8 +99,10 @@
                 <li><a routerLink="/video-gallery" class="text-white text-decoration-none">Video Gallery</a></li>
                 <li><a routerLink="/blogs" class="text-white text-decoration-none">Blogs & Articles</a></li>
                 <li><a routerLink="/contact-us" class="text-white text-decoration-none">Contact Us</a></li>
-                <li><a routerLink="/membership-and-payment-policy" class="text-white text-decoration-none">Membership &amp; Payment Policy</a></li>
-                <li><a routerLink="/terms-and-conditions" class="text-white text-decoration-none">Terms &amp; Conditions</a></li>
+                <li><a routerLink="/membership-and-payment-policy" class="text-white text-decoration-none">Membership
+                    &amp; Payment Policy</a></li>
+                <li><a routerLink="/terms-and-conditions" class="text-white text-decoration-none">Terms &amp;
+                    Conditions</a></li>
               </ul>
             </div>
             <div class="col-lg-3 col-md-6">
@@ -91,7 +111,8 @@
                 <li><a routerLink="/practitioners" class="text-white text-decoration-none">IECPA Practitioners</a></li>
                 <li><a routerLink="/assistants" class="text-white text-decoration-none">IECPA Assistants</a></li>
                 <li><a routerLink="/manufacturers" class="text-white text-decoration-none">IECPA Manufacturers</a></li>
-                <li><a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#joinnow" class="text-white text-decoration-none">Become a Member</a></li>
+                <li><a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#joinnow"
+                    class="text-white text-decoration-none">Become a Member</a></li>
               </ul>
             </div>
             <div class="col-lg-6 col-md-6">
@@ -102,7 +123,8 @@
                     <i aria-hidden="true" class="fas fa-envelope text-white fs-5"></i>
                   </div>
                   <div>
-                    <h6 class="mb-0"><a [href]="'mailto:' + footerData?.email" class="text-white text-decoration-none">{{footerData?.email}}</a></h6>
+                    <h6 class="mb-0"><a [href]="'mailto:' + footerData?.email"
+                        class="text-white text-decoration-none">{{footerData?.email}}</a></h6>
                   </div>
                 </div>
                 <div class="d-flex align-items-center mb-3 gap-3">
@@ -110,7 +132,9 @@
                     <i class="fas fa-phone text-white fs-5"></i>
                   </div>
                   <div>
-                    <h6 class="mb-0"><a [href]="'tel:' + footerData?.mobile" class="text-white text-decoration-none">{{footerData?.country_code}} {{footerData?.mobile}}</a></h6>
+                    <h6 class="mb-0"><a [href]="'tel:' + footerData?.mobile"
+                        class="text-white text-decoration-none">{{footerData?.country_code}} {{footerData?.mobile}}</a>
+                    </h6>
                   </div>
                 </div>
                 <div class="d-flex align-items-start mb-3 gap-3">

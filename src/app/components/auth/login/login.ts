@@ -9,7 +9,7 @@ import { Auth } from "../../../services/auth-services/auth";
 import { Router, RouterLink } from "@angular/router";
 import { ToastrService } from "ngx-toastr";
 import { CommonModule } from "@angular/common";
-import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
+import { handleApiError } from "../../../shared/utils/api-error-utils";
 
 @Component({
   selector: "app-login",
@@ -22,6 +22,8 @@ export class LoginComponent implements OnInit {
   formData!: FormGroup;
   showPassword = false;
   isSubmitted = false;
+  /** Set to true when the backend returns 403 with email-unverified reason. */
+  emailUnverified = false;
 
   constructor(
     private authService: Auth,
@@ -63,25 +65,31 @@ export class LoginComponent implements OnInit {
 
   onClickSubmit(): void {
     this.isSubmitted = true;
+    this.emailUnverified = false;
 
     if (this.formData.valid) {
       const { userName, password } = this.formData.value;
       this.authService.login(userName, password).subscribe({
         next: (response) => {
-          console.log("Login successful:", response);
-          this.toastr.success("Login successful!", "Success");
-          this.cdr.detectChanges();
-          this.router.navigate(["/dashboard"]);
-          this.reloadProfileData();
+          if (response?.success === true) {
+            const msg = response?.message || 'Login successful!';
+            this.toastr.success(msg, 'Success');
+            this.cdr.detectChanges();
+            this.router.navigate(["/dashboard"]);
+          } else {
+            // 200 OK but success: false — treat as an error
+            const msg = response?.message || 'Login failed. Please try again.';
+            this.toastr.error(msg, 'Error');
+          }
         },
         error: (error) => {
-          console.log("Login error:", error);
-          showApiValidationErrors(
-            this.toastr,
-            error,
-            "Invalid Credentials",
-            "Error"
-          );
+          const kind = handleApiError(this.toastr, error, this.formData);
+          if (kind === 'email_unverified') {
+            // Show inline verification banner — do NOT navigate to dashboard
+            this.emailUnverified = true;
+            this.cdr.detectChanges();
+          }
+          // All other kinds (validation, server, generic) are already toasted by handleApiError
         },
       });
     } else {
@@ -92,8 +100,4 @@ export class LoginComponent implements OnInit {
       );
     }
   }
-  reloadProfileData() {
-    return;
-  }
-
 }

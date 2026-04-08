@@ -39,8 +39,8 @@ export class AssistantDetail extends ProtectedDetailPage {
         }
 
         return this.memberServices.getAssistantDetail(id).pipe(
-          map((res: any) => {
-            const assistant = res.response;
+          map((response: any) => {
+            const assistant = response?.data;
 
             if (!this.canViewProfile(assistant)) {
               return this.redirectInactive(

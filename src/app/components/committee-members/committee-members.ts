@@ -37,13 +37,13 @@ export class CommitteeMembers {
     private titleService: Title
   ) {
     this.countries$ = this.homeServices.getCountryData().pipe(
-      map((res: any) => res.response || []),
+      map((response: any) => response?.data?.response || []),
       catchError(() => of([]))
     );
 
     // SEO metadata setup
     this.route.data.subscribe(({ metaData }) => {
-      const data = metaData?.response ?? {};
+      const data = metaData?.data ?? {};
       this.titleService.setTitle(data.meta_title || "Default Title");
 
       this.meta.addTags([
@@ -69,12 +69,12 @@ export class CommitteeMembers {
 
       switchMap(({ page, search, country_id }) =>
         this.memberServices.getCommitteeMembersData(page, search, { country_id }).pipe(
-          tap((res: any) => {
+          tap((response: any) => {
             // console.log("API Response:", res);
-            this.totalPages = res.response.last_page;
+            this.totalPages = response?.data?.last_page;
           }),
-          map((res: any) =>
-            (res.response.data || []).map((member: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((member: any) => ({
               ...member,
               image: storageUrl(member.image),
             }))

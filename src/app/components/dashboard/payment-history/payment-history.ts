@@ -27,12 +27,12 @@ export class PaymentHistory {
     this.paymentHistory$ = this.searchState$.pipe(
       switchMap(({ page, search }) =>
         this.dashboardServices.getPaymentHistoryData(userId, page, search).pipe(
-          tap((res: any) => {
+          tap((response: any) => {
             // console.log("API Response:", res);
-            this.totalPages = res.response.last_page;
+            this.totalPages = response.data.last_page;
           }),
-          map((res: any) =>
-            (res.response.data || []).map((member: any) => ({
+          map((response: any) =>
+            (response.data.data || []).map((member: any) => ({
               ...member,
               image: storageUrl(member.image),
             }))

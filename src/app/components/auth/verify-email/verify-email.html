@@ -1,0 +1,56 @@
+<section class="verify-email-page">
+  <div class="verify-card">
+
+    <!-- Loading State -->
+    <ng-container *ngIf="state === 'loading'">
+      <div class="state-icon loading-icon">
+        <div class="spinner"></div>
+      </div>
+      <h2 class="state-title">Verifying your email…</h2>
+      <p class="state-subtitle">Please wait while we confirm your email address.</p>
+    </ng-container>
+
+    <!-- Success State -->
+    <ng-container *ngIf="state === 'success'">
+      <div class="state-icon success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <h2 class="state-title">Email Verified!</h2>
+      <p class="state-subtitle">{{ message }}</p>
+
+      <div class="countdown-wrap">
+        <div class="countdown-ring">
+          <svg viewBox="0 0 44 44">
+            <circle class="track" cx="22" cy="22" r="18" />
+            <circle class="progress" cx="22" cy="22" r="18"
+              [style.stroke-dashoffset]="113 - (113 / 5) * (5 - countdown)" />
+          </svg>
+          <span class="countdown-num">{{ countdown }}</span>
+        </div>
+        <p class="countdown-label">Redirecting to login in <strong>{{ countdown }}</strong> second{{ countdown !== 1 ? 's' : '' }}</p>
+      </div>
+
+      <button class="btn-login" (click)="goToLogin()">Go to Login Now</button>
+    </ng-container>
+
+    <!-- Error State -->
+    <ng-container *ngIf="state === 'error'">
+      <div class="state-icon error-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="15" y1="9" x2="9" y2="15" />
+          <line x1="9" y1="9" x2="15" y2="15" />
+        </svg>
+      </div>
+      <h2 class="state-title">Verification Failed</h2>
+      <p class="state-subtitle">{{ message }}</p>
+      <p class="hint">Try clicking the link in your email again, or request a new verification email.</p>
+      <button class="btn-login" (click)="goToLogin()">Back to Login</button>
+    </ng-container>
+
+  </div>
+</section>

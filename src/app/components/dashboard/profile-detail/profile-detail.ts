@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from "@angular/core";
+import { Component, OnInit, ChangeDetectorRef, Inject, PLATFORM_ID } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
@@ -6,6 +6,7 @@ import {
   AbstractControl,
   ValidationErrors,
 } from "@angular/forms";
+import { isPlatformBrowser } from "@angular/common";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
 import { Observable, of } from "rxjs";
@@ -54,7 +55,8 @@ export class ProfileDetail implements OnInit {
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
     private homeService: HomeServices,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 
   private resolveCountryISO(value: any): CountryISO {
@@ -148,12 +150,21 @@ export class ProfileDetail implements OnInit {
         this.profileForm.patchValue({ city_id: "" }, { emitEvent: false });
       }
     });
+
+    if (isPlatformBrowser(this.platformId) && localStorage.getItem('iecpaUserFirstLogin') === 'true') {
+      localStorage.removeItem('iecpaUserFirstLogin');
+      const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
+      setTimeout(() => {
+        modal.show();
+      }, 200);
+    }
+
   }
 
   reloadProfileData(id: string | null | number): void {
     this.profileService.getProfileData(id).subscribe({
-      next: (res: any) => {
-        this.profileData = res.response;
+      next: (response: any) => {
+        this.profileData = response?.data;
 
         // Patch the primitive fields first, then hydrate country/state/city
         // selects with their matching option objects once those lists arrive.
@@ -243,8 +254,8 @@ export class ProfileDetail implements OnInit {
       return of(this.countries);
     }
     return this.homeService.getCountryData().pipe(
-      map((data: any) => {
-        this.countries = data.response;
+      map((response: any) => {
+        this.countries = response?.data;
         this.cdr.detectChanges();
         return this.countries;
       }),
@@ -262,8 +273,8 @@ export class ProfileDetail implements OnInit {
       return of([]);
     }
     return this.homeService.getStateData(countryId).pipe(
-      map((data: any) => {
-        this.states = data.response;
+      map((response: any) => {
+        this.states = response?.data;
         this.cdr.detectChanges();
         return this.states;
       }),
@@ -283,8 +294,8 @@ export class ProfileDetail implements OnInit {
       return of([]);
     }
     return this.homeService.getCityData(stateId).pipe(
-      map((data: any) => {
-        this.cities = data.response;
+      map((response: any) => {
+        this.cities = response?.data;
         this.cdr.detectChanges();
         return this.cities;
       }),

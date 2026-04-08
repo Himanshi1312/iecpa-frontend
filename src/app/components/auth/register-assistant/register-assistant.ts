@@ -30,7 +30,7 @@ import {
   syncPhoneCountryCode,
 } from "../../../shared/utils/phone-utils";
 import { getValidationIssues } from "../../../shared/utils/validation-utils";
-import { showApiValidationErrors } from "../../../shared/utils/api-error-utils";
+import { handleApiError } from "../../../shared/utils/api-error-utils";
 
 @Component({
   selector: "app-register-assistant",
@@ -160,8 +160,8 @@ export class RegisterAssistant {
     if (this.countries.length > 0) return;
 
     this.homeService.getCountryData().subscribe({
-      next: (data: any) => {
-        this.countries = data.response;
+      next: (response: any) => {
+        this.countries = response?.data;
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -172,8 +172,8 @@ export class RegisterAssistant {
 
   loadStates(countryId: string | number) {
     this.homeService.getStateData(countryId).subscribe({
-      next: (data: any) => {
-        this.states = data.response;
+      next: (response: any) => {
+        this.states = response?.data;
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -184,8 +184,8 @@ export class RegisterAssistant {
 
   loadCities(stateId: string | number) {
     this.homeService.getCityData(stateId).subscribe({
-      next: (data: any) => {
-        this.cities = data.response;
+      next: (response: any) => {
+        this.cities = response?.data;
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -318,9 +318,11 @@ export class RegisterAssistant {
 
     this.authService.register(formData).subscribe({
       next: (response: any) => {
-        if (response?.status === "success") {
-          this.toastr.success("Registration successful!", "Success");
-          this.router.navigate(['/dashboard']);
+        if (response?.success === true) {
+          localStorage.setItem("iecpaUserFirstLogin", "true");
+          const msg = response?.message || "Registration successful!";
+          this.toastr.success(msg, "Success");
+          this.router.navigate(['/login']);
           if (isPlatformBrowser(this.platformId)) {
             const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
             setTimeout(() => {
@@ -328,13 +330,11 @@ export class RegisterAssistant {
             }, 200);
           }
         } else {
-          showApiValidationErrors(
-            this.toastr,
-            response,
-            "Unknown error occurred",
-            "Error"
-          );
+          handleApiError(this.toastr, response, this.contactForm);
         }
+      },
+      error: (error) => {
+        handleApiError(this.toastr, error, this.contactForm);
       }
     });
   }

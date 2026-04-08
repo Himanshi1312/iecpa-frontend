@@ -295,6 +295,12 @@ export const routes: Routes = [
         canActivate: [authenticateGuard],
       },
       {
+        path: 'verify-email',
+        loadComponent: load(() =>
+          import('./components/auth/verify-email/verify-email').then((m) => m.VerifyEmail)
+        ),
+      },
+      {
         path: "dashboard",
         loadComponent: load(() =>
           import("./components/dashboard/sidebar-layout/sidebar-layout").then(

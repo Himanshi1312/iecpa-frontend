@@ -79,7 +79,7 @@ export class Home {
     );
 
     this.route.data.pipe(takeUntilDestroyed()).subscribe(({ metaData }) => {
-      const data = metaData?.response ?? {};
+      const data = metaData?.data ?? {};
       this.titleService.setTitle(data.meta_title || 'Default Title');
 
       this.meta.updateTag({ name: 'description', content: data.meta_description });
@@ -103,8 +103,8 @@ export class Home {
     this.centers$ = this.selectHomeCollection('centres', true);
 
     this.MemberPlans$ = this.memberServices.getMembershipPlans().pipe(
-      map((res: any) => {
-        const item = res.data || null;
+      map((response: any) => {
+        const item = response?.data || null;
 
         if (!item) return [];
 
@@ -120,8 +120,8 @@ export class Home {
 
   private selectHomeCollection(key: string, withImage = false): Observable<any[]> {
     return this.homeData$.pipe(
-      map((data: any) =>
-        (data?.[key] || []).map((item: any) => ({
+      map((response: any) =>
+        (response?.data?.[key] || []).map((item: any) => ({
           ...item,
           ...(withImage && item?.image ? { image: storageUrl(item.image) } : {}),
         }))

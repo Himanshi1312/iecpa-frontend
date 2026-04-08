@@ -26,12 +26,12 @@ export class Blogs {
       }),
       switchMap(({ page }) =>
         this.memberServices.getBlogsData(page).pipe(
-          tap((res: any) => {
-            this.totalPages = res.response.last_page;
-            console.log('blogsData', res.response)
+          tap((response: any) => {
+            this.totalPages = response?.data?.last_page;
+            console.log('blogsData', response?.data)
           }),
-          map((res: any) =>
-            (res.response.data || []).map((member: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((member: any) => ({
               ...member,
               image: storageUrl(member.image),
             }))

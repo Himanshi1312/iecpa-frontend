@@ -71,7 +71,7 @@
 
                                 <div
                                     class="elementskit-infobox text- text-left icon-lef-right-aligin elementor-animation- media  ">
-                                    <div class="elementskit-box-header elementor-animation-">
+                                    <div class="elementskit-box-header elementor-animation- me-3">
                                         <div class="elementskit-info-box-icon  text-center">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"
                                                 viewbox="0 0 34 34" fill="none">
@@ -112,7 +112,7 @@
 
                                 <div
                                     class="elementskit-infobox text-left text-left icon-lef-right-aligin elementor-animation- media  ">
-                                    <div class="elementskit-box-header elementor-animation-">
+                                    <div class="elementskit-box-header elementor-animation- me-3">
                                         <div class="elementskit-info-box-icon  text-center">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"
                                                 viewbox="0 0 34 34" fill="none">
@@ -161,7 +161,7 @@
 
                                 <div
                                     class="elementskit-infobox text- text-left icon-lef-right-aligin elementor-animation- media  ">
-                                    <div class="elementskit-box-header elementor-animation-">
+                                    <div class="elementskit-box-header elementor-animation- me-3">
                                         <div class="elementskit-info-box-icon  text-center">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="34" height="32"
                                                 viewbox="0 0 34 32" fill="none">
@@ -208,11 +208,9 @@
                     data-widget_type="button.default">
                     <div class="elementor-widget-container">
                         <div class="elementor-button-wrapper">
-                            <a class="elementor-button elementor-button-link elementor-size-sm text-decoration-none rounded-pill"
+                            <a class="btn btn-primary btn-sm rounded-pill px-5 py-3 text-decoration-none fw-bold"
                                 routerLink="/contact-us">
-                                <span class="elementor-button-content-wrapper">
-                                    <span class="elementor-button-text">Contact Us</span>
-                                </span>
+                                Contact Us
                             </a>
                         </div>
                     </div>
@@ -356,31 +354,39 @@
                             <div class="elementor-widget-container">
                                 <div class="e-n-tabs" data-widget-number="22511198"
                                     aria-label="Tabs. Open items with Enter or Space, close with Escape and navigate using the Arrow keys.">
-                                    <div class="e-n-tabs-heading" role="tablist">
-                                        <button id="e-n-tab-title-225111981" class="e-n-tab-title"
-                                            [class.e-active]="activeTab === 1" [attr.aria-selected]="activeTab === 1"
-                                            (click)="setActiveTab(1)" data-tab-index="1" role="tab"
-                                            [attr.tabindex]="activeTab === 1 ? 0 : -1"
-                                            aria-controls="e-n-tab-content-225111981" style="--n-tabs-title-order: 1;">
-                                            <span class="e-n-tab-title-text">
-                                                Our Vision </span>
-                                        </button>
-                                        <button id="e-n-tab-title-225111982" class="e-n-tab-title"
-                                            [class.e-active]="activeTab === 2" [attr.aria-selected]="activeTab === 2"
-                                            (click)="setActiveTab(2)" data-tab-index="2" role="tab"
-                                            [attr.tabindex]="activeTab === 2 ? 0 : -1"
-                                            aria-controls="e-n-tab-content-225111982" style="--n-tabs-title-order: 2;">
-                                            <span class="e-n-tab-title-text">
-                                                Our Mission </span>
-                                        </button>
-                                        <button id="e-n-tab-title-225111983" class="e-n-tab-title"
-                                            [class.e-active]="activeTab === 3" [attr.aria-selected]="activeTab === 3"
-                                            (click)="setActiveTab(3)" data-tab-index="3" role="tab"
-                                            [attr.tabindex]="activeTab === 3 ? 0 : -1"
-                                            aria-controls="e-n-tab-content-225111983" style="--n-tabs-title-order: 3;">
-                                            <span class="e-n-tab-title-text">
-                                                Our Value </span>
-                                        </button>
+                                    <div class="e-n-tabs-heading mb-4" role="tablist">
+                                        <div class="d-flex gap-2" role="group" aria-label="Tab selector">
+                                            <button id="e-n-tab-title-225111981"
+                                                class="btn rounded-pill fw-semibold"
+                                                [class.btn-primary]="activeTab === 1"
+                                                [class.btn-outline-primary]="activeTab !== 1"
+                                                [attr.aria-selected]="activeTab === 1"
+                                                (click)="setActiveTab(1)" data-tab-index="1" role="tab"
+                                                [attr.tabindex]="activeTab === 1 ? 0 : -1"
+                                                aria-controls="e-n-tab-content-225111981">
+                                                Our Vision
+                                            </button>
+                                            <button id="e-n-tab-title-225111982"
+                                                class="btn rounded-pill fw-semibold"
+                                                [class.btn-primary]="activeTab === 2"
+                                                [class.btn-outline-primary]="activeTab !== 2"
+                                                [attr.aria-selected]="activeTab === 2"
+                                                (click)="setActiveTab(2)" data-tab-index="2" role="tab"
+                                                [attr.tabindex]="activeTab === 2 ? 0 : -1"
+                                                aria-controls="e-n-tab-content-225111982">
+                                                Our Mission
+                                            </button>
+                                            <button id="e-n-tab-title-225111983"
+                                                class="btn rounded-pill fw-semibold"
+                                                [class.btn-primary]="activeTab === 3"
+                                                [class.btn-outline-primary]="activeTab !== 3"
+                                                [attr.aria-selected]="activeTab === 3"
+                                                (click)="setActiveTab(3)" data-tab-index="3" role="tab"
+                                                [attr.tabindex]="activeTab === 3 ? 0 : -1"
+                                                aria-controls="e-n-tab-content-225111983">
+                                                Our Value
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="e-n-tabs-content">
                                         <div id="e-n-tab-content-225111981" role="tabpanel"
@@ -1152,12 +1158,11 @@
             </div>
         </div>
     </div>
-    <div class="elementor-element elementor-element-bf4debc e-flex e-con-boxed e-con e-parent" data-id="bf4debc"
-        data-element_type="container">
-        <div class="e-con-inner">
-            <app-committee-members [data]="committee$"></app-committee-members>
-        </div>
+    <div class="about-us-committee">
+        <app-committee-members [data]="committee$"></app-committee-members>
     </div>
+
+
     <div class="elementor-element elementor-element-6e38495 e-flex e-con-boxed e-con e-parent" data-id="6e38495"
         data-element_type="container">
         <div class="e-con-inner">

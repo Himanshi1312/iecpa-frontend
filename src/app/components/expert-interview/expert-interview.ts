@@ -21,12 +21,12 @@ export class ExpertInterview {
     this.expertVideos$ = this.searchState$.pipe(
       switchMap(({ page }) =>
         this.memberServices.getExpertInterviewData(page).pipe(
-          tap((res: any) => {
-            this.totalPages = res.response.last_page;
-            console.log('expertInterview',res.response)
+          tap((response: any) => {
+            this.totalPages = response?.data?.last_page;
+            console.log('expertInterview',response?.data)
           }),
-          map((res: any) =>
-            (res.response.data || []).map((item: any) => ({
+          map((response: any) =>
+            (response?.data?.data || []).map((item: any) => ({
               ...item,
             }))
           ),

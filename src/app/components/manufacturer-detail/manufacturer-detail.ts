@@ -41,8 +41,8 @@ export class ManufacturerDetail extends ProtectedDetailPage {
         }
 
         return this.memberServices.getManufactureDetail(id).pipe(
-          map((res: any) => {
-            const manufacturer = res.response;
+          map((response: any) => {
+            const manufacturer = response?.data;
 
             if (!this.canViewProfile(manufacturer)) {
               return this.redirectInactive(

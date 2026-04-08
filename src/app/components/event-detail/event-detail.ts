@@ -21,8 +21,8 @@ export class EventDetail {
     this.eventDetail$ = this.route.queryParams.pipe(
       map(params => +params['id']),
       switchMap(id => this.memberServices.getEventDetail(id).pipe(
-        map((res: any) => {
-          const event = res.response;
+        map((response: any) => {
+          const event = response?.data;
           return {
             ...event,
             image: storageUrl(event.image)
