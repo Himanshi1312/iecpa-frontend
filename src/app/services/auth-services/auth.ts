@@ -9,6 +9,9 @@ import { Dashboard } from "../dashboard-services/dashboard";
 @Injectable({ providedIn: "root" })
 export class Auth {
   private isUserLoggedInSubject = new BehaviorSubject<boolean>(false);
+  private showFirstLoginModalSubject = new BehaviorSubject<boolean>(false);
+  
+  showFirstLoginModal$ = this.showFirstLoginModalSubject.asObservable();
   baseUrl = environment.BACKEND_API_BASE_URL;
 
   constructor(
@@ -30,6 +33,11 @@ export class Auth {
     CryptoUtils.clearStorage();
     this.dashboardService.clearProfileCache();
     this.isUserLoggedInSubject.next(false);
+    this.triggerFirstLoginModal(false);
+  }
+
+  triggerFirstLoginModal(show: boolean): void {
+    this.showFirstLoginModalSubject.next(show);
   }
 
   register(formData: any): Observable<any> {

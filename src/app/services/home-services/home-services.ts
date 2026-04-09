@@ -26,13 +26,13 @@ export class HomeServices {
     return this.settings$;
   }
   getCountryData() {
-    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/countries`);
+    return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/countries`, {});
   }
   getStateData(countryId?: string | number) {
-    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/states?country_id=${countryId}`);
+    return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/states`, { country_id: countryId });
   }
   getCityData(stateId?: string | number) {
-    return this.http.get(`${environment.BACKEND_API_BASE_URL}/api/cities?state_id=${stateId}`);
+    return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/cities`, { state_id: stateId });
   }
   contactForm(form: any) {
     return this.http.post(`${environment.BACKEND_API_BASE_URL}/api/contact-store`, { ...form });

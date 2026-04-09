@@ -336,10 +336,7 @@ export class RegisterPractitionerComponent implements OnInit {
           this.toastr.success(msg, "Success");
           this.router.navigate(['/login']);
           if (isPlatformBrowser(this.platformId)) {
-            const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
-            setTimeout(() => {
-              modal.show();
-            }, 200);
+            this.authService.triggerFirstLoginModal(true);
           }
         } else {
           handleApiError(this.toastr, response, this.contactForm);

@@ -8,22 +8,29 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
-        <ng-container *ngIf="isUserFirstLogin; else emailConfirmMsg">
+        <!-- Dashboard/Profile View: Payment Goal -->
+        <ng-container *ngIf="isProfilePage() && isUserFirstLogin">
           Thank you for registering! To activate your membership, please complete your payment.
         </ng-container>
-        <ng-template #emailConfirmMsg>
-          Thank you for submitting your registration. Please confirm your email by checking your mailbox before logging in
-          to your account.
-        </ng-template>
+        
+        <!-- Login View: Registration Confirmation Goal -->
+        <ng-container *ngIf="isLoginPage() || !isProfilePage()">
+          <ng-container *ngIf="isUserFirstLogin; else emailConfirmMsg">
+             Thank you for registering! We've sent a confirmation link to your email. Please verify it to proceed.
+          </ng-container>
+          <ng-template #emailConfirmMsg>
+            Thank you for submitting your registration. Please confirm your email by checking your mailbox before logging in to your account.
+          </ng-template>
+        </ng-container>
       </div>
       <div class="modal-footer">
-        <ng-container *ngIf="isUserFirstLogin; else loginBtn">
-          <button type="button" class="btn btn-primary" (click)="goToPayment()" data-bs-dismiss="modal">
+        <ng-container *ngIf="isProfilePage() && isUserFirstLogin; else defaultFooter">
+          <a routerLink="/dashboard/payment" class="btn btn-primary" data-bs-dismiss="modal">
             Complete Payment
-          </button>
+          </a>
         </ng-container>
-        <ng-template #loginBtn>
-          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+        <ng-template #defaultFooter>
+          <button type="button" class="btn btn-primary" (click)="clearFirstLoginState()" data-bs-dismiss="modal">
             Okay
           </button>
         </ng-template>

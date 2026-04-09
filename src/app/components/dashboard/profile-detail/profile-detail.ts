@@ -8,6 +8,7 @@ import {
 } from "@angular/forms";
 import { isPlatformBrowser } from "@angular/common";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
+import { Auth } from "../../../services/auth-services/auth";
 import { CommonModule } from "@angular/common";
 import { Observable, of, forkJoin } from "rxjs";
 import { catchError, map, finalize } from "rxjs/operators";
@@ -56,6 +57,7 @@ export class ProfileDetail implements OnInit {
     private cdr: ChangeDetectorRef,
     private homeService: HomeServices,
     private toastr: ToastrService,
+    private authService: Auth,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 
@@ -158,11 +160,7 @@ export class ProfileDetail implements OnInit {
     });
 
     if (isPlatformBrowser(this.platformId) && localStorage.getItem('iecpaUserFirstLogin') === 'true') {
-      localStorage.removeItem('iecpaUserFirstLogin');
-      const modal = new (window as any).bootstrap.Modal('#registerSuccessModal');
-      setTimeout(() => {
-        modal.show();
-      }, 200);
+      this.authService.triggerFirstLoginModal(true);
     }
   }
 
