@@ -55,9 +55,13 @@ export class ForgotPassword implements OnInit {
 
       this.authService.forgotPassword(email).subscribe({
         next: (response) => {
-          this.toastr.success("Reset link sent to your email.", "Success");
-          this.cdr.detectChanges();
-          this.router.navigate(["/login"]);
+          if (response?.success) {
+            this.toastr.success("Reset link sent to your email.", "Success");
+            this.cdr.detectChanges();
+            this.router.navigate(["/login"]);
+          } else {
+            handleApiError(this.toastr, response, this.formData);
+          }
         },
         error: (error) => {
           handleApiError(this.toastr, error, this.formData);

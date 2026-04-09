@@ -78,8 +78,11 @@ export class LoginComponent implements OnInit {
             this.router.navigate(["/dashboard"]);
           } else {
             // 200 OK but success: false — treat as an error
-            const msg = response?.message || 'Login failed. Please try again.';
-            this.toastr.error(msg, 'Error');
+            const kind = handleApiError(this.toastr, response, this.formData);
+            if (kind === 'email_unverified') {
+              this.emailUnverified = true;
+              this.cdr.detectChanges();
+            }
           }
         },
         error: (error) => {

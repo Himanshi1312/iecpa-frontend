@@ -8,68 +8,61 @@ import { HttpClient } from "@angular/common/http";
   providedIn: 'root'
 })
 export class Payment {
-  constructor(private http: HttpClient) {}
-    sendOrderData(
-      formData: any,
-      id: string | number | null
-    ): Observable<any> {
-      return this.http
-        .post<any>(
-          `${environment.BACKEND_API_BASE_URL}/api/paypal/order?user_id=${id}`,
-          formData,
-          { withCredentials: false }
-        )
-        .pipe(
-          map((response) => response)
-        );
-    }
-    sendPaymentData(
-      formData: any,
-    ): Observable<any> {
-      return this.http
-        .post<any>(
-          `${environment.BACKEND_API_BASE_URL}/api/paypal/capture`,
-          formData,
-          { withCredentials: false }
-        )
-        .pipe(
-          map((response) => response)
-        );
-    }
+  constructor(private http: HttpClient) { }
 
-    uploadPaymentReceipt(formData: FormData, userId: string | null): Observable<any> {
-      return this.http
-        .post<any>(
-          `${environment.BACKEND_API_BASE_URL}/api/payment-receipt/upload?user_id=${userId ?? ""}`,
-          formData,
-          { withCredentials: false }
-        )
-        .pipe(
-          map((response) => response)
-        );
-    }
+  sendOrderData(
+    formData: any,
+    id: string | number | null
+  ): Observable<any> {
+    return this.http
+      .post<any>(
+        `${environment.BACKEND_API_BASE_URL}/api/paypal/order?user_id=${id}`,
+        formData
+      )
+      .pipe(
+        map((response) => response)
+      );
+  }
 
-    sendPaymentDataShow(paymentId:string) {
-      return this.http.get(
-        `${environment.BACKEND_API_BASE_URL}/api/thankyou/${paymentId}`,
-        {
-          withCredentials: false,
-        }
+  sendPaymentData(
+    formData: any,
+  ): Observable<any> {
+    return this.http
+      .post<any>(
+        `${environment.BACKEND_API_BASE_URL}/api/paypal/capture`,
+        formData
+      )
+      .pipe(
+        map((response) => response)
       );
-    }
-    plansDataShow() {
-      return this.http.get(
-        `${environment.BACKEND_API_BASE_URL}/api/member-plan-fee`,
-        {
-          withCredentials: false,
-        }
-      );
-    }
+  }
 
-    checkPaymentConfig(): Observable<any> {
-      return this.http.get(
-        `${environment.BACKEND_API_BASE_URL}/api/paypal/health`,
-        { withCredentials: false }
+  uploadPaymentReceipt(formData: FormData, userId: string | null): Observable<any> {
+    return this.http
+      .post<any>(
+        `${environment.BACKEND_API_BASE_URL}/api/payment-receipt/upload?user_id=${userId ?? ""}`,
+        formData
+      )
+      .pipe(
+        map((response) => response)
       );
-    }
+  }
+
+  sendPaymentDataShow(paymentId: string) {
+    return this.http.get(
+      `${environment.BACKEND_API_BASE_URL}/api/thankyou/${paymentId}`
+    );
+  }
+
+  plansDataShow() {
+    return this.http.get(
+      `${environment.BACKEND_API_BASE_URL}/api/member-plan-fee`
+    );
+  }
+
+  checkPaymentConfig(): Observable<any> {
+    return this.http.get(
+      `${environment.BACKEND_API_BASE_URL}/api/paypal/health`
+    );
+  }
 }

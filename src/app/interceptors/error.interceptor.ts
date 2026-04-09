@@ -7,8 +7,8 @@ import { Auth } from '../services/auth-services/auth';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(Auth);
-  const router = inject(Router);
   const toastr = inject(ToastrService);
+  const router = inject(Router);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -18,9 +18,9 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       if (error.status === 401 || error.status === 419) {
         if (!req.url.includes('/api/login')) {
           authService.clearSessionState();
+          toastr.error('Your session has expired. Please login again.', 'Session Expired');
           router.navigate(['/login']);
         }
-        // Re-throw so the component's error handler also runs (login can show its own message)
         return throwError(() => error);
       }
 

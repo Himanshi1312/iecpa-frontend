@@ -12,7 +12,7 @@ import {
 import { routes } from "./app.routes";
 import { provideToastr } from "ngx-toastr";
 import { provideAnimations } from "@angular/platform-browser/animations";
-import { credentialsInterceptor } from "./interceptors/credentials.interceptor";
+import { authInterceptor } from "./interceptors/auth.interceptor";
 import { loaderInterceptor } from "./interceptors/loader-interceptor";
 import { ngrokInterceptor } from "./interceptors/ngrok-interceptor";
 import { errorInterceptor } from "./interceptors/error.interceptor";
@@ -24,8 +24,8 @@ const isNgrokWarningEnabled = Boolean(
 );
 
 const httpInterceptors = isNgrokWarningEnabled
-  ? [errorInterceptor, loaderInterceptor, ngrokInterceptor, credentialsInterceptor]
-  : [errorInterceptor, loaderInterceptor, credentialsInterceptor];
+  ? [errorInterceptor, loaderInterceptor, ngrokInterceptor, authInterceptor]
+  : [errorInterceptor, loaderInterceptor, authInterceptor];
 
 export const appConfig: ApplicationConfig = {
   providers: [

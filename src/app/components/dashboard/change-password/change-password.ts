@@ -81,9 +81,8 @@ export class ChangePassword implements OnInit {
             );
             this.formData.reset();
           } else {
-            // Backend returned success:false (caught by service catchError)
-            const msg = response?.message || "Password change failed.";
-            this.toastr.error(msg, "Error");
+            // 200 OK but success: false — handle via utility
+            handleApiError(this.toastr, response, this.formData);
           }
         },
         error: (error) => {

@@ -56,13 +56,17 @@ export class ResetPassword implements OnInit {
       this.authService
         .resetPassword(this.token, password, this.email, confirm)
         .subscribe({
-          next: () => {
-            this.toastr.success(
-              "Password has been reset successfully.",
-              "Success"
-            );
-            this.cdr.detectChanges();
-            this.router.navigate(["/login"]);
+          next: (response) => {
+            if (response?.success) {
+              this.toastr.success(
+                "Password has been reset successfully.",
+                "Success"
+              );
+              this.cdr.detectChanges();
+              this.router.navigate(["/login"]);
+            } else {
+              handleApiError(this.toastr, response, this.formData);
+            }
           },
           error: (error) => {
             handleApiError(this.toastr, error, this.formData);

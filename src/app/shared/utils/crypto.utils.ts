@@ -9,6 +9,7 @@ export class CryptoUtils {
   private static readonly SECRET_KEY = environment.ENCRYPTION_KEY || "fallback_secret_key_123!";
   private static readonly USER_ID_KEY = "userId";
   private static readonly USER_DETAILS_KEY = "userDetails";
+  private static readonly AUTH_TOKEN_KEY = "authToken";
 
   /**
    * Check if running in browser with localStorage available
@@ -57,6 +58,11 @@ export class CryptoUtils {
     localStorage.setItem(CryptoUtils.USER_DETAILS_KEY, CryptoUtils.encryptData(userDetails));
   }
 
+  public static setToken(token: string): void {
+    if (!CryptoUtils.isBrowser() || !token) return;
+    localStorage.setItem(CryptoUtils.AUTH_TOKEN_KEY, CryptoUtils.encryptData(token));
+  }
+
   // --- GETTERS ---
 
   public static getUserId(): string | number | null {
@@ -71,6 +77,13 @@ export class CryptoUtils {
     const encryptedUserDetails = localStorage.getItem(CryptoUtils.USER_DETAILS_KEY);
     if (!encryptedUserDetails) return null;
     return CryptoUtils.decryptData(encryptedUserDetails);
+  }
+
+  public static getToken(): string | null {
+    if (!CryptoUtils.isBrowser()) return null;
+    const encryptedToken = localStorage.getItem(CryptoUtils.AUTH_TOKEN_KEY);
+    if (!encryptedToken) return null;
+    return CryptoUtils.decryptData(encryptedToken);
   }
 
   // --- INFERRED PROPERTIES ---
@@ -107,6 +120,7 @@ export class CryptoUtils {
     if (!CryptoUtils.isBrowser()) return;
     localStorage.removeItem(CryptoUtils.USER_ID_KEY);
     localStorage.removeItem(CryptoUtils.USER_DETAILS_KEY);
+    localStorage.removeItem(CryptoUtils.AUTH_TOKEN_KEY);
   }
 
   /**

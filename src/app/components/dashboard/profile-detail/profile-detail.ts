@@ -9,8 +9,8 @@ import {
 import { isPlatformBrowser } from "@angular/common";
 import { Dashboard } from "../../../services/dashboard-services/dashboard";
 import { CommonModule } from "@angular/common";
-import { Observable, of } from "rxjs";
-import { catchError, map } from "rxjs/operators";
+import { Observable, of, forkJoin } from "rxjs";
+import { catchError, map, finalize } from "rxjs/operators";
 import { environment } from "../../../../environments/environment";
 import { ReactiveFormsModule, FormsModule } from "@angular/forms";
 import { NgSelectModule } from "@ng-select/ng-select";
@@ -116,9 +116,15 @@ export class ProfileDetail implements OnInit {
     applyPhoneValidationState(this.profileForm.get("mobile"), { required: true });
     applyPhoneValidationState(this.profileForm.get("whatsapp_no"), { required: false });
 
-    this.loadCountries().subscribe(() => {
-      const id = CryptoUtils.getUserId();
-      this.reloadProfileData(id);
+    const id = CryptoUtils.getUserId();
+    forkJoin([this.loadCountries(), this.profileService.getProfileData(id)]).subscribe({
+      next: ([countries, response]) => {
+        this.countries = countries;
+        this.handleProfileResponse(response);
+      },
+      error: (err) => {
+        console.error("Error during initial load:", err);
+      }
     });
 
     this.profileForm.get("country_id")?.valueChanges.subscribe((country) => {
@@ -158,90 +164,97 @@ export class ProfileDetail implements OnInit {
         modal.show();
       }, 200);
     }
+  }
 
+  private handleProfileResponse(response: any): void {
+    if (!response?.success) return;
+    this.profileData = response?.data;
+    this.patchFormValues();
+  }
+
+  private patchFormValues(): void {
+    if (!this.profileData) return;
+    // Patch the primitive fields first
+    this.profileForm.patchValue(
+      {
+        name: this.profileData.name,
+        doctor_profile: this.profileData.brief_profile,
+        contact_person_name: this.profileData.contact_person_name,
+        email: this.profileData.email,
+        mobile: this.profileData.mobile || "",
+        country_code: this.profileData.country_code || "",
+        country_code_meta: this.profileData.country_code_meta || null,
+        whatsapp_no: this.profileData.whatsapp_no,
+        whatsapp_country_code: this.profileData.whatsapp_country_code || "",
+        whatsapp_country_code_meta: this.profileData.whatsapp_country_code_meta || null,
+        gender: this.profileData.gender,
+        address: this.profileData.address,
+      },
+      { emitEvent: false }
+    );
+
+    this.mobileSelectedCountryISO = this.resolveCountryISO(
+      this.profileData.country_code_meta
+    );
+    this.whatsappSelectedCountryISO = this.resolveCountryISO(
+      this.profileData.whatsapp_country_code_meta
+    );
+    applyPhoneValidationState(this.profileForm.get("mobile"), { required: true });
+    applyPhoneValidationState(this.profileForm.get("whatsapp_no"), { required: false });
+
+    this.businessCardPreviewUrl = this.profileData
+      .business_card_advertisement
+      ? storageUrl(this.profileData.business_card_advertisement)
+      : null;
+
+    const selectedCountry = this.findById(
+      this.countries,
+      this.profileData.country_id
+    );
+
+    if (selectedCountry) {
+      this.profileForm.patchValue(
+        { country_id: selectedCountry },
+        { emitEvent: false }
+      );
+      this.loadStates(selectedCountry.id).subscribe(() => {
+        const selectedState = this.findById(
+          this.states,
+          this.profileData.state_id
+        );
+        if (selectedState) {
+          this.profileForm.patchValue(
+            { state_id: selectedState },
+            { emitEvent: false }
+          );
+          this.loadCities(selectedState.id).subscribe(() => {
+            const selectedCity = this.findById(
+              this.cities,
+              this.profileData.city_id
+            );
+            if (selectedCity) {
+              this.profileForm.patchValue(
+                { city_id: selectedCity },
+                { emitEvent: false }
+              );
+            }
+          });
+        }
+      });
+    } else {
+      this.states = [];
+      this.cities = [];
+      this.profileForm.patchValue(
+        { state_id: "", city_id: "" },
+        { emitEvent: false }
+      );
+    }
   }
 
   reloadProfileData(id: string | null | number): void {
     this.profileService.getProfileData(id).subscribe({
       next: (response: any) => {
-        this.profileData = response?.data;
-
-        // Patch the primitive fields first, then hydrate country/state/city
-        // selects with their matching option objects once those lists arrive.
-        this.profileForm.patchValue(
-          {
-            name: this.profileData.name,
-            doctor_profile: this.profileData.brief_profile,
-            contact_person_name: this.profileData.contact_person_name,
-            email: this.profileData.email,
-            mobile: this.profileData.mobile || "",
-            country_code: this.profileData.country_code || "",
-            country_code_meta: this.profileData.country_code_meta || null,
-            whatsapp_no: this.profileData.whatsapp_no,
-            whatsapp_country_code: this.profileData.whatsapp_country_code || "",
-            whatsapp_country_code_meta: this.profileData.whatsapp_country_code_meta || null,
-            gender: this.profileData.gender,
-            address: this.profileData.address,
-          },
-          { emitEvent: false }
-        );
-
-        this.mobileSelectedCountryISO = this.resolveCountryISO(
-          this.profileData.country_code_meta
-        );
-        this.whatsappSelectedCountryISO = this.resolveCountryISO(
-          this.profileData.whatsapp_country_code_meta
-        );
-        applyPhoneValidationState(this.profileForm.get("mobile"), { required: true });
-        applyPhoneValidationState(this.profileForm.get("whatsapp_no"), { required: false });
-
-        this.businessCardPreviewUrl = this.profileData
-          .business_card_advertisement
-          ? storageUrl(this.profileData.business_card_advertisement)
-          : null;
-
-        const selectedCountry = this.findById(
-          this.countries,
-          this.profileData.country_id
-        );
-
-        if (selectedCountry) {
-          this.profileForm.patchValue(
-            { country_id: selectedCountry },
-            { emitEvent: false }
-          );
-          this.loadStates(selectedCountry.id).subscribe(() => {
-            const selectedState = this.findById(
-              this.states,
-              this.profileData.state_id
-            );
-            if (selectedState) {
-              this.profileForm.patchValue(
-                { state_id: selectedState },
-                { emitEvent: false }
-              );
-              this.loadCities(selectedState.id).subscribe(() => {
-                const selectedCity = this.findById(
-                  this.cities,
-                  this.profileData.city_id
-                );
-                if (selectedCity) {
-                  this.profileForm.patchValue(
-                    { city_id: selectedCity },
-                    { emitEvent: false }
-                  );
-                }
-              });
-            }
-          });
-        } else {
-          this.states = [];
-          this.cities = [];
-          this.profileForm.patchValue(
-            { state_id: "", city_id: "" },
-            { emitEvent: false }
-          );
-        }
+        this.handleProfileResponse(response);
       },
       error: (err) => {
         console.error("Error loading profile data:", err);
@@ -440,6 +453,7 @@ export class ProfileDetail implements OnInit {
       next: (response) => {
         if (response.success) {
           this.toastr.success(response.message, "Success");
+          this.profileService.clearProfileCache(id);
           this.reloadProfileData(id);
         } else {
           this.toastr.error(response.message, "Error");

@@ -318,7 +318,7 @@ export class RegisterAssistant {
 
     this.authService.register(formData).subscribe({
       next: (response: any) => {
-        if (response?.success === true) {
+        if (response?.success) {
           localStorage.setItem("iecpaUserFirstLogin", "true");
           const msg = response?.message || "Registration successful!";
           this.toastr.success(msg, "Success");

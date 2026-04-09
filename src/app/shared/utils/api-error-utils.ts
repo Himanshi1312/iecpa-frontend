@@ -175,82 +175,93 @@ export function applyFormErrors(form: FormGroup, errors: Record<string, string[]
  * | 500+          | Generic server-error toastr + console.error                        |
  * | other         | Message toastr from response body + console.error                  |
  */
+/**
+ * Single-entry-point error handler for HTTP errors in components.
+ * 
+ * Now handles both HttpErrorResponse (from .error branch) and 
+ * plain API objects (from .next branch when success is false).
+ */
 export function handleApiError(
   toastr: ToastrService,
-  error: HttpErrorResponse | unknown,
+  error: HttpErrorResponse | Record<string, any> | unknown,
   form?: FormGroup
 ): ApiErrorKind {
-  if (!(error instanceof HttpErrorResponse)) {
-    console.error('Unexpected error:', error);
+  let status = 0;
+  let rawBody: any = null;
+
+  if (error instanceof HttpErrorResponse) {
+    status = error.status;
+    const body = error.error;
+    // Angular may deliver error.error as a string if Content-Type is missing — parse defensively
+    rawBody = typeof body === 'string' ? (() => { try { return JSON.parse(body); } catch { return {}; } })() : body;
+    console.log('[handleApiError] HttpErrorResponse Body:', rawBody);
+  } else if (isRecord(error)) {
+    // This handles the case where we call handleApiError with a plain response object
+    // typically from the .next branch when response.success is false.
+    status = 200; 
+    rawBody = error;
+    console.log('[handleApiError] Plain Object Body:', rawBody);
+  } else {
+    console.error('Unexpected error type:', error);
     toastr.error('An unexpected error occurred. Please try again.', 'Error');
     return 'generic';
   }
 
-  const body = error.error;
+  // 1. Check for Validation Errors (typically status 422, but we check bag existence)
+  const errors: Record<string, string[]> | undefined =
+    isRecord(rawBody) && isRecord(rawBody['errors'])
+      ? (rawBody['errors'] as Record<string, string[]>)
+      : isRecord(rawBody) && !('errors' in rawBody)
+        ? extractFlatErrors(rawBody)
+        : undefined;
 
-  // 422 — Validation / field errors
-  if (error.status === 422) {
-    // Angular may deliver error.error as a string if Content-Type is missing — parse defensively
-    const rawBody = typeof body === 'string' ? (() => { try { return JSON.parse(body); } catch { return {}; } })() : body;
-
-    const errors: Record<string, string[]> | undefined =
-      isRecord(rawBody) && isRecord(rawBody['errors'])
-        ? (rawBody['errors'] as Record<string, string[]>)
-        : isRecord(rawBody) && !('errors' in rawBody)
-          ? extractFlatErrors(rawBody)
-          : undefined;
-
-    if (form && errors) applyFormErrors(form, errors);
-
-    // Show per-field toasts; if no structured errors fall back to message field
-    if (errors && Object.keys(errors).length > 0) {
-      showApiValidationErrors(toastr, rawBody, 'Validation failed.', 'Validation Error');
-    } else {
-      const fallback = (isRecord(rawBody) && typeof rawBody['message'] === 'string')
-        ? rawBody['message']
-        : 'Validation failed. Please check your input.';
-      toastr.error(fallback, 'Validation Error');
-    }
+  if (errors && Object.keys(errors).length > 0) {
+    if (form) applyFormErrors(form, errors);
+    showApiValidationErrors(toastr, rawBody, 'Validation failed.', 'Validation Error');
     return 'validation';
   }
 
-  // 403 — Could be email-unverified or generic forbidden
-  if (error.status === 403) {
+  // 2. Handle 403 — Forbidden or Email Unverified
+  if (status === 403) {
     const reason: string =
-      isRecord(body) && typeof body['reason'] === 'string' ? body['reason'] : '';
-    if (reason === 'email_unverified' || (isRecord(body) && body['email_unverified'])) {
+      isRecord(rawBody) && typeof rawBody['reason'] === 'string' ? rawBody['reason'] : '';
+    if (reason === 'email_unverified' || (isRecord(rawBody) && rawBody['email_unverified'])) {
       return 'email_unverified';
     }
-    const msg = (isRecord(body) && typeof body['message'] === 'string')
-      ? body['message']
+    const msg = (isRecord(rawBody) && typeof rawBody['message'] === 'string')
+      ? rawBody['message']
       : 'You are not authorised to perform this action.';
-    console.error('403 Forbidden:', error);
+    console.error('403 Forbidden:', msg);
     toastr.error(msg, 'Forbidden');
     return 'generic';
   }
 
-  // 401/419 — Show backend message (e.g. "Invalid credentials") then signal caller.
-  // The interceptor handles session-expiry redirects for non-login routes.
-  if (error.status === 401 || error.status === 419) {
-    const msg = (isRecord(body) && typeof body['message'] === 'string')
-      ? body['message']
-      : error.status === 419 ? 'Your session has expired. Please log in again.' : 'Invalid credentials.';
+  // 3. Handle 401/419 — Unauthorized / Session Expired
+  if (status === 401 || status === 419) {
+    const msg = (isRecord(rawBody) && typeof rawBody['message'] === 'string')
+      ? rawBody['message']
+      : status === 419 ? 'Your session has expired. Please log in again.' : 'Invalid credentials.';
     toastr.error(msg, 'Authentication Error');
     return 'unauthorized';
   }
 
-  // 500+ — Server error
-  if (error.status >= 500) {
-    console.error('Server error:', error);
+  // 4. Handle logical failure (success: false) or other non-200 statuses
+  if (status >= 500) {
+    console.error('Server error:', status);
     toastr.error('A server error occurred. Please try again later.', 'Server Error');
     return 'server';
   }
 
-  // Generic fallback
-  const message = (isRecord(body) && typeof body['message'] === 'string')
-    ? body['message']
-    : error.message || 'An unexpected error occurred.';
-  console.error('API error:', error);
-  toastr.error(message, 'Error');
+  // Generic fallback using the 'message' field from the response
+  const message = (isRecord(rawBody) && typeof rawBody['message'] === 'string')
+    ? rawBody['message']
+    : (error instanceof HttpErrorResponse ? error.message : 'An unexpected error occurred.');
+  
+  // If we identify this as a known failure (either status != 200 or success === false)
+  if (status !== 200 || (isRecord(rawBody) && rawBody['success'] === false)) {
+    toastr.error(message, 'Error');
+    return 'generic';
+  }
+
   return 'generic';
 }
