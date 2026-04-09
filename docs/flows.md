@@ -29,21 +29,24 @@ This file describes the main user journeys and how the scope PDF maps to the cur
 ## Authentication Flow
 
 1. User opens `/login`, `/register-*`, `/forgot-password`, or `/reset-password`.
-1. `authenticateGuard` checks `localStorage.isUserLoggedIn`.
+1. `authenticateGuard` checks for a secure `authToken` via `CryptoUtils`.
 1. Logged-out users can reach auth pages.
 1. Logged-in users are redirected away from auth pages.
-1. Successful login stores auth state and routes the user to `/dashboard`.
-1. Auth-facing forms surface backend validation messages through a shared API error formatter instead of relying only on generic toast errors.
-1. If an API call returns `401` or `403`, the interceptor clears the session, sets a flash message, and redirects the user to `/login`.
+1. Successful login validates credentials, stores an **AES-encrypted Bearer Token** and user data in `localStorage`, and routes the user to `/dashboard`.
+1. Auth-facing forms surface backend validation messages through a shared API error formatter.
+1. If an API call returns `401` or `419` (Unauthorized), the `errorInterceptor` synchronously clears the encrypted session state, shows a "Session Expired" toast, and redirects the user to `/login`.
 
 ## Registration Flow
 
 1. User selects practitioner, assistant, or manufacturer registration.
 1. The selected route opens the member-specific registration form.
 1. The frontend validates the form and submits it to the backend API.
-1. Validation and backend field errors are shown through the shared API error utility so users see direct field-level failure messages when available.
-1. The backend is expected to create the record in a pending-payment state.
-1. The user is directed to payment and a success message confirms the next step.
+1. Validation and backend field errors are shown through the shared API error utility.
+1. Upon success, the `Auth` service triggers a **Reactive Success Modal** (`showFirstLoginModal$`).
+1. The `Footer` component detects the signal and displays a context-aware modal:
+    - On the **Login** page: Shows registration thank-you and email confirmation instructions.
+    - On the **Dashboard/Profile** page: Shows membership activation and payment instructions.
+1. The modal state and `iecpaUserFirstLogin` flag are cleared only after the user interacts with the modal.
 
 ## Contact Flow
 

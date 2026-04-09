@@ -18,6 +18,15 @@ Use a simple entry format:
 
 ## Entries
 
+### 2026-04-09
+
+- Summary: Implemented Bearer Token authentication with AES-encrypted storage, optimized dashboard performance, and refactored UI feedback mechanisms.
+- Type: Security / Performance / UX / Refactor
+- Files: `src/app/interceptors/auth.interceptor.ts`, `src/app/interceptors/error.interceptor.ts`, `src/app/shared/utils/crypto.utils.ts`, `src/app/services/auth-services/auth.ts`, `src/app/components/dashboard/profile-detail/profile-detail.ts`, `src/app/services/home-services/home-services.ts`, `src/app/components/auth/verify-email/verify-email.ts`, `src/app/components/layout-web/footer/footer.ts`
+- Why: Pivot from HttpOnly cookies to Bearer tokens to resolve cross-domain persistence issues; enhance security by encrypting client-side storage; improve dashboard responsiveness through parallelizing data fetching; and resolve race conditions in the success modal via reactive state.
+- Impact: Authentication is now more portable and secure; dashboard load times are reduced; success messages are contextually accurate and reliable; and location lookups are standardized as POST requests.
+- Docs updated: Yes
+
 ### 2026-04-06
 
 - Summary: Implemented directory filters, updated location mapping in detail pages, and integrated PayPal API health check

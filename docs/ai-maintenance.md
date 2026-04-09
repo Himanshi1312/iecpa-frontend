@@ -56,14 +56,13 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 ### Auth
 
 - Use `Auth` for login, registration, reset, and logout.
-- Keep storage writes in one place.
+- Use **AES-encrypted storage** (via `CryptoUtils`) for auth tokens and user data.
 - Keep auth routes under `authenticateGuard`.
-- Route the user to the dashboard after success.
+- Route the user to the dashboard after success. Use the `authService.triggerFirstLoginModal(true)` reactive method for post-registration success messaging.
 - Use `showApiValidationErrors(...)` from `src/app/shared/utils/api-error-utils.ts` when backend validation errors need to be surfaced through toasts.
 - Treat 401/419 API responses as session expiry events handled by `error.interceptor.ts`.
-- Clear auth state, set a flash message, and redirect to `/login` when the interceptor detects an expired session or CSRF mismatch.
-- Keep the authenticate guard in sync primarily with the stored login flag (`isUserLoggedInSubject`), as true token state is managed opaquely via backend HttpOnly cookies.
-- Note: Always ensure the backend domain is mapped to localhost during local dev if you aren't using HTTPS, as `SameSite=None` cookies block over HTTP cross-site.
+- Clear encrypted auth state, purge profile cache, and redirect to `/login` when unauthorized.
+- Sync the `authenticateGuard` check with `CryptoUtils.getAuthToken()`.
 
 ### Contact form
 
@@ -98,9 +97,10 @@ This file is the practical playbook for AI tools when editing, debugging, or ext
 - Keep auth pages blocked for already logged-in users.
 - Keep dashboard pages behind `authenticateGuard`.
 - Preserve SSR-safe code paths and browser checks.
-- Avoid duplicating API calls inside components when a service already exists.
+- Avoid duplicating API calls inside components when a service already exists. Use `shareReplay(1)` for caching expensive dashboard lookups.
 - Preserve loading and toast feedback patterns.
-- Keep in mind that we use SPA Cookie authentication via Laravel Sanctum. The `credentialsInterceptor.ts` manually bridges `XSRF-TOKEN` to cross-origin headers, DO NOT attempt to add old-school Bearer tokens to headers.
+- **Security Update (2026-04-09)**: We use **Bearer Token** authentication with **AES Encryption** for client-side storage. The `authInterceptor` injects the `Authorization` header. Do NOT revert to purely cookie-based auth without verifying cross-domain persistence constraints.
+- Location lookups (Country/State/City) must use `POST` requests and pass IDs in the request body.
 
 ## Regression Checklist
 

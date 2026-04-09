@@ -50,8 +50,8 @@
 - Interceptors:
   - `loaderInterceptor`
   - `ngrokInterceptor`
-  - `credentialsInterceptor` - injects `withCredentials: true` and manually extracts `XSRF-TOKEN` cookie to cross-domain requests.
-  - `errorInterceptor` - forces logout and redirect to `/login` when 401 or 419 responses hit (session expired or invalid CSRF).
+  - `authInterceptor` - injection of `Authorization: Bearer <token>` and `X-XSRF-TOKEN` headers; handles conditional credential injection based on target domain.
+  - `errorInterceptor` - forces synchronous logout and redirect to `/login` when 401 or 419 responses hit (session expired or invalid credentials).
 - Toasts use `ngx-toastr`.
 - Browser-only code is guarded with `isPlatformBrowser(...)`.
 
@@ -76,10 +76,10 @@
 ### Auth
 
 - Handles login, logout, registration, forgot password, reset password, and change password
-- Powered by Laravel Sanctum SPA Authentication. Retrieves CSRF cookies sequentially before stateful POST requests.
-- No longer uses `Bearer` access tokens. Depends purely on `HttpOnly` Set-Cookies from backend.
-- Stores non-secure user state (userId, details) in browser storage using `CryptoUtils`.
-- Exposes a session-clearing helper used by the error interceptor and guard.
+- Powered by Laravel Sanctum Bearer Token Authentication.
+- Uses **AES Encryption** (via `CryptoUtils`) to secure the auth token, userId, and user details in `localStorage`.
+- Exposes reactive `showFirstLoginModal$` stream for synchronized UI feedback across components.
+- Exposes a session-clearing helper used by the error interceptor and guard to purge encrypted storage and profile cache.
 
 ### Dashboard
 

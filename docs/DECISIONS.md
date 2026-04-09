@@ -25,3 +25,24 @@ This file records durable architecture and workflow decisions.
 - Why: The running app is the most reliable source for current behavior
 - Impact: AI tools should use the docs as a guide, not as a substitute for code inspection
 
+### Use Bearer Token Auth with AES-Encrypted Storage
+
+- Date: 2026-04-09
+- Decision: Migrate from HttpOnly cookies to Bearer Tokens stored in AES-encrypted `localStorage` (via `CryptoUtils`)
+- Why: Standardizes authentication across environments and resolves cross-domain cookie persistence issues (SameSite/Secure constraints). Encryption mitigates the security risk of storing the token on the client.
+- Impact: All API calls now inject `Authorization: Bearer <token>` through the `authInterceptor`.
+
+### Reactive Global Feedback Management
+
+- Date: 2026-04-09
+- Decision: Use `BehaviorSubject` in `Auth` service to manage global modal triggers (e.g., registration success)
+- Why: Solves race conditions where `localStorage`-only flags are cleared before the receiving component can render the correct state.
+- Impact: Modals are now context-aware and reliably show the correct message/action depending on the current route.
+
+### Standardize Location Lookups as POST
+
+- Date: 2026-04-09
+- Decision: Fetch Country, State, and City data using `POST` instead of `GET`
+- Why: Aligns with the updated backend API standard for location-based filtering through request bodies.
+- Impact: Improved consistency and robustness of location dropdowns in registration and profile forms.
+
