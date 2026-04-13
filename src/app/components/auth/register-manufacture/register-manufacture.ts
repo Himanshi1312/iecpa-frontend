@@ -74,6 +74,7 @@ export class RegisterManufacture implements OnInit {
     // Define the form group
     this.contactForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(400)]],
+      designation: ["", [Validators.required, Validators.maxLength(255)]],
       contact_person_name: ["", [Validators.required, Validators.maxLength(400)]],
       email: ["", [Validators.required, Validators.email, Validators.maxLength(400)]],
       password: ["", Validators.required],
@@ -284,6 +285,11 @@ export class RegisterManufacture implements OnInit {
         } else if (value !== null && value !== undefined) {
           formData.append("brief_profile", JSON.stringify(value));
         }
+        return;
+      }
+
+      if (key === "designation") {
+        formData.append("specialization", String(value ?? ""));
         return;
       }
 

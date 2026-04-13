@@ -73,6 +73,13 @@
                       required.</small>
                   </div>
 
+                  <div class="col-4 text-start">
+                    <label class="form-label small text-secondary">Designation <span class="text-danger">*</span></label>
+                    <input class="form-control" formControlName="designation" placeholder="Designation" />
+                    <small class="text-danger" *ngIf="f['designation'].touched && f['designation'].invalid">Designation
+                      is required.</small>
+                  </div>
+
                   <!-- Contact Person (Manufacturer Only) -->
                   <div class="col-4 text-start" *ngIf="profileData?.user_type === 'manufacturer'">
                     <label class="form-label small text-secondary">Contact Person Name <span

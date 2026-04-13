@@ -70,6 +70,7 @@ export class RegisterAssistant {
     // assembly later can stay predictable.
     this.contactForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(400)]],
+      designation: ["", [Validators.required, Validators.maxLength(255)]],
       email: ["", [Validators.required, Validators.email]],
       password: ["", Validators.required],
       mobile: [null],
@@ -284,6 +285,11 @@ export class RegisterAssistant {
         } else if (value !== null && value !== undefined) {
           formData.append("brief_profile", JSON.stringify(value));
         }
+        return;
+      }
+
+      if (key === "designation") {
+        formData.append("specialization", String(value ?? ""));
         return;
       }
 

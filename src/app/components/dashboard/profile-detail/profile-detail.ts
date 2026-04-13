@@ -78,6 +78,7 @@ export class ProfileDetail implements OnInit {
   ngOnInit(): void {
     this.profileForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(400)]],
+      designation: ["", [Validators.required, Validators.maxLength(255)]],
       doctor_profile: ["", Validators.maxLength(4000)],
       business_card_advertisement: [null, [this.imageValidator]],
       contact_person_name: ["", [Validators.maxLength(400)]],
@@ -176,6 +177,7 @@ export class ProfileDetail implements OnInit {
     this.profileForm.patchValue(
       {
         name: this.profileData.name,
+        designation: this.profileData.specialization,
         doctor_profile: this.profileData.brief_profile,
         contact_person_name: this.profileData.contact_person_name,
         email: this.profileData.email,
@@ -394,6 +396,10 @@ export class ProfileDetail implements OnInit {
     Object.entries(this.profileForm.value).forEach(([key, value]) => {
       if (key === "doctor_profile") {
         formData.append("brief_profile", String(value ?? ""));
+        return;
+      }
+      if (key === "designation") {
+        formData.append("specialization", String(value ?? ""));
         return;
       }
 

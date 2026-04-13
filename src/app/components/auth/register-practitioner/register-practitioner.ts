@@ -71,6 +71,7 @@ export class RegisterPractitionerComponent implements OnInit {
   ngOnInit(): void {
     this.contactForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(400)]],
+      designation: ["", [Validators.required, Validators.maxLength(255)]],
       email: [
         "",
         [Validators.required, Validators.email, Validators.maxLength(400)],
@@ -297,6 +298,10 @@ export class RegisterPractitionerComponent implements OnInit {
         } else if (value !== null && value !== undefined) {
           formData.append("brief_profile", JSON.stringify(value));
         }
+        return;
+      }
+      if (key === "designation") {
+        formData.append("specialization", String(value ?? ""));
         return;
       }
 

@@ -47,6 +47,14 @@
                             </div>
                           </div>
 
+                          <div class="form-group col-md-3 mb-4">
+                            <label style="display: flex;">Designation<span class="text-danger">*</span></label>
+                            <input class="form-control" formControlName="designation" placeholder="Designation" />
+                            <div class="text-danger" *ngIf="f['designation'].touched && f['designation'].invalid">
+                              Designation is required.
+                            </div>
+                          </div>
+
 
                           <div class="form-group col-md-3 mb-4">
                             <label style="display: flex;">Email Address<span class="text-danger">*</span></label>
