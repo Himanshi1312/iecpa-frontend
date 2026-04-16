@@ -80,6 +80,7 @@ export class CommitteeMemberDetail extends ProtectedDetailPage {
         imageAlt: committeeMember.name || "Committee member image",
         fields: this.compactFields([
           this.textField("Full Name", committeeMember.name),
+          this.textField("Designation", committeeMember.specialization),
           this.textField("Email Address", committeeMember.email),
           this.phoneField("Mobile Number", committeeMember.mobile, committeeMember.country_code_meta),
           this.phoneField("WhatsApp Number", committeeMember.whatsapp_no, committeeMember.whatsapp_country_code_meta),

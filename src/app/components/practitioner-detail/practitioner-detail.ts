@@ -87,6 +87,7 @@ export class PractitionerDetail extends ProtectedDetailPage {
         imageAlt: practitioner.name || "Practitioner image",
         fields: this.compactFields([
           this.textField("Full Name", practitioner.name),
+          this.textField("Designation", practitioner.specialization),
           this.textField("Email Address", practitioner.email),
           this.phoneField("Mobile Number", practitioner.mobile, practitioner.country_code_meta),
           this.phoneField("WhatsApp Number", practitioner.whatsapp_no, practitioner.whatsapp_country_code_meta),

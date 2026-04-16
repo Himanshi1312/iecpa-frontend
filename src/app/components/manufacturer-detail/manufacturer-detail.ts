@@ -84,6 +84,7 @@ export class ManufacturerDetail extends ProtectedDetailPage {
         imageAlt: manufacturer.name || "Manufacturer image",
         fields: this.compactFields([
           this.textField("Full Name", manufacturer.name),
+          this.textField("Designation", manufacturer.specialization),
           this.textField("Email Address", manufacturer.email),
           this.phoneField("Mobile Number", manufacturer.mobile, manufacturer.country_code_meta),
           this.phoneField("WhatsApp Number", manufacturer.whatsapp_no, manufacturer.whatsapp_country_code_meta),

@@ -80,6 +80,7 @@ export class AssistantDetail extends ProtectedDetailPage {
         imageAlt: assistant.name || "Assistant image",
         fields: this.compactFields([
           this.textField("Full Name", assistant.name),
+          this.textField("Designation", assistant.specialization),
           this.textField("Email Address", assistant.email),
           this.phoneField("Mobile Number", assistant.mobile, assistant.country_code_meta),
           this.phoneField("WhatsApp Number", assistant.whatsapp_no, assistant.whatsapp_country_code_meta),
