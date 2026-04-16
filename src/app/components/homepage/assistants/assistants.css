@@ -16,3 +16,16 @@
     visibility: visible;
     box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.2);
 }
+.practitionersItems.assistantsItems .owl-carousel .owl-stage{
+        display: flex;
+    align-items: stretch;
+}
+.practitionersItems.assistantsItems .commite-member-box{
+    height: 100%;
+}
+.practitionersItems.assistantsItems .committee-box-img{
+    width: 100%;
+}   
+.practitionersItems.assistantsItems .committee-box-img img{
+    width: 100% !important;
+}

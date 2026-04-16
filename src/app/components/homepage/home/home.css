@@ -23,3 +23,24 @@
     bottom: 14px !important;
     margin-right: 200px;
 }
+.overview.overview-custom .company-timing{
+        --padding-top: 15px;
+    --padding-bottom: 15px;
+        margin-right: 210px;
+}
+.overview.overview-custom .company-timing .year{
+        line-height: 1.2;
+        font-size: 1.5rem!important;
+}
+.benefits-sec .pricingPlans .plans-box {
+    height: 100%;
+}
+.aboutEECP .eecpStats .statsBox .number h4{
+    font-size: 24px;
+}
+.overview.overview-custom .elementskit-info-box-icon{
+    height: 80px !important;
+}
+.overview.overview-custom .elementskit-infobox{
+    gap: 20px;
+}

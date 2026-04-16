@@ -7,3 +7,16 @@ a.disabled {
  .team-member-item:hover .team-body .elementor-icon-box-title a{
 
  }
+  .committeMembersItems .owl-carousel .owl-stage{
+        display: flex;
+    align-items: stretch;
+  }
+  .committeMembersItems .commite-member-box{
+    height: 100%;
+  }
+ .committeMembersItems .image-box{
+    width: 100%;
+ }
+ .committeMembersItems .image-box img{
+    width: 100% !important;
+ }
