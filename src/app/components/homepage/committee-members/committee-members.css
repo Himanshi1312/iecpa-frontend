@@ -10,3 +10,35 @@
 .committeMembersItems .committee-box-img img{
     width: 100% !important;
 }
+.committe-members-sec{
+    background: linear-gradient(
+      180deg,
+      rgba(58, 86, 219, 1) 0%,
+      rgba(0, 19, 108, 1) 100%);
+}
+.committe-members-sec .elementor-heading-title img{
+    filter: contrast(0) brightness(10);
+}
+.committe-members-sec .elementor-heading-title{
+    color: #fff;
+}
+.committe-members-sec .countryLable span{
+    background-color: #ec3337;
+}
+.committe-members-sec .commite-member-box::after{
+    background-color: #ffd7d892;
+}
+.committe-members-sec .commite-member-box.team-member-item:hover .team-body .elementor-icon-box-title a{
+    color: #333;
+}
+.committe-members-sec .commite-member-box.team-member-item:hover .team-body .elementor-icon-box-description{
+    color: #ec3337;
+    font-weight:700;
+}
+.commite-member-box.team-member-item:hover .right-arrow i{
+    background-color: #ec3337;
+    color: #fff;
+}
+.committe-members-sec .page-btn .btn:hover{
+    color: #fff;
+}

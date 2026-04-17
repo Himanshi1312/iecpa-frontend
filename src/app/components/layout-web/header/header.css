@@ -40,3 +40,16 @@ header .sticky .header-navigation-wrapper {
 .elementskit-navbar-nav .active-menu > .ekit-menu-dropdown-toggle .elementskit-submenu-indicator {
     color: #0d6efd !important;
 }
+.top-header{
+    background-color: #00308b !important;
+}
+.ata-site-logo-container{
+        flex-direction: row !important;
+}
+#menu-header-menu{
+    justify-content: center;
+}
+.page-btn .btn{
+    font-size: 14px;
+    font-weight: 700;
+}

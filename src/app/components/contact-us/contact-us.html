@@ -34,7 +34,7 @@
             data-id="b0884cd" data-element_type="widget"
             data-settings='{"_animation":"fadeInUp","ekit_we_effect_on":"none"}' data-widget_type="heading.default">
             <div class="elementor-widget-container">
-              <h3 class="elementor-heading-title elementor-size-default"><img width="24" height="24"
+              <h3 class="elementor-heading-title elementor-size-default text-white"><img width="24" height="24"
                   src="/assets/wp-content/uploads/2025/01/subtag_icon_head.svg" alt="" class="me-3">Get in Touch</h3>
             </div>
           </div>
@@ -43,10 +43,10 @@
             data-id="d865daa" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}'
             data-widget_type="heading.default">
             <div class="elementor-widget-container">
-              <h2 class="elementor-heading-title elementor-size-default">
+              <h2 class="elementor-heading-title elementor-size-default text-white">
                 Have a Query? We’re Here to Help
               </h2>
-              <p>Reach out to IECPA for membership, collaboration, or general enquiries. Our team will get back to you as soon as possible.</p>
+              <p class="text-white">Reach out to IECPA for membership, collaboration, or general enquiries. Our team will get back to you as soon as possible.</p>
             </div>
           </div>
         </div>
@@ -61,26 +61,26 @@
                 <div class="contact-info">
                   <ul>
                     <li>
-                      <div class="row justify-content-md-end justify-content-start">
-                        <div class="col-3"> <i aria-hidden="true"
+                      <div class="justify-content-md-end justify-content-start d-flex gap-3">
+                        <div class=""> <i aria-hidden="true"
                             class="icon icon-user elementskit-submenu-indicator"></i> </div>
-                        <div class="col-9 ms-md-5"> <span> Call Us</span> <a [href]="'tel:' + (data?.mobile || '')">
+                        <div class="text-white"> <span> Call Us</span> <a [href]="'tel:' + (data?.mobile || '')" class="text-white">
                           {{data?.country_code}} {{data?.mobile }}</a> </div>
                       </div>
                     </li>
                     <li>
-                      <div class="row justify-content-md-end justify-content-start">
-                        <div class="col-3"> <i class="icon icon-email elementskit-submenu-indicator"></i> </div>
-                        <div class="col-9 ms-md-5"> <span> Email</span> <a [href]="'mailto:' + (data?.email || '')">
+                      <div class="justify-content-md-start justify-content-start d-flex gap-3">
+                        <div class=""> <i class="icon icon-email elementskit-submenu-indicator"></i> </div>
+                        <div class="text-white"> <span> Email</span> <a [href]="'mailto:' + (data?.email || '')" class="text-white">
                             {{ data?.email }}
                           </a> </div>
                       </div>
                     </li>
                     <li>
-                      <div class="row justify-content-md-end justify-content-start">
-                        <div class="col-3"> <i class="icon icon-map elementskit-submenu-indicator"></i> </div>
-                        <div class="col-9 ms-md-5"> <span> Address</span> <a
-                            href="https://maps.app.goo.gl/zynVUCbCSp67twNH9">
+                      <div class="justify-content-md-start justify-content-start d-flex gap-3">
+                        <div class=""> <i class="icon icon-map elementskit-submenu-indicator"></i> </div>
+                        <div class="text-white"> <span> Address</span> <a
+                            href="https://maps.app.goo.gl/zynVUCbCSp67twNH9" class="text-white">
                             {{ data?.address }}
                           </a>
                         </div>

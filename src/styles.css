@@ -1,5 +1,5 @@
 :root {
-  --primary-color: #3A56DB;
+  --primary-color: #00308b;
 }
 
 .container-search {
@@ -233,7 +233,7 @@
   padding: 10px;
   box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
   border-radius: 20px;
-  border-bottom: 4px solid var(--e-global-color-accent);
+  border-bottom: 4px solid var(--primary-color);
   overflow: hidden !important;
   transition: 0.3s ease-in-out;
   position: relative;
@@ -257,7 +257,7 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background-color: var(--e-global-color-accent);
+  background-color: var(--primary-color);
   transition: all 0.4s ease-in-out;
   z-index: 0;
 }
@@ -312,7 +312,7 @@
   padding: 10px;
   box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
   border-radius: 20px;
-  border-bottom: 4px solid var(--e-global-color-accent);
+  border-bottom: 4px solid var(--primary-color);
   overflow: hidden !important;
   transition: 0.3s ease-in-out;
 }
@@ -334,7 +334,7 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background-color: var(--e-global-color-accent);
+  background-color: var(--primary-color);
   transition: all 0.4s ease-in-out;
   z-index: 0;
 }
@@ -695,7 +695,7 @@ a {
 
 .owl-theme .owl-dots .owl-dot.active span,
 .owl-theme .owl-dots .owl-dot:hover span {
-  background: var(--primary-color);
+  background: #ec3337;
 }
 
 .home .owl-theme .owl-nav [class="owl-prev"],

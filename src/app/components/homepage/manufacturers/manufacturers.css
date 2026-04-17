@@ -32,3 +32,8 @@
 .practitionersItems.manufacturers .committee-box-img img{
     width: 100% !important;
 }
+.manufacturers{
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}

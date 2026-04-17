@@ -44,3 +44,6 @@
 .overview.overview-custom .elementskit-infobox{
     gap: 20px;
 }
+.main-banner-section .inner-content{
+    align-items: end;
+}

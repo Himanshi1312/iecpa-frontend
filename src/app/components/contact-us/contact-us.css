@@ -1,13 +1,16 @@
 .get-in-touch.contact-us {
-    /* padding: 0; */
-    background: #f9f9f9 !important
+    padding: 50px 0;
+    background: #00308b !important
+}
+.get-in-touch.contact-us .elementor-heading-title img{
+    filter: contrast(0) brightness(10);
 }
 
 .get-in-touch .contact-info ul {
     display: flex;
     justify-content: space-between;
     align-items: stretch;
-    gap: 0
+    gap: 10px
 }
 
 .get-in-touch .contact-info ul li {
@@ -30,17 +33,17 @@
 }
 
 .get-in-touch .contact-info ul li:last-child i {
-    position: absolute;
-    left: 32px
+    position: relative;
+    left: 0
 }
 
 .get-in-touch .contact-info ul li:nth-child(2) i {
-    position: absolute;
-    left: 20px
+    position: relative;
+    left: 0
 }
 
 .get-in-touch .contact-info ul li:first-child i {
-    position: absolute;
+    position: relative;
     left: 0
 }
 
